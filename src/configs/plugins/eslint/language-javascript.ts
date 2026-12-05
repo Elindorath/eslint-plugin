@@ -19,7 +19,7 @@ export const eslintJavascriptConfig: FixedLinterConfig = {
       // Configured value
       checkForEach: true,
     }],
-    // Should be disabled in TypeScript projects as the compiler already checks this
+    // Disabled by `syntax-typescript`, as the compiler already checks this
     'constructor-super': [ERROR],
     'for-direction': [ERROR],
     'getter-return': [ERROR, {
@@ -30,7 +30,7 @@ export const eslintJavascriptConfig: FixedLinterConfig = {
     'no-class-assign': [ERROR],
     'no-compare-neg-zero': [ERROR],
     'no-cond-assign': [ERROR, 'always'],
-    // Should be disabled in TypeScript projects as the compiler already checks this
+    // Disabled by `syntax-typescript`, as the compiler already checks this
     'no-const-assign': [ERROR],
     'no-constant-binary-expression': [ERROR, {
       // Configured value
@@ -42,12 +42,12 @@ export const eslintJavascriptConfig: FixedLinterConfig = {
     'no-constructor-return': [ERROR],
     'no-control-regex': [ERROR],
     'no-debugger': [ERROR],
-    // Should be disabled in TypeScript projects as the compiler already checks this
+    // Disabled by `syntax-typescript`, as the compiler already checks this
     'no-dupe-args': [ERROR],
-    // Should be disabled in TypeScript projects as the compiler already checks this
+    // Disabled by `syntax-typescript`, as the compiler already checks this
     'no-dupe-class-members': [ERROR],
     'no-dupe-else-if': [ERROR],
-    // Should be disabled in TypeScript projects as the compiler already checks this
+    // Disabled by `syntax-typescript`, as the compiler already checks this
     'no-dupe-keys': [ERROR],
     'no-duplicate-case': [ERROR],
     'no-duplicate-imports': [ERROR, {
@@ -64,7 +64,7 @@ export const eslintJavascriptConfig: FixedLinterConfig = {
       allowEmptyCase: false,
       commentPattern: String.raw`falls?\s?through`,
     }],
-    // Should be disabled in TypeScript projects as the compiler already checks this
+    // Disabled by `syntax-typescript`, as the compiler already checks this
     'no-func-assign': [ERROR],
     // Enabled even in TypeScript projects despite the compiler already checking it because it catch more cases
     'no-import-assign': [ERROR],
@@ -85,7 +85,7 @@ export const eslintJavascriptConfig: FixedLinterConfig = {
       allowEscape: false,
     }],
     'no-new-native-nonconstructor': [ERROR],
-    // Should be disabled in TypeScript projects as the compiler already checks this
+    // Disabled by `syntax-typescript`, as the compiler already checks this
     'no-obj-calls': [ERROR],
     'no-promise-executor-return': [ERROR, {
       allowVoid: false,
@@ -95,13 +95,13 @@ export const eslintJavascriptConfig: FixedLinterConfig = {
       props: true,
     }],
     'no-self-compare': [ERROR],
-    // Should be disabled in TypeScript projects as the compiler already checks this
+    // Disabled by `syntax-typescript`, as the compiler already checks this
     'no-setter-return': [ERROR],
     'no-sparse-arrays': [ERROR],
     'no-template-curly-in-string': [ERROR],
-    // Should be disabled in TypeScript projects as the compiler already checks this
+    // Disabled by `syntax-typescript`, as the compiler already checks this
     'no-this-before-super': [ERROR],
-    // Should be disabled in TypeScript projects as the compiler already checks this
+    // Disabled by `syntax-typescript`, as the compiler already checks this
     'no-undef': [ERROR, {
       // Configured value
       typeof: true,
@@ -110,13 +110,13 @@ export const eslintJavascriptConfig: FixedLinterConfig = {
     'no-unmodified-loop-condition': [ERROR, {
       checkConditionalExpressions: false,
     }],
-    // Should be disabled in TypeScript projects as the compiler already checks this
+    // Kept by `syntax-typescript`, as the compiler only fails on this with `allowUnreachableCode: false`
     'no-unreachable': [ERROR],
     'no-unreachable-loop': [ERROR, {
       ignore: [],
     }],
     'no-unsafe-finally': [ERROR],
-    // Should be disabled in TypeScript projects as the compiler already checks this
+    // Disabled by `syntax-typescript`, as the compiler already checks this
     'no-unsafe-negation': [ERROR, {
       // Configured value
       enforceForOrderingRelations: true,
@@ -375,7 +375,7 @@ export const eslintJavascriptConfig: FixedLinterConfig = {
     'no-inline-comments': [OFF, {
       ignorePattern: '',
     }],
-    // Should be disabled in TypeScript projects as the compiler already checks this with the `noImplicitThis` option
+    // Disabled by `syntax-typescript`, as the compiler already checks this with the `noImplicitThis` option
     'no-invalid-this': [ERROR, {
       capIsConstructor: true,
     }],
@@ -423,7 +423,7 @@ export const eslintJavascriptConfig: FixedLinterConfig = {
       allowForLoopAfterthoughts: true,
     }],
     'no-proto': [ERROR],
-    // Should be disabled in TypeScript projects as the compiler already checks this
+    // Disabled by `syntax-typescript`, as the compiler already checks this
     'no-redeclare': [ERROR, {
       builtinGlobals: true,
     }],
@@ -682,7 +682,6 @@ export const eslintJavascriptConfig: FixedLinterConfig = {
     }],
 
     /* ----- Layout & Formatting ----- */
-    'unicode-bom': [ERROR, 'never'],
   },
 }
 

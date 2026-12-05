@@ -56,9 +56,6 @@ export const eslintPluginConfig: FixedLinterConfig = {
     'eslint-plugin/no-missing-message-ids': [ERROR],
     'eslint-plugin/no-missing-placeholders': [ERROR],
     'eslint-plugin/no-only-tests': [ERROR],
-    'eslint-plugin/no-property-in-node': [ERROR, {
-      additionalNodeTypeFiles: [],
-    }],
     'eslint-plugin/no-unused-message-ids': [ERROR],
     'eslint-plugin/no-unused-placeholders': [ERROR],
     'eslint-plugin/no-useless-token-range': [ERROR],

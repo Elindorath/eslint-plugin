@@ -10,12 +10,6 @@ export const unicornCssConfig: FixedLinterConfig = {
   },
 
   rules: {
-    'unicorn/indent': [ERROR, {
-      // Configured value
-      indent: 2,
-      // Configured value
-      tabWidth: 2,
-    }],
     'unicorn/no-conflicting-constraints': [ERROR],
     'unicorn/no-loss-of-precision': [ERROR],
   },

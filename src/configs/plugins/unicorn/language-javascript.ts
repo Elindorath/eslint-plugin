@@ -641,7 +641,6 @@ export const unicornJavascriptConfig: FixedLinterConfig = {
         },
       },
     }],
-    'unicorn/switch-case-break-position': [ERROR],
     'unicorn/template-indent': [ERROR, {
       comments: [
         'HTML',

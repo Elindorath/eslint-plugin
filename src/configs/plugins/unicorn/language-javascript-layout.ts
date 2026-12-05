@@ -14,5 +14,6 @@ export const unicornJavascriptLayoutConfig: FixedLinterConfig = {
     'unicorn/no-leading-empty-lines': [ERROR],
     'unicorn/require-spread-parentheses': [ERROR],
     'unicorn/switch-case-braces': [ERROR, 'always'],
+    'unicorn/switch-case-break-position': [ERROR],
   },
 }
