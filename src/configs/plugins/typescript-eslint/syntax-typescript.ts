@@ -32,7 +32,9 @@ export const typescriptConfig: FixedLinterConfig = {
 
   rules: {
     // TypeScript rules
-    '@typescript-eslint/adjacent-overload-signatures': [ERROR],
+    '@typescript-eslint/adjacent-overload-signatures': [ERROR, {
+      ignoreAccessors: false,
+    }],
     '@typescript-eslint/array-type': [ERROR, {
       default: ARRAY_SIMPLE,
       readonly: ARRAY_SIMPLE,
