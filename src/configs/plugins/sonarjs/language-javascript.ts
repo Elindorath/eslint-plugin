@@ -73,6 +73,7 @@ export const sonarJsJavascriptConfig: FixedLinterConfig = {
     'sonarjs/function-inside-loop': [ERROR],
     'sonarjs/function-name': [ERROR, {
       format: '^[_a-z][a-zA-Z0-9]*$',
+      ignoreCallArgumentKeys: false,
     }],
     'sonarjs/future-reserved-words': [ERROR],
     'sonarjs/generator-without-yield': [ERROR],

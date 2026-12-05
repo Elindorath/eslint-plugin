@@ -8,6 +8,9 @@
       "properties": {
         "format": {
           "type": "string"
+        },
+        "ignoreCallArgumentKeys": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false

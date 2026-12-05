@@ -10,6 +10,7 @@ export const sonarJsJsxConfig: FixedLinterConfig = {
   },
 
   rules: {
+    'sonarjs/links-identical-texts-different-targets': [ERROR],
     'sonarjs/no-table-as-layout': [ERROR],
     'sonarjs/object-alt-content': [ERROR],
     'sonarjs/table-header': [ERROR],
