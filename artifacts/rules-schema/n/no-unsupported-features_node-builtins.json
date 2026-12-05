@@ -8,6 +8,9 @@
       "allowExperimental": {
         "type": "boolean"
       },
+      "allowUnflagged": {
+        "type": "boolean"
+      },
       "ignores": {
         "type": "array",
         "items": {

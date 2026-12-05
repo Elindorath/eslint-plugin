@@ -130,6 +130,7 @@ export const nNodeConfig: FixedLinterConfig = {
       ignores: [],
     }],
     'n/no-unsupported-features/node-builtins': [ERROR, {
+      allowUnflagged: false,
       ignores: [],
     }],
     // Override to allow node globals to be shadowed
@@ -168,5 +169,6 @@ export const nNodeConfig: FixedLinterConfig = {
     'n/prefer-promises/dns': [ERROR],
     'n/prefer-promises/fs': [ERROR],
     'n/process-exit-as-throw': [ERROR],
+    'n/require-child-process-timeout': [ERROR],
   },
 }
