@@ -10,6 +10,7 @@ import { languageJson5Config } from './configs/language-json5.ts'
 import { languageJson5LayoutConfig } from './configs/language-json5-layout.ts'
 import { languageJsonConfig } from './configs/language-json.ts'
 import { languageJsoncConfig } from './configs/language-jsonc.ts'
+import { languageJsoncLayoutConfig } from './configs/language-jsonc-layout.ts'
 import { languageJsonLayoutConfig } from './configs/language-json-layout.ts'
 import { languageMarkdownConfig } from './configs/language-markdown.ts'
 import { libraryAwsConfig } from './configs/library-aws.ts'
@@ -53,6 +54,7 @@ export const configs = {
   'language-json5-layout': languageJson5LayoutConfig,
   'language-json-layout': languageJsonLayoutConfig,
   'language-jsonc': languageJsoncConfig,
+  'language-jsonc-layout': languageJsoncLayoutConfig,
   'language-markdown': languageMarkdownConfig,
   'library-aws': libraryAwsConfig,
   'library-eslint-plugin': libraryEslintPluginConfig,

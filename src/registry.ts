@@ -10,6 +10,7 @@ import { languageJson5Config } from './configs/language-json5.ts'
 import { languageJson5LayoutConfig } from './configs/language-json5-layout.ts'
 import { languageJsonConfig } from './configs/language-json.ts'
 import { languageJsoncConfig } from './configs/language-jsonc.ts'
+import { languageJsoncLayoutConfig } from './configs/language-jsonc-layout.ts'
 import { languageJsonLayoutConfig } from './configs/language-json-layout.ts'
 import { languageMarkdownConfig } from './configs/language-markdown.ts'
 import { libraryAwsConfig } from './configs/library-aws.ts'
@@ -97,6 +98,7 @@ const REGISTRY: RegistryEntry[] = [
   { config: languageJsonConfig, layout: false, terms: { language: ['json'] } },
   { config: languageJsonLayoutConfig, layout: true, terms: { language: ['json'] } },
   { config: languageJsoncConfig, layout: false, terms: { language: ['jsonc'] } },
+  { config: languageJsoncLayoutConfig, layout: true, terms: { language: ['jsonc'] } },
   { config: languageJson5Config, layout: false, terms: { language: ['json5'] } },
   { config: languageJson5LayoutConfig, layout: true, terms: { language: ['json5'] } },
   { config: languageMarkdownConfig, layout: false, terms: { language: ['markdown'] } },
