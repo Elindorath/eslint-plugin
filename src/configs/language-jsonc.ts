@@ -2,7 +2,7 @@ import { mergeConfigs } from '../configMerger.ts'
 import { OFF } from '../constants.ts'
 
 import { jsoncLanguageConfig } from './plugins/json/language-jsonc.ts'
-import { jsonConfig } from './plugins/jsonc/syntax-json.ts'
+import { jsonConfig } from './plugins/jsonc/language-json.ts'
 import { unicornJsonConfig } from './plugins/unicorn/language-json.ts'
 
 

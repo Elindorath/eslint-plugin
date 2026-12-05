@@ -1,4 +1,3 @@
-/* eslint-disable max-lines -- TODO: Could be splitted in subparts */
 import perfectionistPlugin from 'eslint-plugin-perfectionist'
 import { Alphabet } from 'eslint-plugin-perfectionist/alphabet'
 
@@ -11,9 +10,7 @@ const PROBABLE_IDENTIFIERS_PATTERN = '(^id|Id|ID|^identifier|Identifier|^name|Na
 const PATH_UP_REGEX_PATTERN = String.raw`\.\./`
 const LOCALES = 'en-US'
 
-// Group names shared by the rules that sort the same kind of member
-const OPTIONAL_MEMBER_GROUP = 'optional-member'
-const REQUIRED_MEMBER_GROUP = 'required-member'
+// Group names shared by the rules that sort exports
 const TYPE_EXPORT_GROUP = 'type-export'
 const VALUE_EXPORT_GROUP = 'value-export'
 
@@ -135,19 +132,6 @@ export const perfectionistJavascriptConfig: FixedLinterConfig = {
       sortOnParameters: true,
       sortOnProperties: true,
     }],
-    'perfectionist/sort-enums': [ERROR, {
-      // TODO: needs to be defined
-      customGroups: [],
-      groups: [
-        'unknown',
-      ],
-      newlinesBetween: 'ignore',
-      newlinesInside: 'newlinesBetween',
-      // Configured value
-      sortByValue: 'never',
-      useConfigurationIf: {},
-      useExperimentalDependencyDetection: true,
-    }],
     'perfectionist/sort-export-attributes': [ERROR, {
       // TODO: needs to be defined
       customGroups: [],
@@ -257,30 +241,6 @@ export const perfectionistJavascriptConfig: FixedLinterConfig = {
      *   declarationMatchesPattern: 'regex',
      * }
      */
-    // TODO: Might clash with the @typescript-eslint/adjacent-overload-signatures
-    'perfectionist/sort-interfaces': [ERROR, {
-      // TODO: needs to be defined
-      customGroups: [],
-      // Configured value
-      groups: [
-        REQUIRED_MEMBER_GROUP,
-        OPTIONAL_MEMBER_GROUP,
-        'unknown',
-      ],
-      newlinesBetween: 'ignore',
-      newlinesInside: 'newlinesBetween',
-      sortBy: 'name',
-      useConfigurationIf: {},
-    }],
-    'perfectionist/sort-intersection-types': [ERROR, {
-      // TODO: needs to be defined
-      customGroups: [],
-      groups: [],
-      ignoreCallableTypes: true,
-      newlinesBetween: 'ignore',
-      newlinesInside: 'newlinesBetween',
-      useConfigurationIf: {},
-    }],
 
     /**
      * Other option objects can be defined with the following additional key:
@@ -289,19 +249,6 @@ export const perfectionistJavascriptConfig: FixedLinterConfig = {
      *   tagMatchesPattern: 'regex',
      * }
      */
-    // TODO: Might clash with the react/jsx-sort-props rule
-    'perfectionist/sort-jsx-props': [ERROR, {
-      // TODO: needs to be defined
-      customGroups: [],
-      groups: [
-        'prop',
-        'shorthand-prop',
-        'unknown',
-      ],
-      newlinesBetween: 'ignore',
-      newlinesInside: 'newlinesBetween',
-      useConfigurationIf: {},
-    }],
 
     /**
      * Other option objects can be defined with the following additional key:
@@ -385,21 +332,6 @@ export const perfectionistJavascriptConfig: FixedLinterConfig = {
      *   declarationMatchesPattern: 'regex',
      * }
      */
-    // TODO: Might clash with the @typescript-eslint/adjacent-overload-signatures rule
-    'perfectionist/sort-object-types': [ERROR, {
-      // TODO: needs to be defined
-      customGroups: [],
-      // Configured value
-      groups: [
-        REQUIRED_MEMBER_GROUP,
-        OPTIONAL_MEMBER_GROUP,
-        'unknown',
-      ],
-      newlinesBetween: 'ignore',
-      newlinesInside: 'newlinesBetween',
-      sortBy: 'name',
-      useConfigurationIf: {},
-    }],
 
     /**
      * Other option objects can be defined with the following additional key:
@@ -444,29 +376,6 @@ export const perfectionistJavascriptConfig: FixedLinterConfig = {
       useConfigurationIf: {},
     }],
     'perfectionist/sort-switch-case': [ERROR],
-    'perfectionist/sort-union-types': [ERROR, {
-      // TODO: needs to be defined
-      customGroups: [],
-      // TODO: needs to be refined
-      groups: [
-        'conditional',
-        'function',
-        'import',
-        'intersection',
-        'keyword',
-        'literal',
-        'operator',
-        'named',
-        'object',
-        'tuple',
-        'union',
-        'nullish',
-        'unknown',
-      ],
-      newlinesBetween: 'ignore',
-      newlinesInside: 'newlinesBetween',
-      useConfigurationIf: {},
-    }],
     // TODO: Might be OFF
     'perfectionist/sort-variable-declarations': [ERROR, {
       // TODO: needs to be defined
@@ -487,5 +396,3 @@ export const perfectionistJavascriptConfig: FixedLinterConfig = {
     'sort-keys': [OFF],
   },
 }
-
-/* eslint-enable */

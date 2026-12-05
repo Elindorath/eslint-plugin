@@ -63,29 +63,6 @@ export const reactConfig: FixedLinterConfig = {
     'react/destructuring-assignment': [OFF],
     // OFF as it is superseded by the '@eslint-react' equivalent
     'react/display-name': [OFF],
-    'react/forbid-component-props': [ERROR, {
-      /* Default props with extended messages */
-      // Configured value
-      forbid: [
-        {
-          propName: 'className',
-          message: `Avoid using 'className' as it add a lots of complexity. See: https://medium.com/@JanPaul123/don-t-pass-css-classes-between-components-e9f7ab192785`,
-        },
-        {
-          propName: 'style',
-          message: `Avoid using 'style' as it add a lots of complexity. See: https://medium.com/@JanPaul123/don-t-pass-css-classes-between-components-e9f7ab192785`,
-        },
-      ],
-    }],
-    'react/forbid-dom-props': [ERROR, {
-      // Configured value
-      forbid: [
-        {
-          propName: 'id',
-          message: `Avoid using 'id's, it is a bad practice. See: https://dev.to/clairecodes/reasons-not-to-use-ids-in-css-4ni4`,
-        },
-      ],
-    }],
     'react/forbid-elements': [ERROR, {
       forbid: [],
     }],
@@ -114,8 +91,6 @@ export const reactConfig: FixedLinterConfig = {
     'react/no-arrow-function-lifecycle': [ERROR],
     // OFF as it is superseded by the '@eslint-react' equivalent
     'react/no-children-prop': [OFF],
-    // OFF as it is superseded by the '@eslint-react' equivalent
-    'react/no-danger': [OFF],
     // OFF as it is superseded by the '@eslint-react' equivalent
     'react/no-danger-with-children': [OFF],
     // OFF as it is superseded by the '@eslint-react' equivalent
@@ -175,8 +150,6 @@ export const reactConfig: FixedLinterConfig = {
       ],
     }],
     // OFF as it is superseded by the '@eslint-react' equivalent
-    'react/no-unknown-property': [OFF],
-    // OFF as it is superseded by the '@eslint-react' equivalent
     'react/no-unsafe': [OFF],
     // OFF as it is superseded by the '@eslint-react' equivalent
     'react/no-unstable-nested-components': [OFF],
@@ -200,8 +173,6 @@ export const reactConfig: FixedLinterConfig = {
     }],
     // OFF as it is superseded by the '@eslint-react' equivalent
     'react/prop-types': [OFF],
-    // OFF as we use the JSX transform from React 17
-    'react/react-in-jsx-scope': [OFF],
     'react/require-default-props': [ERROR, {
       classes: 'defaultProps',
       // Configured value
@@ -215,10 +186,6 @@ export const reactConfig: FixedLinterConfig = {
       allowDecorators: [],
     }],
     'react/require-render-return': [ERROR],
-    'react/self-closing-comp': [ERROR, {
-      component: true,
-      html: true,
-    }],
     'react/sort-comp': [ERROR, {
       // Configured value
       groups: {

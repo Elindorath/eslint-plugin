@@ -8,6 +8,7 @@ import { languageJavascriptConfig } from '../language-javascript.ts'
 import { languageJavascriptLayoutConfig } from '../language-javascript-layout.ts'
 import { syntaxTypescriptConfig } from '../syntax-typescript.ts'
 import { syntaxTypescriptEnvironmentNodeConfig } from '../syntax-typescript&environment-node.ts'
+import { syntaxTypescriptLayoutConfig } from '../syntax-typescript-layout.ts'
 
 
 const overrideScriptsConfig = mergeConfigs(
@@ -57,6 +58,7 @@ const overrideScriptsTypescriptConfig = mergeConfigs(
   languageJavascriptConfig,
   languageJavascriptLayoutConfig,
   syntaxTypescriptConfig,
+  syntaxTypescriptLayoutConfig,
   environmentNodeConfig,
   syntaxTypescriptEnvironmentNodeConfig,
   {

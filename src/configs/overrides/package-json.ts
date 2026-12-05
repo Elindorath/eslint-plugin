@@ -3,7 +3,7 @@ import { ERROR, OFF } from '../../constants.ts'
 
 import { languageJsonConfig } from '../language-json.ts'
 import { languageJsonLayoutConfig } from '../language-json-layout.ts'
-import { packageJsonConfig } from '../plugins/package-json/syntax-json.ts'
+import { packageJsonConfig } from '../plugins/package-json/language-json.ts'
 
 
 export const overridePackageJsonConfig = mergeConfigs(

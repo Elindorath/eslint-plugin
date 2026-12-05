@@ -28,11 +28,13 @@ import { libraryTanstackQueryConfig } from './configs/library-tanstack-query.ts'
 import { libraryTanstackQuerySyntaxTypescriptConfig } from './configs/library-tanstack-query&syntax-typescript.ts'
 import { sourceTypeCommonJsConfig } from './configs/source-type-commonjs.ts'
 import { syntaxJsxConfig } from './configs/syntax-jsx.ts'
+import { syntaxJsxLayoutConfig } from './configs/syntax-jsx-layout.ts'
 import { syntaxTypescriptConfig } from './configs/syntax-typescript.ts'
 import { syntaxTypescriptEnvironmentBrowserConfig } from './configs/syntax-typescript&environment-browser.ts'
 import { syntaxTypescriptEnvironmentNodeConfig } from './configs/syntax-typescript&environment-node.ts'
 import { syntaxTypescriptFileTypeTestConfig } from './configs/syntax-typescript&file-type-test.ts'
 import { syntaxTypescriptLibraryReactConfig } from './configs/syntax-typescript&library-react.ts'
+import { syntaxTypescriptLayoutConfig } from './configs/syntax-typescript-layout.ts'
 
 import type { FixedLinterConfig } from './types.ts'
 
@@ -101,7 +103,9 @@ const REGISTRY: RegistryEntry[] = [
   { config: sourceTypeCommonJsConfig, layout: false, terms: { sourceType: ['commonjs'] } },
   { config: fileTypeTestConfig, layout: false, terms: { fileType: ['test'] } },
   { config: syntaxTypescriptConfig, layout: false, terms: { syntax: ['typescript'] } },
+  { config: syntaxTypescriptLayoutConfig, layout: true, terms: { syntax: ['typescript'] } },
   { config: syntaxJsxConfig, layout: false, terms: { syntax: ['jsx'] } },
+  { config: syntaxJsxLayoutConfig, layout: true, terms: { syntax: ['jsx'] } },
   { config: environmentBrowserConfig, layout: false, terms: { environment: ['browser'] } },
   { config: environmentNodeConfig, layout: false, terms: { environment: ['node'] } },
   { config: libraryAwsConfig, layout: false, terms: { library: ['aws'] } },
