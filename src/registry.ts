@@ -3,6 +3,7 @@ import { environmentNodeConfig } from './configs/environment-node.ts'
 import { environmentNodeSourceTypeCommonJsConfig } from './configs/environment-node-source-type-commonjs.ts'
 import { fileTypeTestConfig } from './configs/file-type-test.ts'
 import { languageCssConfig } from './configs/language-css.ts'
+import { languageCssLayoutConfig } from './configs/language-css-layout.ts'
 import { languageJavascriptConfig } from './configs/language-javascript.ts'
 import { languageJavascriptLayoutConfig } from './configs/language-javascript-layout.ts'
 import { languageJson5Config } from './configs/language-json5.ts'
@@ -13,9 +14,11 @@ import { languageJsonLayoutConfig } from './configs/language-json-layout.ts'
 import { languageMarkdownConfig } from './configs/language-markdown.ts'
 import { libraryAwsConfig } from './configs/library-aws.ts'
 import { libraryEslintPluginConfig } from './configs/library-eslint-plugin.ts'
+import { libraryEslintPluginSyntaxTypescriptConfig } from './configs/library-eslint-plugin&syntax-typescript.ts'
 import { libraryI18nextConfig } from './configs/library-i18next.ts'
 import { libraryJestConfig } from './configs/library-jest.ts'
 import { libraryJestSyntaxTypescriptConfig } from './configs/library-jest&syntax-typescript.ts'
+import { libraryJestLayoutConfig } from './configs/library-jest-layout.ts'
 import { libraryReactConfig } from './configs/library-react.ts'
 import { libraryReactEnvironmentBrowserConfig } from './configs/library-react&environment-browser.ts'
 import { libraryReactLibraryTanstackQueryConfig } from './configs/library-react&library-tanstack-query.ts'
@@ -76,6 +79,7 @@ type SourceType = 'commonjs' | 'module'
 
 type Syntax = 'jsx' | 'typescript'
 
+const ESLINT_PLUGIN = 'eslint-plugin'
 const REACT_NATIVE = 'react-native'
 const TANSTACK_QUERY = 'tanstack-query'
 
@@ -87,6 +91,7 @@ const REGISTRY: RegistryEntry[] = [
   { config: languageJavascriptConfig, layout: false, terms: { language: ['javascript'] } },
   { config: languageJavascriptLayoutConfig, layout: true, terms: { language: ['javascript'] } },
   { config: languageCssConfig, layout: false, terms: { language: ['css'] } },
+  { config: languageCssLayoutConfig, layout: true, terms: { language: ['css'] } },
   { config: languageJsonConfig, layout: false, terms: { language: ['json'] } },
   { config: languageJsonLayoutConfig, layout: true, terms: { language: ['json'] } },
   { config: languageJsoncConfig, layout: false, terms: { language: ['jsonc'] } },
@@ -100,9 +105,10 @@ const REGISTRY: RegistryEntry[] = [
   { config: environmentBrowserConfig, layout: false, terms: { environment: ['browser'] } },
   { config: environmentNodeConfig, layout: false, terms: { environment: ['node'] } },
   { config: libraryAwsConfig, layout: false, terms: { library: ['aws'] } },
-  { config: libraryEslintPluginConfig, layout: false, terms: { library: ['eslint-plugin'] } },
+  { config: libraryEslintPluginConfig, layout: false, terms: { library: [ESLINT_PLUGIN] } },
   { config: libraryI18nextConfig, layout: false, terms: { library: ['i18next'] } },
   { config: libraryJestConfig, layout: false, terms: { library: ['jest'] } },
+  { config: libraryJestLayoutConfig, layout: true, terms: { library: ['jest'] } },
   { config: libraryReactConfig, layout: false, terms: { library: ['react'] } },
   { config: libraryTanstackQueryConfig, layout: false, terms: { library: [TANSTACK_QUERY] } },
   {
@@ -124,6 +130,11 @@ const REGISTRY: RegistryEntry[] = [
     config: syntaxTypescriptFileTypeTestConfig,
     layout: false,
     terms: { fileType: ['test'], syntax: ['typescript'] },
+  },
+  {
+    config: libraryEslintPluginSyntaxTypescriptConfig,
+    layout: false,
+    terms: { library: [ESLINT_PLUGIN], syntax: ['typescript'] },
   },
   {
     config: libraryJestSyntaxTypescriptConfig,

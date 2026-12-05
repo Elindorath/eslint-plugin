@@ -3,6 +3,7 @@ import { environmentNodeConfig } from './configs/environment-node.ts'
 import { environmentNodeSourceTypeCommonJsConfig } from './configs/environment-node-source-type-commonjs.ts'
 import { fileTypeTestConfig } from './configs/file-type-test.ts'
 import { languageCssConfig } from './configs/language-css.ts'
+import { languageCssLayoutConfig } from './configs/language-css-layout.ts'
 import { languageJavascriptConfig } from './configs/language-javascript.ts'
 import { languageJavascriptLayoutConfig } from './configs/language-javascript-layout.ts'
 import { languageJson5Config } from './configs/language-json5.ts'
@@ -13,9 +14,11 @@ import { languageJsonLayoutConfig } from './configs/language-json-layout.ts'
 import { languageMarkdownConfig } from './configs/language-markdown.ts'
 import { libraryAwsConfig } from './configs/library-aws.ts'
 import { libraryEslintPluginConfig } from './configs/library-eslint-plugin.ts'
+import { libraryEslintPluginSyntaxTypescriptConfig } from './configs/library-eslint-plugin&syntax-typescript.ts'
 import { libraryI18nextConfig } from './configs/library-i18next.ts'
 import { libraryJestConfig } from './configs/library-jest.ts'
 import { libraryJestSyntaxTypescriptConfig } from './configs/library-jest&syntax-typescript.ts'
+import { libraryJestLayoutConfig } from './configs/library-jest-layout.ts'
 import { libraryReactConfig } from './configs/library-react.ts'
 import { libraryReactEnvironmentBrowserConfig } from './configs/library-react&environment-browser.ts'
 import { libraryReactLibraryTanstackQueryConfig } from './configs/library-react&library-tanstack-query.ts'
@@ -40,6 +43,7 @@ export const configs = {
   'environment-node-source-type-commonjs': environmentNodeSourceTypeCommonJsConfig,
   'file-type-test': fileTypeTestConfig,
   'language-css': languageCssConfig,
+  'language-css-layout': languageCssLayoutConfig,
   'language-javascript': languageJavascriptConfig,
   'language-javascript-layout': languageJavascriptLayoutConfig,
   'language-json': languageJsonConfig,
@@ -50,9 +54,11 @@ export const configs = {
   'language-markdown': languageMarkdownConfig,
   'library-aws': libraryAwsConfig,
   'library-eslint-plugin': libraryEslintPluginConfig,
+  'library-eslint-plugin&syntax-typescript': libraryEslintPluginSyntaxTypescriptConfig,
   'library-i18next': libraryI18nextConfig,
   'library-jest': libraryJestConfig,
   'library-jest&syntax-typescript': libraryJestSyntaxTypescriptConfig,
+  'library-jest-layout': libraryJestLayoutConfig,
   'library-react': libraryReactConfig,
   'library-react&environment-browser': libraryReactEnvironmentBrowserConfig,
   'library-react&library-tanstack-query': libraryReactLibraryTanstackQueryConfig,

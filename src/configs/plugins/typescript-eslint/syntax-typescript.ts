@@ -743,9 +743,29 @@ export const typescriptConfig: FixedLinterConfig = {
     '@typescript-eslint/return-await': [ERROR, 'in-try-catch'],
     '@typescript-eslint/use-unknown-in-catch-callback-variable': [ERROR],
     // Disabled as TypeScript compiler already checks this
+    'constructor-super': [OFF],
+    // Disabled as TypeScript compiler already checks this
+    'no-const-assign': [OFF],
+    // Disabled as TypeScript compiler already checks this
+    'no-dupe-args': [OFF],
+    // Disabled as TypeScript compiler already checks this
+    'no-dupe-keys': [OFF],
+    // Disabled as TypeScript compiler already checks this
+    'no-func-assign': [OFF],
+    // Disabled as TypeScript compiler already checks this
+    'no-obj-calls': [OFF],
+    // Disabled as TypeScript compiler already checks this
     'no-redeclare': [OFF],
     'no-return-await': [OFF],
+    // Disabled as TypeScript compiler already checks this
+    'no-setter-return': [OFF],
     'no-shadow': [OFF],
+    // Disabled as TypeScript compiler already checks this
+    'no-this-before-super': [OFF],
+    // Disabled as TypeScript compiler already checks this
+    'no-undef': [OFF],
+    // Disabled as TypeScript compiler already checks this
+    'no-unsafe-negation': [OFF],
     'no-unused-expressions': [OFF],
     'no-use-before-define': [OFF],
     'no-useless-constructor': [OFF],

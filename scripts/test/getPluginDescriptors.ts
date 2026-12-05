@@ -33,6 +33,8 @@ import type {
 
 
 const EXPECTED_PLUGIN_IN_CONFIGURATION_COUNT = 1
+// Built once, as the plugin entries of the files configuring core rules are compared by identity
+const ESLINT_PSEUDO_PLUGIN = getEslintPseudoPlugin()
 
 export async function getPluginDescriptors(pluginNames: PluginName[]) {
   const promises: Array<Promise<PluginDescriptor>> = Array.from(pluginNames, async (pluginName) => {
@@ -116,7 +118,7 @@ function getConsistentAcrossConfigurationsPluginEntry(pluginName: PluginName, pl
 }
 
 function getValidPluginEntry(pluginName: PluginName, [pluginFilename, pluginConfig]: PluginConfigEntry): [PluginPrefix, ESLintPluginWithRule] {
-  const pluginConfigPluginMap = pluginConfig.plugins ?? { '': pluginName === 'eslint' ? getEslintPseudoPlugin() : undefined }
+  const pluginConfigPluginMap = pluginConfig.plugins ?? { '': pluginName === 'eslint' ? ESLINT_PSEUDO_PLUGIN : undefined }
   const pluginEntries = objectEntries(pluginConfigPluginMap)
   const [firstPluginEntry] = pluginEntries
   const [pluginPrefix, pluginInstance] = firstPluginEntry

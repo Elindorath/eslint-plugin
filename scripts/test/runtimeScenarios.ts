@@ -167,7 +167,7 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
   'css': {
     files: { 'css/example.css': STYLESHEET },
     getConfig: (pluginExports) => {
-      return pluginExports.defineProject({ files: ['**/*.css'], language: 'css' })
+      return pluginExports.defineProject({ files: ['**/*.css'], language: 'css', layout: true })
     },
   },
   'javascript': {
