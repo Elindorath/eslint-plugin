@@ -135,7 +135,6 @@ export const jestConfig: FixedLinterConfig = {
     'jest/prefer-importing-jest-globals': [ERROR, {
       types: [],
     }],
-    'jest/prefer-jest-mocked': [ERROR],
     'jest/prefer-lowercase-title': [ERROR, {
       allowedPrefixes: [],
       ignore: [],

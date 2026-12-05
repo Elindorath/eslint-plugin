@@ -71,7 +71,6 @@ export const unicornJavascriptConfig: FixedLinterConfig = {
     'unicorn/consistent-json-file-read': [ERROR, 'buffer'],
     'unicorn/consistent-optional-chaining': [ERROR],
     'unicorn/consistent-template-literal-escape': [ERROR],
-    'unicorn/consistent-tuple-labels': [ERROR],
     'unicorn/custom-error-definition': [ERROR],
     'unicorn/default-export-style': [ERROR, {
       classes: 'inline',
@@ -267,19 +266,6 @@ export const unicornJavascriptConfig: FixedLinterConfig = {
     'unicorn/no-new-array': [ERROR],
     // TODO: Check if it's could be disabled as it might already be handle by the rule n/no-deprecated-api
     'unicorn/no-new-buffer': [ERROR],
-    'unicorn/no-non-function-verb-prefix': [ERROR, {
-      ignore: [],
-      verbs: [
-        'get',
-        'set',
-        'unset',
-        'delete',
-        'add',
-        'remove',
-        'destroy',
-        'create',
-      ],
-    }],
     'unicorn/no-nonstandard-builtin-properties': [ERROR],
     'unicorn/no-null': [ERROR, {
       // Configured value
@@ -600,7 +586,6 @@ export const unicornJavascriptConfig: FixedLinterConfig = {
     'unicorn/prefer-then-catch': [ERROR],
     'unicorn/prefer-top-level-await': [ERROR],
     'unicorn/prefer-type-error': [ERROR],
-    'unicorn/prefer-type-literal-last': [ERROR],
     'unicorn/prefer-uint8array-base64': [ERROR, {
       checkBufferDecoding: true,
     }],

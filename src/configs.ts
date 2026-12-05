@@ -31,11 +31,13 @@ import { projectReactConfig } from './configs/projects/react.ts'
 import { projectReactNativeConfig } from './configs/projects/react-native.ts'
 import { sourceTypeCommonJsConfig } from './configs/source-type-commonjs.ts'
 import { syntaxJsxConfig } from './configs/syntax-jsx.ts'
+import { syntaxJsxLayoutConfig } from './configs/syntax-jsx-layout.ts'
 import { syntaxTypescriptConfig } from './configs/syntax-typescript.ts'
 import { syntaxTypescriptEnvironmentBrowserConfig } from './configs/syntax-typescript&environment-browser.ts'
 import { syntaxTypescriptEnvironmentNodeConfig } from './configs/syntax-typescript&environment-node.ts'
 import { syntaxTypescriptFileTypeTestConfig } from './configs/syntax-typescript&file-type-test.ts'
 import { syntaxTypescriptLibraryReactConfig } from './configs/syntax-typescript&library-react.ts'
+import { syntaxTypescriptLayoutConfig } from './configs/syntax-typescript-layout.ts'
 
 export const configs = {
   'environment-browser': environmentBrowserConfig,
@@ -71,9 +73,11 @@ export const configs = {
   'project-react-native': projectReactNativeConfig,
   'source-type-commonjs': sourceTypeCommonJsConfig,
   'syntax-jsx': syntaxJsxConfig,
+  'syntax-jsx-layout': syntaxJsxLayoutConfig,
   'syntax-typescript': syntaxTypescriptConfig,
   'syntax-typescript&environment-browser': syntaxTypescriptEnvironmentBrowserConfig,
   'syntax-typescript&environment-node': syntaxTypescriptEnvironmentNodeConfig,
   'syntax-typescript&file-type-test': syntaxTypescriptFileTypeTestConfig,
   'syntax-typescript&library-react': syntaxTypescriptLibraryReactConfig,
+  'syntax-typescript-layout': syntaxTypescriptLayoutConfig,
 }
