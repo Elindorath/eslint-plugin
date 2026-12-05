@@ -21,6 +21,7 @@ type ProjectGroup = Partial<Axes> & {
 
 const DEFAULT_AXES: Axes = {
   environment: [],
+  fileType: 'source',
   language: 'javascript',
   library: [],
   sourceType: 'module',
@@ -62,7 +63,7 @@ function buildOwnConfig(group: ProjectGroup): FixedLinterConfig {
 }
 
 function isSameAxes(left: Axes, right: Axes) {
-  if (left.language !== right.language || left.sourceType !== right.sourceType) {
+  if (left.fileType !== right.fileType || left.language !== right.language || left.sourceType !== right.sourceType) {
     return false
   }
 
@@ -81,6 +82,7 @@ function isSameValues<Value>(left: Value[], right: Value[]) {
 function resolveAxes(inherited: Axes, group: ProjectGroup): Axes {
   return {
     environment: group.environment ?? inherited.environment,
+    fileType: group.fileType ?? inherited.fileType,
     language: group.language ?? inherited.language,
     library: group.library ?? inherited.library,
     sourceType: group.sourceType ?? inherited.sourceType,

@@ -4,17 +4,18 @@ This plugin is built around the power of exhaustiveness. It aggregate a lots of 
 
 ## Organization
 
-We define 5 axes of rules:
+We define 6 axes of rules:
 
 - Language: css, javascript, json, json5, jsonc, markdown. Those are rules that only apply to code written in a given language. File names containing those rules are formatted as `language-${languageIdentifier}`.
 - Source type: commonjs, module. Those are rules that only apply to code written for a given module system. File names containing those rules are formatted as `source-type-${sourceTypeIdentifier}`.
 - Syntax: jsx, typescript. Those are rules that only apply for code written in a specific syntax. File names containing those rules are formatted as `syntax-${syntaxIdentifier}`.
 - Environment: browser, native, node. Those are rules that only apply for code executed in specific environment. File names containing those rules are formatted as `environment-${environmentIdentifier}`.
+- File type: source, test. Those are rules that only apply to test files, files being source files by default. File names containing those rules are formatted as `file-type-${fileTypeIdentifier}`.
 - Library: aws, eslint-plugin, i18next, jest, react, react-native, tanstack-query. Those are rules that only apply for code using specific library. File names containing those rules are formatted as `library-${libraryIdentifier}`.
 
 Additionally, as [Eslint deprecated rules for layout issues](https://eslint.org/blog/2023/10/deprecating-formatting-rules/), we isolate those rules in their own file by adding the suffix `-layout`. We may use a formatter like [Prettier](https://prettier.io/) or [dprint](https://dprint.dev/) in the future and doing so should help the transition.
 
-Each plugin used is configured in its own directory under `configs/plugins/${pluginName}`. Its rules are segregated following the 5 axes.
+Each plugin used is configured in its own directory under `configs/plugins/${pluginName}`. Its rules are segregated following the 6 axes.
 
 To remain modular and adaptable to any project, none of the typed configuration exposed by this plugin constrains the linted files. It is the responsibility of the developer who consumed the configurations to do so. Since eslint configuration are just simple object, it is fairly easy to do it like this:
 

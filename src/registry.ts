@@ -1,6 +1,7 @@
 import { environmentBrowserConfig } from './configs/environment-browser.ts'
 import { environmentNodeConfig } from './configs/environment-node.ts'
 import { environmentNodeSourceTypeCommonJsConfig } from './configs/environment-node-source-type-commonjs.ts'
+import { fileTypeTestConfig } from './configs/file-type-test.ts'
 import { languageCssConfig } from './configs/language-css.ts'
 import { languageJavascriptConfig } from './configs/language-javascript.ts'
 import { languageJavascriptLayoutConfig } from './configs/language-javascript-layout.ts'
@@ -25,7 +26,9 @@ import { libraryTanstackQuerySyntaxTypescriptConfig } from './configs/library-ta
 import { sourceTypeCommonJsConfig } from './configs/source-type-commonjs.ts'
 import { syntaxJsxConfig } from './configs/syntax-jsx.ts'
 import { syntaxTypescriptConfig } from './configs/syntax-typescript.ts'
+import { syntaxTypescriptEnvironmentBrowserConfig } from './configs/syntax-typescript&environment-browser.ts'
 import { syntaxTypescriptEnvironmentNodeConfig } from './configs/syntax-typescript&environment-node.ts'
+import { syntaxTypescriptFileTypeTestConfig } from './configs/syntax-typescript&file-type-test.ts'
 import { syntaxTypescriptLibraryReactConfig } from './configs/syntax-typescript&library-react.ts'
 
 import type { FixedLinterConfig } from './types.ts'
@@ -33,6 +36,7 @@ import type { FixedLinterConfig } from './types.ts'
 
 type Axes = {
   environment: Environment[];
+  fileType: FileType;
   language: Language;
   library: Library[];
   sourceType: SourceType;
@@ -40,6 +44,9 @@ type Axes = {
 }
 
 type Environment = 'browser' | 'native' | 'node'
+
+// Mirrors the main and test code SonarJS tells apart
+type FileType = 'source' | 'test'
 
 type Language = 'css' | 'javascript' | 'json5' | 'json' | 'jsonc' | 'markdown'
 
@@ -58,6 +65,7 @@ type RegistryEntry = {
 
 type RegistryTerms = {
   environment?: Environment[];
+  fileType?: FileType[];
   language?: Language[];
   library?: Library[];
   sourceType?: SourceType[];
@@ -86,6 +94,7 @@ const REGISTRY: RegistryEntry[] = [
   { config: languageJson5LayoutConfig, layout: true, terms: { language: ['json5'] } },
   { config: languageMarkdownConfig, layout: false, terms: { language: ['markdown'] } },
   { config: sourceTypeCommonJsConfig, layout: false, terms: { sourceType: ['commonjs'] } },
+  { config: fileTypeTestConfig, layout: false, terms: { fileType: ['test'] } },
   { config: syntaxTypescriptConfig, layout: false, terms: { syntax: ['typescript'] } },
   { config: syntaxJsxConfig, layout: false, terms: { syntax: ['jsx'] } },
   { config: environmentBrowserConfig, layout: false, terms: { environment: ['browser'] } },
@@ -105,6 +114,16 @@ const REGISTRY: RegistryEntry[] = [
     config: syntaxTypescriptEnvironmentNodeConfig,
     layout: false,
     terms: { environment: ['node'], syntax: ['typescript'] },
+  },
+  {
+    config: syntaxTypescriptEnvironmentBrowserConfig,
+    layout: false,
+    terms: { environment: ['browser'], syntax: ['typescript'] },
+  },
+  {
+    config: syntaxTypescriptFileTypeTestConfig,
+    layout: false,
+    terms: { fileType: ['test'], syntax: ['typescript'] },
   },
   {
     config: libraryJestSyntaxTypescriptConfig,
@@ -157,8 +176,9 @@ export function selectConfigs(axes: Axes, hasLayout: boolean): FixedLinterConfig
 function isEntryActive(terms: RegistryTerms, axes: Axes) {
   const isLanguageActive = terms.language?.includes(axes.language) ?? true
   const isSourceTypeActive = terms.sourceType?.includes(axes.sourceType) ?? true
+  const isFileTypeActive = terms.fileType?.includes(axes.fileType) ?? true
 
-  if (!isLanguageActive || !isSourceTypeActive) {
+  if (!isLanguageActive || !isSourceTypeActive || !isFileTypeActive) {
     return false
   }
 
@@ -173,4 +193,4 @@ function isSetActive<Value>(termValues: Value[] | undefined, activeValues: Value
   }) ?? true
 }
 
-export type { Axes, Environment, Language, Library, SourceType, Syntax }
+export type { Axes, Environment, FileType, Language, Library, SourceType, Syntax }

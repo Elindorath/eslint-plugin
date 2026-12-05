@@ -206,6 +206,7 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
         files: ['**/*.ts', '**/*.tsx'],
         layout: true,
         library: ['aws', 'eslint-plugin', 'i18next', 'jest', 'react', 'tanstack-query'],
+        overrides: [{ files: ['**/*.test.ts'], fileType: 'test' }],
         syntax: ['typescript', 'jsx'],
       })
     },
