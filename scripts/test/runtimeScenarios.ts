@@ -191,7 +191,7 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
   'jsonc': {
     files: { 'jsonc/example.jsonc': JSONC },
     getConfig: (pluginExports) => {
-      return pluginExports.defineProject({ files: ['**/*.jsonc'], language: 'jsonc' })
+      return pluginExports.defineProject({ files: ['**/*.jsonc'], language: 'jsonc', layout: true })
     },
   },
   'libraries': {
