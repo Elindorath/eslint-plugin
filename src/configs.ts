@@ -1,6 +1,7 @@
 import { environmentBrowserConfig } from './configs/environment-browser.ts'
 import { environmentNodeConfig } from './configs/environment-node.ts'
 import { environmentNodeSourceTypeCommonJsConfig } from './configs/environment-node-source-type-commonjs.ts'
+import { fileTypeTestConfig } from './configs/file-type-test.ts'
 import { languageCssConfig } from './configs/language-css.ts'
 import { languageJavascriptConfig } from './configs/language-javascript.ts'
 import { languageJavascriptLayoutConfig } from './configs/language-javascript-layout.ts'
@@ -28,13 +29,16 @@ import { projectReactNativeConfig } from './configs/projects/react-native.ts'
 import { sourceTypeCommonJsConfig } from './configs/source-type-commonjs.ts'
 import { syntaxJsxConfig } from './configs/syntax-jsx.ts'
 import { syntaxTypescriptConfig } from './configs/syntax-typescript.ts'
+import { syntaxTypescriptEnvironmentBrowserConfig } from './configs/syntax-typescript&environment-browser.ts'
 import { syntaxTypescriptEnvironmentNodeConfig } from './configs/syntax-typescript&environment-node.ts'
+import { syntaxTypescriptFileTypeTestConfig } from './configs/syntax-typescript&file-type-test.ts'
 import { syntaxTypescriptLibraryReactConfig } from './configs/syntax-typescript&library-react.ts'
 
 export const configs = {
   'environment-browser': environmentBrowserConfig,
   'environment-node': environmentNodeConfig,
   'environment-node-source-type-commonjs': environmentNodeSourceTypeCommonJsConfig,
+  'file-type-test': fileTypeTestConfig,
   'language-css': languageCssConfig,
   'language-javascript': languageJavascriptConfig,
   'language-javascript-layout': languageJavascriptLayoutConfig,
@@ -62,6 +66,8 @@ export const configs = {
   'source-type-commonjs': sourceTypeCommonJsConfig,
   'syntax-jsx': syntaxJsxConfig,
   'syntax-typescript': syntaxTypescriptConfig,
+  'syntax-typescript&environment-browser': syntaxTypescriptEnvironmentBrowserConfig,
   'syntax-typescript&environment-node': syntaxTypescriptEnvironmentNodeConfig,
+  'syntax-typescript&file-type-test': syntaxTypescriptFileTypeTestConfig,
   'syntax-typescript&library-react': syntaxTypescriptLibraryReactConfig,
 }

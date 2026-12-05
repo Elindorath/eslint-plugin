@@ -21,8 +21,6 @@ export const sonarjsTypescriptConfig: FixedLinterConfig = {
     'sonarjs/different-types-comparison': [ERROR],
     // TODO: Should be put in a library mustache.js, handlebars.js, markdown-it, marked or kramed specific configuration file
     'sonarjs/disabled-auto-escaping': [ERROR],
-    // TODO: Should be put in a environment browser specific configuration file
-    'sonarjs/disabled-resource-integrity': [ERROR],
     'sonarjs/duplicates-in-character-class': [ERROR],
     'sonarjs/empty-string-repetition': [ERROR],
     'sonarjs/existing-groups': [ERROR],
@@ -30,7 +28,6 @@ export const sonarjsTypescriptConfig: FixedLinterConfig = {
     'sonarjs/function-return-type': [OFF],
     'sonarjs/in-operator-type-error': [ERROR],
     'sonarjs/index-of-compare-to-positive-number': [ERROR],
-    'sonarjs/jsx-no-leaked-render': [ERROR],
     'sonarjs/max-union-size': [ERROR, {
       threshold: 3,
     }],
@@ -51,7 +48,6 @@ export const sonarjsTypescriptConfig: FixedLinterConfig = {
     'sonarjs/no-for-in-iterable': [ERROR],
     'sonarjs/no-ignored-return': [ERROR],
     'sonarjs/no-in-misuse': [ERROR],
-    'sonarjs/no-incompatible-assertion-types': [ERROR],
     'sonarjs/no-incorrect-string-concat': [ERROR],
     'sonarjs/no-invalid-regexp': [ERROR],
     'sonarjs/no-misleading-array-reverse': [ERROR],
@@ -67,10 +63,6 @@ export const sonarjsTypescriptConfig: FixedLinterConfig = {
     'sonarjs/non-number-in-arithmetic-expression': [ERROR],
     'sonarjs/null-dereference': [ERROR],
     'sonarjs/operation-returning-nan': [ERROR],
-    // TODO: Should be put in a environment browser specific configuration file
-    'sonarjs/post-message': [ERROR],
-    // TODO: Should be put in a library react specific configuration file
-    'sonarjs/prefer-read-only-props': [ERROR],
     // Disabled because it enforces an inconsistent way to use regex depending on flags usage
     'sonarjs/prefer-regexp-exec': [OFF],
     'sonarjs/prefer-type-guard': [ERROR],
@@ -82,8 +74,6 @@ export const sonarjsTypescriptConfig: FixedLinterConfig = {
     'sonarjs/single-character-alternation': [ERROR],
     'sonarjs/slow-regex': [ERROR],
     'sonarjs/strings-comparison': [ERROR],
-    // TODO: Should be put in a tests specific configuration file
-    'sonarjs/synchronous-exception-assertions': [ERROR],
     'sonarjs/unicode-aware-regex': [ERROR],
     'sonarjs/unused-import': [ERROR],
     'sonarjs/unused-named-groups': [ERROR],
