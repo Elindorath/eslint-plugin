@@ -27,7 +27,7 @@ type Crash = {
 
 type ExportedConfigs = { [configName: string]: readonly RulesCarrier[] | RulesCarrier; }
 
-type RulesCarrier = { rules?: { [ruleId: string]: unknown; }; }
+type RulesCarrier = { rules?: { [ruleId: string]: unknown; } | undefined; }
 
 type ScenarioEntry = [string, RuntimeScenario]
 
@@ -132,8 +132,7 @@ function getEnabledRuleIds(configs: Array<RulesCarrier | undefined>) {
 }
 
 async function getRanRuleIds(eslint: ESLint, filePaths: string[]) {
-  const fileConfigs = await Promise.all(filePaths.map(async (filePath): Promise<RulesCarrier | undefined> => {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return -- ESLint types the computed configuration as `any`
+  const fileConfigs = await Promise.all(filePaths.map(async (filePath) => {
     return eslint.calculateConfigForFile(filePath)
   }))
 
