@@ -1,15 +1,17 @@
-import { ERROR } from '../../../constants.ts'
+import nPlugin from 'eslint-plugin-n'
+
 import type { FixedLinterConfig } from '../../../types.ts'
 import { getRuleConfigOverride } from '../../../utilities.ts'
 
-import { baseConfig, nSettings } from './baseConfig.ts'
+import { nNodeConfig, nSettings } from './environment-node.ts'
 
 
-export const nNodeConfig: FixedLinterConfig = {
-  ...baseConfig,
+export const nTypescriptNodeConfig: FixedLinterConfig = {
+  plugins: {
+    n: nPlugin,
+  },
 
   settings: {
-    ...baseConfig.settings,
     n: {
       ...nSettings,
       tryExtensions: ['.js', '.ts', '.json'],
@@ -24,21 +26,19 @@ export const nNodeConfig: FixedLinterConfig = {
 
   /* ----- Rules ----- */
   rules: {
-    ...baseConfig.rules,
-    'n/file-extension-in-import': [ERROR, 'always', {
+    'n/file-extension-in-import': getRuleConfigOverride('n/file-extension-in-import', nNodeConfig, undefined, {
       '.ts': 'always',
-    }],
-    'n/hashbang': getRuleConfigOverride('n/hashbang', baseConfig, {
+    }),
+    'n/hashbang': getRuleConfigOverride('n/hashbang', nNodeConfig, {
       executableMap: {
         '.js': 'node',
         '.ts': 'tsx',
       },
     }),
-    'n/no-missing-import': getRuleConfigOverride('n/no-missing-import', baseConfig, {
+    'n/no-missing-import': getRuleConfigOverride('n/no-missing-import', nNodeConfig, {
       ignoreTypeImport: true,
     }),
-    'n/no-unpublished-import': getRuleConfigOverride('n/no-unpublished-import', baseConfig, {
-      ignorePrivate: true,
+    'n/no-unpublished-import': getRuleConfigOverride('n/no-unpublished-import', nNodeConfig, {
       ignoreTypeImport: true,
     }),
   },

@@ -4,53 +4,55 @@ import { ERROR } from '../../../constants.ts'
 import type { FixedLinterConfig } from '../../../types.ts'
 
 
-export const nNodeConfig: FixedLinterConfig = {
+const nSettings = {
+  /**
+   * Default is read from the package.json's engine field.
+   */
+  // version: '>= 16.0.0',
+
+  // Should be configured on a per platform basis
+  allowModules: [],
+
+  /**
+   * This should only be used in specific scenario.
+   */
+  resolvePaths: [],
+
+  /**
+   * This should only be used in specific scenario.
+   */
+  resolverConfig: {},
+
+  // Used to convert paths when using transpiler.
+  // convertPath: [
+  //   {
+  //     include: ['src/bin/**/*.js'],
+  //     exclude: ['**/*.spec.js'],
+  //     replace: ['^src/bin/(.+)$', 'bin/$1']
+  //   }
+  // ],
+
+  tryExtensions: ['.js', '.json', '.node'],
+
+  /**
+   * Default is searched up the file tree relative to the currently linted file.
+   */
+  // tsconfigPath: './tsconfig.json',
+
+  /**
+   * Default is dependant of the 'tsconfig.json'.
+   * The following is the default fallback.
+   */
+  // typescriptExtensionMap: 'preserve',
+}
+
+const nNodeConfig: FixedLinterConfig = {
   plugins: {
     n: nPlugin,
   },
 
   settings: {
-    n: {
-      /**
-       * Default is read from the package.json's engine field.
-       */
-      // version: '>= 16.0.0',
-
-      // Should be configured on a per platform basis
-      allowModules: [],
-
-      /**
-       * This should only be used in specific scenario.
-       */
-      resolvePaths: [],
-
-      /**
-       * This should only be used in specific scenario.
-       */
-      resolverConfig: {},
-
-      // Used to convert paths when using transpiler.
-      // convertPath: [
-      //   {
-      //     include: ['src/bin/**/*.js'],
-      //     exclude: ['**/*.spec.js'],
-      //     replace: ['^src/bin/(.+)$', 'bin/$1']
-      //   }
-      // ],
-
-      tryExtensions: ['.js', '.json', '.node'],
-
-      /**
-       * Default is searched up the file tree relative to the currently linted file.
-       */
-      // tsconfigPath: './tsconfig.json',
-
-      /**
-       * Default is dependant of the 'tsconfig.json'.
-       * The following is the default fallback.
-       */
-      // typescriptExtensionMap: 'preserve',
-    },
+    n: nSettings,
   },
 
   /* ----- Rules ----- */
@@ -115,6 +117,9 @@ export const nNodeConfig: FixedLinterConfig = {
       allowAtRootLevel: false,
       ignores: [],
     }],
+    'n/no-top-level-await': [ERROR, {
+      ignoreBin: false,
+    }],
     'n/no-unpublished-bin': [ERROR],
     'n/no-unpublished-import': [ERROR, {
       ignorePrivate: true,
@@ -154,9 +159,11 @@ export const nNodeConfig: FixedLinterConfig = {
     /* ----- Keep order logical ----- */
     'n/prefer-global/buffer': [ERROR, 'never'],
     'n/prefer-global/console': [ERROR, 'always'],
+    'n/prefer-global/crypto': [ERROR, 'never'],
     'n/prefer-global/process': [ERROR, 'never'],
     'n/prefer-global/text-decoder': [ERROR, 'never'],
     'n/prefer-global/text-encoder': [ERROR, 'never'],
+    'n/prefer-global/timers': [ERROR, 'never'],
     'n/prefer-global/url': [ERROR, 'never'],
     'n/prefer-global/url-search-params': [ERROR, 'never'],
     'n/prefer-import/assert-strict': [ERROR],
@@ -171,4 +178,9 @@ export const nNodeConfig: FixedLinterConfig = {
     'n/process-exit-as-throw': [ERROR],
     'n/require-child-process-timeout': [ERROR],
   },
+}
+
+export {
+  nNodeConfig,
+  nSettings,
 }
