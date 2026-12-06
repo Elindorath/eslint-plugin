@@ -5,23 +5,25 @@ import type { UnknownRecord } from 'type-fest'
 import type { FixedLinterConfig, FixedRulesRecord, RuleSeverityAndOptions } from './types.ts'
 
 
-type CodebaseKnob = {
-  format: 'list' | 'map' | 'pattern';
-  rules: Array<{ option: string; rule: string; }>;
-  settings: Array<{ key: string; namespace: string; }>;
-}
-
 type DeclaredKnob = {
-  knob: CodebaseKnob;
+  knob: NameKnob;
   value: unknown;
 }
 
+type NameKnob = {
+  // A pattern is joined into a regular expression, a verbatim value is written as declared
+  format: 'pattern' | 'verbatim';
+  rules: Array<{ option: string; rule: string; }>;
+  // A setting without namespace is a top-level key, as some plugins prefix their settings instead of nesting them
+  settings: Array<{ key: string; namespace?: string; }>;
+}
+
 /**
- * The names this repository cannot guess: what a codebase calls its own components, hooks and
- * functions. A rule that doesn't know them reports nothing on them, so it looks configured while
+ * The names this repository cannot guess: what a codebase calls its own components, hooks,
+ * functions and modules. A rule that doesn't know them reports nothing on them, so it looks configured while
  * covering nothing.
  */
-type ProjectCodebase = {
+type ProjectNames = {
   anchorComponents?: string[];
   componentElements?: { [key: string]: string; };
   controlComponents?: string[];
@@ -30,9 +32,12 @@ type ProjectCodebase = {
   hooks?: string[];
   imageComponents?: string[];
   inputComponents?: string[];
+  internalImports?: string[];
   invertableComponents?: string[];
   labelAttributes?: string[];
   labelComponents?: string[];
+  polymorphicPropName?: string;
+  styleSheetObjectNames?: string[];
   touchableComponents?: string[];
   translationFunctions?: string[];
 }
@@ -44,9 +49,14 @@ const CONTROL_HAS_ASSOCIATED_LABEL = 'jsx-a11y/control-has-associated-label'
 const LABEL_HAS_ASSOCIATED_CONTROL = 'jsx-a11y/label-has-associated-control'
 const FIRST_OPTION_INDEX = 1
 
-const CODEBASE_KNOBS: { [key: string]: CodebaseKnob; } = {
+const NAME_KNOBS: { [key: string]: NameKnob; } = {
+  polymorphicPropName: {
+    format: 'verbatim',
+    rules: [],
+    settings: [{ key: 'polymorphicPropName', namespace: 'jsx-a11y' }],
+  },
   anchorComponents: {
-    format: 'list',
+    format: 'verbatim',
     rules: [
       { option: COMPONENTS, rule: 'jsx-a11y/anchor-has-content' },
       { option: COMPONENTS, rule: 'jsx-a11y/anchor-is-valid' },
@@ -54,12 +64,12 @@ const CODEBASE_KNOBS: { [key: string]: CodebaseKnob; } = {
     settings: [],
   },
   componentElements: {
-    format: 'map',
+    format: 'verbatim',
     rules: [],
     settings: [{ key: COMPONENTS, namespace: 'jsx-a11y' }],
   },
   controlComponents: {
-    format: 'list',
+    format: 'verbatim',
     rules: [
       { option: 'controlComponents', rule: CONTROL_HAS_ASSOCIATED_LABEL },
       { option: 'controlComponents', rule: LABEL_HAS_ASSOCIATED_CONTROL },
@@ -72,7 +82,7 @@ const CODEBASE_KNOBS: { [key: string]: CodebaseKnob; } = {
     settings: [{ key: 'additionalEffectHooks', namespace: 'react-hooks' }],
   },
   headingComponents: {
-    format: 'list',
+    format: 'verbatim',
     rules: [{ option: COMPONENTS, rule: 'jsx-a11y/heading-has-content' }],
     settings: [],
   },
@@ -82,7 +92,7 @@ const CODEBASE_KNOBS: { [key: string]: CodebaseKnob; } = {
     settings: [],
   },
   imageComponents: {
-    format: 'list',
+    format: 'verbatim',
     rules: [
       { option: 'img', rule: 'jsx-a11y/alt-text' },
       { option: COMPONENTS, rule: 'jsx-a11y/img-redundant-alt' },
@@ -90,17 +100,22 @@ const CODEBASE_KNOBS: { [key: string]: CodebaseKnob; } = {
     settings: [],
   },
   inputComponents: {
-    format: 'list',
+    format: 'verbatim',
     rules: [{ option: 'inputComponents', rule: 'jsx-a11y/autocomplete-valid' }],
     settings: [],
   },
+  internalImports: {
+    format: 'pattern',
+    rules: [],
+    settings: [{ key: 'import-x/internal-regex' }],
+  },
   invertableComponents: {
-    format: 'list',
+    format: 'verbatim',
     rules: [{ option: 'invertableComponents', rule: 'react-native-a11y/has-valid-accessibility-ignores-invert-colors' }],
     settings: [],
   },
   labelAttributes: {
-    format: 'list',
+    format: 'verbatim',
     rules: [
       { option: 'labelAttributes', rule: CONTROL_HAS_ASSOCIATED_LABEL },
       { option: 'labelAttributes', rule: LABEL_HAS_ASSOCIATED_CONTROL },
@@ -108,17 +123,22 @@ const CODEBASE_KNOBS: { [key: string]: CodebaseKnob; } = {
     settings: [],
   },
   labelComponents: {
-    format: 'list',
+    format: 'verbatim',
     rules: [{ option: 'labelComponents', rule: LABEL_HAS_ASSOCIATED_CONTROL }],
     settings: [],
   },
+  styleSheetObjectNames: {
+    format: 'verbatim',
+    rules: [],
+    settings: [{ key: 'react-native/style-sheet-object-names' }],
+  },
   touchableComponents: {
-    format: 'list',
+    format: 'verbatim',
     rules: [{ option: 'touchables', rule: 'react-native-a11y/has-accessibility-props' }],
     settings: [],
   },
   translationFunctions: {
-    format: 'list',
+    format: 'verbatim',
     rules: [
       { option: 'functionNames', rule: 'react-i18n/no-dynamic-translation-keys' },
       { option: 'functionNames', rule: 'react-i18n/no-missing-interpolation-keys' },
@@ -128,13 +148,13 @@ const CODEBASE_KNOBS: { [key: string]: CodebaseKnob; } = {
 }
 
 export {
-  applyProjectCodebase,
-  CODEBASE_KNOBS,
+  applyProjectNames,
+  NAME_KNOBS,
 }
 
 export type {
-  CodebaseKnob,
-  ProjectCodebase,
+  NameKnob,
+  ProjectNames,
 }
 
 /**
@@ -142,8 +162,8 @@ export type {
  * it targets rather than extending it: the defaults shipped here are guesses at common naming, and
  * a codebase that names its own is authoritative.
  */
-function applyProjectCodebase(config: FixedLinterConfig, codebase: ProjectCodebase): FixedLinterConfig {
-  const declared = Object.entries(codebase).flatMap((entry) => {
+function applyProjectNames(config: FixedLinterConfig, names: ProjectNames): FixedLinterConfig {
+  const declared = Object.entries(names).flatMap((entry) => {
     return toDeclaredKnob(entry)
   })
 
@@ -168,16 +188,16 @@ function toDeclaredKnob([knobName, value]: [string, unknown]): DeclaredKnob[] {
    * name something this version doesn't expose
    */
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- See comment above
-  if (value === undefined || !Object.hasOwn(CODEBASE_KNOBS, knobName)) {
+  if (value === undefined || !Object.hasOwn(NAME_KNOBS, knobName)) {
     return []
   }
 
-  const knob = CODEBASE_KNOBS[knobName]
+  const knob = NAME_KNOBS[knobName]
 
   return [{ knob, value: (knob.format === 'pattern') ? toPattern(value) : value }]
 }
 
-// The rules reading these match a regular expression against a callee name
+// The rules and settings reading these match a regular expression against a callee or a module name
 function toPattern(value: unknown): string {
   return (Array.isArray(value) && value.length > 0) ? `(${value.map(String).join('|')})` : ''
 }
@@ -221,7 +241,11 @@ function writeRuleOption(rules: FixedRulesRecord, ruleId: string, { option, valu
   return { ...rules, [ruleId]: rewritten }
 }
 
-function writeSetting(settings: Settings, namespace: string, { key, value }: { key: string; value: unknown; }): Settings {
+function writeSetting(settings: Settings, namespace: string | undefined, { key, value }: { key: string; value: unknown; }): Settings {
+  if (namespace === undefined) {
+    return { ...settings, [key]: value }
+  }
+
   return {
     ...settings,
     [namespace]: { ...toRecord(settings[namespace]), [key]: value },

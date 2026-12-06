@@ -32,17 +32,19 @@ module.exports = [
 
 ## Naming what the rules cannot guess
 
-Some rules only report on abstractions they have been told about: a rule that doesn't know your components checks nothing on them, and looks configured while covering nothing. `defineProject` takes those names under `codebase`:
+Some rules only report on abstractions they have been told about: a rule that doesn't know your components checks nothing on them, and looks configured while covering nothing. `defineProject` takes those names under `project.names`:
 
 ```javascript title="eslint.config.js"
 elindorath.defineProject({
   library: ['react'],
   syntax: ['jsx', 'typescript'],
 
-  codebase: {
-    componentElements: { MyButton: 'button' },
-    effectHooks: ['useDeepEffect'],
-    imageComponents: ['Img'],
+  project: {
+    names: {
+      componentElements: { MyButton: 'button' },
+      effectHooks: ['useDeepEffect'],
+      imageComponents: ['Img'],
+    },
   },
 })
 ```

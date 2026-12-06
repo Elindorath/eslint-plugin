@@ -7,7 +7,7 @@ import process from 'node:process'
 import { isPlainObject } from 'is-what'
 
 import { configs } from '../src/configs.ts'
-import { CODEBASE_KNOBS } from '../src/projectCodebase.ts'
+import { NAME_KNOBS } from '../src/projectNames.ts'
 
 import { objectEntries } from './test/utilities/object.ts'
 
@@ -44,7 +44,7 @@ if (failures.length > 0) {
   console.log(`\n${failures.length} project setting${failures.length > SINGLE_FAILURE_COUNT ? 's' : ''} out of reach`)
   process.exitCode = 1
 } else {
-  console.log(`${Object.keys(CODEBASE_KNOBS).length} project settings, every target reachable`)
+  console.log(`${Object.keys(NAME_KNOBS).length} project settings, every target reachable`)
 }
 
 // A marker sits directly above what it describes, a rule entry or a key inside `settings`
@@ -56,7 +56,7 @@ function findFollowingRuleId(lines: string[], markerIndex: number) {
 }
 
 async function findUnexposedMarkedRules() {
-  const targetedRuleIds = new Set(Object.values(CODEBASE_KNOBS).flatMap((knob) => {
+  const targetedRuleIds = new Set(Object.values(NAME_KNOBS).flatMap((knob) => {
     return knob.rules.map(({ rule }) => {
       return rule
     })
@@ -74,7 +74,7 @@ async function findUnexposedMarkedRules() {
 }
 
 function findUnreachableTargets() {
-  return Object.entries(CODEBASE_KNOBS).flatMap(([knobName, knob]) => {
+  return Object.entries(NAME_KNOBS).flatMap(([knobName, knob]) => {
     const unreachableRules = knob.rules
       .filter(({ option, rule }) => {
         return !isRuleOptionConfigured(rule, option)
@@ -87,7 +87,7 @@ function findUnreachableTargets() {
       .filter(({ key, namespace }) => {
         return !isSettingConfigured(namespace, key)
       })
-      .map(({ key, namespace }) => {
+      .map(({ key, namespace = '(top level)' }) => {
         return `${knobName}: no configuration sets '${key}' under the '${namespace}' settings`
       })
 
@@ -109,9 +109,9 @@ function isRuleOptionConfigured(ruleId: string, option: string) {
   })
 }
 
-function isSettingConfigured(namespace: string, key: string) {
+function isSettingConfigured(namespace: string | undefined, key: string) {
   return flatConfigs.some((config) => {
-    const namespaceSettings = config.settings?.[namespace]
+    const namespaceSettings = namespace === undefined ? config.settings : config.settings?.[namespace]
 
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- See the comment above
     return isPlainObject(namespaceSettings) && Object.hasOwn(namespaceSettings, key)

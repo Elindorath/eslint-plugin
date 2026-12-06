@@ -1,8 +1,8 @@
 import { mergeConfigs } from './configMerger.ts'
-import { applyProjectCodebase } from './projectCodebase.ts'
+import { applyProjectNames } from './projectNames.ts'
 import { selectConfigs } from './registry.ts'
 
-import type { ProjectCodebase } from './projectCodebase.ts'
+import type { ProjectNames } from './projectNames.ts'
 import type { Axes } from './registry.ts'
 import type { FixedLinterConfig, FixedRulesRecord } from './types.ts'
 
@@ -12,16 +12,21 @@ import type { FixedLinterConfig, FixedRulesRecord } from './types.ts'
  * rest from the declaration it belongs to, so `library: []` is how a group opts out of every library.
  */
 type ProjectDeclaration = ProjectGroup & {
-
-  /** The names this codebase gives its own components, hooks and functions. */
-  codebase?: ProjectCodebase;
   overrides?: ProjectGroup[];
+  project?: ProjectSettings;
 }
 
 type ProjectGroup = Partial<Axes> & {
   files?: string[];
   layout?: boolean;
   rules?: FixedRulesRecord;
+}
+
+/** What the configurations need to know about the project and cannot read from it. */
+type ProjectSettings = {
+
+  /** The names this codebase gives its own components, hooks, functions and modules. */
+  names?: ProjectNames;
 }
 
 const DEFAULT_AXES: Axes = {
@@ -35,7 +40,7 @@ const DEFAULT_AXES: Axes = {
 
 /** Turns a file architecture into the configurations the declared axes call for. */
 export function defineProject(declaration: ProjectDeclaration): FixedLinterConfig[] {
-  const { codebase = {}, overrides = [], ...rootGroup } = declaration
+  const { overrides = [], project = {}, ...rootGroup } = declaration
   const rootAxes = resolveAxes(DEFAULT_AXES, rootGroup)
 
   return [
@@ -54,7 +59,7 @@ export function defineProject(declaration: ProjectDeclaration): FixedLinterConfi
         : buildGroupConfig(override, overrideAxes, override.layout ?? hasRootLayout)
     }),
   ].map((config) => {
-    return applyProjectCodebase(config, codebase)
+    return applyProjectNames(config, project.names ?? {})
   })
 }
 
@@ -97,4 +102,4 @@ function resolveAxes(inherited: Axes, group: ProjectGroup): Axes {
   }
 }
 
-export type { ProjectDeclaration, ProjectGroup }
+export type { ProjectDeclaration, ProjectGroup, ProjectSettings }
