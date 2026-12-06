@@ -1,10 +1,12 @@
 import { mergeConfigs } from './configMerger.ts'
 import { applyProjectNames } from './projectNames.ts'
 import { applyProjectSources, getWorkingDirectorySources, isSameSources, resolveProjectSources } from './projectSources.ts'
+import { applyProjectTargets } from './projectTargets.ts'
 import { selectConfigs } from './registry.ts'
 
 import type { ProjectNames } from './projectNames.ts'
 import type { ProjectSources, ResolvedSources } from './projectSources.ts'
+import type { ProjectTargets } from './projectTargets.ts'
 import type { Axes } from './registry.ts'
 import type { FixedLinterConfig, FixedRulesRecord } from './types.ts'
 
@@ -34,6 +36,9 @@ type ProjectSettings = ProjectSources & {
 
   /** The names this codebase gives its own components, hooks, functions and modules. */
   names?: ProjectNames;
+
+  /** The environments the project runs in. */
+  targets?: ProjectTargets;
 }
 
 type ResolvedGroup = {
@@ -54,7 +59,7 @@ const DEFAULT_AXES: Axes = {
 /** Turns a file architecture into the configurations the declared axes call for. */
 export function defineProject(declaration: ProjectDeclaration): FixedLinterConfig[] {
   const { overrides = [], project = {}, ...rootGroup } = declaration
-  const { names = {}, ...rootSources } = project
+  const { names = {}, targets = {}, ...rootSources } = project
   const root: ResolvedGroup = {
     axes: resolveAxes(DEFAULT_AXES, rootGroup),
     hasLayout: rootGroup.layout ?? false,
@@ -62,7 +67,7 @@ export function defineProject(declaration: ProjectDeclaration): FixedLinterConfi
   }
 
   return [
-    buildGroupConfig(rootGroup, root),
+    buildGroupConfig(rootGroup, root, targets),
     ...overrides.map((override) => {
       const resolved: ResolvedGroup = {
         axes: resolveAxes(root.axes, override),
@@ -76,18 +81,18 @@ export function defineProject(declaration: ProjectDeclaration): FixedLinterConfi
        */
       return isSameGroup(root, resolved)
         ? buildOwnConfig(override)
-        : buildGroupConfig(override, resolved)
+        : buildGroupConfig(override, resolved, targets)
     }),
   ].map((config) => {
     return applyProjectNames(config, names)
   })
 }
 
-// The sources are applied before the group's own rules, which keep the last word
-function buildGroupConfig(group: ProjectGroup, { axes, hasLayout, sources }: ResolvedGroup): FixedLinterConfig {
+// The sources and targets are applied before the group's own rules, which keep the last word
+function buildGroupConfig(group: ProjectGroup, { axes, hasLayout, sources }: ResolvedGroup, targets: ProjectTargets): FixedLinterConfig {
   const axesConfig = mergeConfigs(...selectConfigs(axes, hasLayout))
 
-  return mergeConfigs(applyProjectSources(axesConfig, sources), buildOwnConfig(group))
+  return mergeConfigs(applyProjectTargets(applyProjectSources(axesConfig, sources), targets), buildOwnConfig(group))
 }
 
 function buildOwnConfig(group: ProjectGroup): FixedLinterConfig {
