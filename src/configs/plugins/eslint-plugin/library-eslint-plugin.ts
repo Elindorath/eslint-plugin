@@ -4,10 +4,12 @@ import eslintPluginPlugin from 'eslint-plugin-eslint-plugin'
 import { readPackageUpSync } from 'read-package-up'
 
 import { ERROR } from '../../../constants.ts'
-import type { FixedLinterConfig } from '../../../types.ts'
+import type { FixedLinterConfig, RuleSeverityAndOptions } from '../../../types.ts'
+
+import type { Linter } from 'eslint'
 
 
-export const eslintPluginConfig: FixedLinterConfig = {
+const eslintPluginConfig: FixedLinterConfig = {
   plugins: {
     'eslint-plugin': eslintPluginPlugin,
   },
@@ -72,16 +74,7 @@ export const eslintPluginConfig: FixedLinterConfig = {
     'eslint-plugin/require-meta-docs-recommended': [ERROR, {
       allowNonBoolean: false,
     }],
-    'eslint-plugin/require-meta-docs-url': [ERROR, {
-      /*
-       * Read when ESLint resolves this configuration, so that importing the plugin doesn't require
-       * the consuming project to declare a repository
-       */
-      // Configured value
-      get pattern() {
-        return buildDocumentationUrlPattern()
-      },
-    }],
+    'eslint-plugin/require-meta-docs-url': getDocumentationUrlRuleEntry(ERROR),
     'eslint-plugin/require-meta-fixable': [ERROR, {
       // Configured value
       catchNoFixerButFixableProperty: true,
@@ -111,9 +104,14 @@ export const eslintPluginConfig: FixedLinterConfig = {
   },
 }
 
-function buildDocumentationUrlPattern() {
+export {
+  eslintPluginConfig,
+  getDocumentationUrlRuleEntry,
+}
+
+function buildDocumentationUrlPattern(root: string) {
   // eslint-disable-next-line n/no-sync -- TODO: Find a better way to handle this
-  const normalizedResult = readPackageUpSync({ cwd: process.cwd(), normalize: true })
+  const normalizedResult = readPackageUpSync({ cwd: root, normalize: true })
 
   if (!normalizedResult) {
     throw new Error('package.json not found')
@@ -130,4 +128,18 @@ function buildDocumentationUrlPattern() {
   const normalizedRepositoryUrl = repositoryUrl.replace(/^git\+/u, '').replace(/\.git$/u, '')
 
   return `${normalizedRepositoryUrl}/blob/v${version}/docs/rules/{{name}}.md`
+}
+
+// The package is looked up from `root`, the working directory when none is given
+function getDocumentationUrlRuleEntry(severity: Linter.RuleSeverity, root?: string): RuleSeverityAndOptions {
+  return [severity, {
+    /*
+     * Read when ESLint resolves this configuration, so that importing the plugin doesn't require
+     * the consuming project to declare a repository
+     */
+    // Configured value
+    get pattern() {
+      return buildDocumentationUrlPattern(root ?? process.cwd())
+    },
+  }]
 }

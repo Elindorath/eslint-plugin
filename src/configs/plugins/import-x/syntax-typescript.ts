@@ -1,3 +1,4 @@
+import path from 'node:path'
 import process from 'node:process'
 
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
@@ -8,8 +9,9 @@ import type { FixedLinterConfig } from '../../../types.ts'
 
 
 const { createNodeResolver } = importPlugin
+const resolversByTsconfigPath = new Map<string, unknown[]>()
 
-export const importTypescriptConfig: FixedLinterConfig = {
+const importTypescriptConfig: FixedLinterConfig = {
   plugins: {
     'import-x': importPlugin,
   },
@@ -24,12 +26,7 @@ export const importTypescriptConfig: FixedLinterConfig = {
     'import-x/parsers': {
       '@typescript-eslint/parser': ['.ts', '.tsx'],
     },
-    'import-x/resolver-next': [
-      createTypeScriptImportResolver({
-        project: process.cwd(),
-      }),
-      createNodeResolver(),
-    ],
+    'import-x/resolver-next': getTypescriptResolvers(path.resolve(process.cwd(), 'tsconfig.json')),
   },
 
   /* ----- Rules ----- */
@@ -80,4 +77,26 @@ export const importTypescriptConfig: FixedLinterConfig = {
       },
     }],
   },
+}
+
+export {
+  getTypescriptResolvers,
+  importTypescriptConfig,
+}
+
+/**
+ * The TypeScript configuration a resolver follows is fixed when it is created. Resolvers are shared
+ * per configuration, as each keeps its own resolution cache.
+ */
+function getTypescriptResolvers(tsconfigPath: string) {
+  const resolvers = resolversByTsconfigPath.get(tsconfigPath) ?? [
+    createTypeScriptImportResolver({
+      project: tsconfigPath,
+    }),
+    createNodeResolver(),
+  ]
+
+  resolversByTsconfigPath.set(tsconfigPath, resolvers)
+
+  return resolvers
 }

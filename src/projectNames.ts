@@ -1,8 +1,7 @@
-import { isPlainObject } from 'is-what'
+import { writeRuleOption, writeSetting } from './configWriters.ts'
 
-import type { UnknownRecord } from 'type-fest'
-
-import type { FixedLinterConfig, FixedRulesRecord, RuleSeverityAndOptions } from './types.ts'
+import type { Settings } from './configWriters.ts'
+import type { FixedLinterConfig, FixedRulesRecord } from './types.ts'
 
 
 type DeclaredKnob = {
@@ -14,7 +13,6 @@ type NameKnob = {
   // A pattern is joined into a regular expression, a verbatim value is written as declared
   format: 'pattern' | 'verbatim';
   rules: Array<{ option: string; rule: string; }>;
-  // A setting without namespace is a top-level key, as some plugins prefix their settings instead of nesting them
   settings: Array<{ key: string; namespace?: string; }>;
 }
 
@@ -42,12 +40,9 @@ type ProjectNames = {
   translationFunctions?: string[];
 }
 
-type Settings = { [key: string]: unknown; }
-
 const COMPONENTS = 'components'
 const CONTROL_HAS_ASSOCIATED_LABEL = 'jsx-a11y/control-has-associated-label'
 const LABEL_HAS_ASSOCIATED_CONTROL = 'jsx-a11y/label-has-associated-control'
-const FIRST_OPTION_INDEX = 1
 
 const NAME_KNOBS: { [key: string]: NameKnob; } = {
   polymorphicPropName: {
@@ -202,10 +197,6 @@ function toPattern(value: unknown): string {
   return (Array.isArray(value) && value.length > 0) ? `(${value.map(String).join('|')})` : ''
 }
 
-function toRecord(value: unknown): UnknownRecord | undefined {
-  return isPlainObject(value) ? { ...value } : undefined
-}
-
 function writeKnobRules(rules: FixedRulesRecord, { knob, value }: DeclaredKnob): FixedRulesRecord {
   return knob.rules.reduce((written, { option, rule }) => {
     return writeRuleOption(written, rule, { option, value })
@@ -216,38 +207,4 @@ function writeKnobSettings(settings: Settings, { knob, value }: DeclaredKnob): S
   return knob.settings.reduce((written, { key, namespace }) => {
     return writeSetting(written, namespace, { key, value })
   }, settings)
-}
-
-function writeRuleOption(rules: FixedRulesRecord, ruleId: string, { option, value }: { option: string; value: unknown; }): FixedRulesRecord {
-  /*
-   * The index signature makes the guard look redundant to the type system, but a rule a knob names
-   * may be absent from the configuration it is written into
-   */
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- See comment above
-  if (!Object.hasOwn(rules, ruleId)) {
-    return rules
-  }
-
-  const entry = rules[ruleId]
-  const firstOption = toRecord(entry[FIRST_OPTION_INDEX])
-
-  if (firstOption === undefined) {
-    return rules
-  }
-
-  const [severity, , ...restOptions] = entry
-  const rewritten: RuleSeverityAndOptions = [severity, { ...firstOption, [option]: value }, ...restOptions]
-
-  return { ...rules, [ruleId]: rewritten }
-}
-
-function writeSetting(settings: Settings, namespace: string | undefined, { key, value }: { key: string; value: unknown; }): Settings {
-  if (namespace === undefined) {
-    return { ...settings, [key]: value }
-  }
-
-  return {
-    ...settings,
-    [namespace]: { ...toRecord(settings[namespace]), [key]: value },
-  }
 }
