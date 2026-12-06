@@ -110,7 +110,7 @@ export const eslintJavascriptConfig: FixedLinterConfig = {
     'no-unmodified-loop-condition': [ERROR, {
       checkConditionalExpressions: false,
     }],
-    // Kept by `syntax-typescript`, as the compiler only fails on this with `allowUnreachableCode: false`
+    // Kept by `syntax-typescript`, as the compiler fails on this only with `allowUnreachableCode: false`, which `defineProject` reads to turn it off
     'no-unreachable': [ERROR],
     'no-unreachable-loop': [ERROR, {
       ignore: [],

@@ -30,6 +30,47 @@ module.exports = [
 ];
 ```
 
+## Describing the project
+
+Some rules depend on the project they lint: where its `package.json` and TypeScript configuration live, what it calls its own components, which environments it supports. `defineProject` reads what it can from the project, and takes the rest under `project`:
+
+```javascript title="eslint.config.js"
+elindorath.defineProject({
+  files: ['**/*.ts', '**/*.tsx'],
+  library: ['react'],
+  syntax: ['jsx', 'typescript'],
+
+  overrides: [
+    { files: ['packages/app/**'], project: { root: 'packages/app' } },
+  ],
+
+  project: {
+    names: {
+      componentElements: { MyButton: 'button' },
+      effectHooks: ['useDeepEffect'],
+      imageComponents: ['Img'],
+    },
+    targets: { browsers: 'defaults', node: '22' },
+  },
+})
+```
+
+### Where the project is read from
+
+`root` is the directory holding the project's `package.json`, the working directory by default. `tsconfig` is its TypeScript configuration, relative to `root`, `tsconfig.json` by default. An override can move either: a relative `root` starts from the root it inherits, and an override moving `root` reads the `tsconfig.json` of its new root unless it names another one.
+
+They point the TypeScript parser and import resolver, the `package.json` that `import-x/no-extraneous-dependencies` and `eslint-plugin/require-meta-docs-url` read, and the TypeScript configuration `no-unreachable` depends on: the compiler already fails on unreachable code when `allowUnreachableCode` is `false`, so the rule is turned off there.
+
+### Naming what the rules cannot guess
+
+A rule that only reports on abstractions it has been told about checks nothing on yours until it knows them, and looks configured while covering nothing. Each entry of `names` is written into every rule option and plugin setting that reads it, replacing the value rather than extending it: the defaults shipped here are guesses at common naming, and a codebase that names its own is authoritative.
+
+### Targets
+
+`unicorn/no-unnecessary-polyfills` reads the environments the project supports from its Browserslist configuration or the `engines` of the closest `package.json`, and the `n` rules from `engines`. `targets` declares them instead: `browsers` takes Browserslist queries, `node` the oldest supported Node.js version.
+
+The rules a group declares itself keep the last word over what `project` writes. The `test-codebase` check fails if a project setting has nowhere left to go, or if a configuration marks an option as belonging to the project without exposing it.
+
 For ease of use, this plugin also exposes special configurations that aggregate multiple typed configurations tailored to commonly used file organizations in projects. Those configurations are array of typed configurations with a file constraint:
 
 - The `eslint.config.js` is treated as an eslint config file.
