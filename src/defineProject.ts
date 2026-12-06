@@ -83,8 +83,11 @@ export function defineProject(declaration: ProjectDeclaration): FixedLinterConfi
   })
 }
 
+// The sources are applied before the group's own rules, which keep the last word
 function buildGroupConfig(group: ProjectGroup, { axes, hasLayout, sources }: ResolvedGroup): FixedLinterConfig {
-  return applyProjectSources(mergeConfigs(...selectConfigs(axes, hasLayout), buildOwnConfig(group)), sources)
+  const axesConfig = mergeConfigs(...selectConfigs(axes, hasLayout))
+
+  return mergeConfigs(applyProjectSources(axesConfig, sources), buildOwnConfig(group))
 }
 
 function buildOwnConfig(group: ProjectGroup): FixedLinterConfig {

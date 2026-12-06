@@ -1,9 +1,13 @@
 import path from 'node:path'
 import process from 'node:process'
 
+// eslint-disable-next-line import-x/no-extraneous-dependencies -- A peer dependency, already loaded by `typescript-eslint`
+import typescript from 'typescript'
+
 import { getDocumentationUrlRuleEntry } from './configs/plugins/eslint-plugin/library-eslint-plugin.ts'
 import { getTypescriptResolvers } from './configs/plugins/import-x/syntax-typescript.ts'
 import { rewriteRule, toRecord, writeRuleOption, writeSetting } from './configWriters.ts'
+import { OFF } from './constants.ts'
 
 import type { FixedLinterConfig, FixedRulesRecord } from './types.ts'
 
@@ -43,20 +47,26 @@ export type {
 
 /** Points the rules, parser and resolvers reading the project at the group's sources. */
 function applyProjectSources(config: FixedLinterConfig, sources: ResolvedSources): FixedLinterConfig {
-  const parserOptions = toRecord(config.languageOptions?.parserOptions)
-  // Only the configurations for TypeScript give the parser a TypeScript configuration
-  const isTypescript = parserOptions?.project !== undefined
+  const withRoot = (config.rules === undefined) ? config : { ...config, rules: writeRootOptions(config.rules, sources.root) }
 
+  return isTypescriptConfig(config) ? applyTsconfig(withRoot, sources.tsconfig) : withRoot
+}
+
+function applyTsconfig(config: FixedLinterConfig, tsconfig: string): FixedLinterConfig {
   return {
     ...config,
-    ...(isTypescript && {
-      languageOptions: { ...config.languageOptions, parserOptions: { ...parserOptions, project: sources.tsconfig } },
+    languageOptions: {
+      ...config.languageOptions,
+      parserOptions: { ...toRecord(config.languageOptions?.parserOptions), project: tsconfig },
+    },
+    ...(config.settings?.[RESOLVER_SETTING] !== undefined && {
+      settings: writeSetting(config.settings, undefined, { key: RESOLVER_SETTING, value: getTypescriptResolvers(tsconfig) }),
     }),
-    ...(isTypescript && config.settings?.[RESOLVER_SETTING] !== undefined && {
-      settings: writeSetting(config.settings, undefined, { key: RESOLVER_SETTING, value: getTypescriptResolvers(sources.tsconfig) }),
-    }),
-    ...(config.rules !== undefined && {
-      rules: writeRootOptions(config.rules, sources.root),
+    // The compiler already fails on unreachable code
+    ...(config.rules !== undefined && readAllowUnreachableCode(tsconfig) === false && {
+      rules: rewriteRule(config.rules, 'no-unreachable', () => {
+        return [OFF]
+      }),
     }),
   }
 }
@@ -69,6 +79,22 @@ function getWorkingDirectorySources(): ResolvedSources {
 
 function isSameSources(left: ResolvedSources, right: ResolvedSources) {
   return left.root === right.root && left.tsconfig === right.tsconfig
+}
+
+// Only the configurations for TypeScript give the parser a TypeScript configuration
+function isTypescriptConfig(config: FixedLinterConfig) {
+  return toRecord(config.languageOptions?.parserOptions)?.project !== undefined
+}
+
+// An unreadable configuration reads as unset
+function readAllowUnreachableCode(tsconfigPath: string): boolean | undefined {
+  const result = typescript.readConfigFile(tsconfigPath, (filePath) => {
+    return typescript.sys.readFile(filePath)
+  })
+
+  return (result.error === undefined)
+    ? typescript.parseJsonConfigFileContent(result.config, typescript.sys, path.dirname(tsconfigPath)).options.allowUnreachableCode
+    : undefined
 }
 
 // A group that moves the root looks for the TypeScript configuration in it
