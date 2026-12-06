@@ -7,6 +7,14 @@ import type { FixedRulesRecord, RuleSeverityAndOptions } from './types.ts'
 
 type Settings = { [key: string]: unknown; }
 
+/** What a project setting writes into, which the shipped configurations together must carry. */
+type WrittenTargets = {
+  parserOptions: string[];
+  ruleOptions: Array<{ option: string; rule: string; }>;
+  rules: string[];
+  settings: Array<{ key: string; namespace?: string; }>;
+}
+
 const FIRST_OPTION_INDEX = 1
 
 export {
@@ -16,7 +24,10 @@ export {
   writeSetting,
 }
 
-export type { Settings }
+export type {
+  Settings,
+  WrittenTargets,
+}
 
 // A rule absent from the configuration stays absent
 function rewriteRule(rules: FixedRulesRecord, ruleId: string, rewrite: (entry: RuleSeverityAndOptions) => RuleSeverityAndOptions): FixedRulesRecord {

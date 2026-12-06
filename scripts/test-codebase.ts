@@ -6,15 +6,16 @@ import process from 'node:process'
 
 import { isPlainObject } from 'is-what'
 
-import { configs } from '../src/configs.ts'
+import type { WrittenTargets } from '../src/configWriters.ts'
 import { NAME_KNOBS } from '../src/projectNames.ts'
-
-import { objectEntries } from './test/utilities/object.ts'
+import { SOURCE_WRITES } from '../src/projectSources.ts'
+import { TARGET_WRITES } from '../src/projectTargets.ts'
+import { listRegisteredConfigs } from '../src/registry.ts'
 
 
 /*
- * The settings `defineProject` exposes name rule options and settings keys by hand. A dependency
- * renaming one would leave a setting silently writing into nothing, so both directions are
+ * The settings `defineProject` exposes name the rules, options and settings they write into by hand.
+ * A dependency renaming one would leave a setting silently writing into nothing, so both directions are
  * checked: every target must exist, and every rule a configuration marks as belonging to the
  * project must be reachable through a setting.
  */
@@ -26,13 +27,21 @@ const SINGLE_FAILURE_COUNT = 1
 
 /** Only what this check reads, so the exported configurations can keep their own shapes. */
 type InspectedConfig = {
+  languageOptions?: { [key: string]: unknown; };
   rules?: { [key: string]: unknown; };
   settings?: { [key: string]: unknown; };
 }
 
-const flatConfigs: InspectedConfig[] = objectEntries(configs).flatMap(([, value]) => {
-  return Array.isArray(value) ? value : [value]
-})
+// The configurations `defineProject` writes into, before any project setting reaches them
+const flatConfigs: InspectedConfig[] = listRegisteredConfigs()
+
+const projectWrites: Array<[string, WrittenTargets]> = [
+  ...Object.entries(NAME_KNOBS).map(([knobName, knob]): [string, WrittenTargets] => {
+    return [`names.${knobName}`, { parserOptions: [], ruleOptions: knob.rules, rules: [], settings: knob.settings }]
+  }),
+  ['root and tsconfig', SOURCE_WRITES],
+  ['targets', TARGET_WRITES],
+]
 
 const failures = [...findUnreachableTargets(), ...(await findUnexposedMarkedRules())]
 
@@ -44,7 +53,7 @@ if (failures.length > 0) {
   console.log(`\n${failures.length} project setting${failures.length > SINGLE_FAILURE_COUNT ? 's' : ''} out of reach`)
   process.exitCode = 1
 } else {
-  console.log(`${Object.keys(NAME_KNOBS).length} project settings, every target reachable`)
+  console.log(`${projectWrites.length} project settings, every target reachable`)
 }
 
 // A marker sits directly above what it describes, a rule entry or a key inside `settings`
@@ -74,24 +83,56 @@ async function findUnexposedMarkedRules() {
 }
 
 function findUnreachableTargets() {
-  return Object.entries(NAME_KNOBS).flatMap(([knobName, knob]) => {
-    const unreachableRules = knob.rules
+  return projectWrites.flatMap(([settingName, writes]) => {
+    const unreachableParserOptions = writes.parserOptions
+      .filter((option) => {
+        return !isParserOptionConfigured(option)
+      })
+      .map((option) => {
+        return `${settingName}: no configuration gives the parser the '${option}' option`
+      })
+
+    const unreachableRules = writes.rules
+      .filter((ruleId) => {
+        return !isRuleConfigured(ruleId)
+      })
+      .map((ruleId) => {
+        return `${settingName}: no configuration sets '${ruleId}'`
+      })
+
+    const unreachableRuleOptions = writes.ruleOptions
       .filter(({ option, rule }) => {
         return !isRuleOptionConfigured(rule, option)
       })
       .map(({ option, rule }) => {
-        return `${knobName}: no configured '${rule}' carries the '${option}' option`
+        return `${settingName}: no configured '${rule}' carries the '${option}' option`
       })
 
-    const unreachableSettings = knob.settings
+    const unreachableSettings = writes.settings
       .filter(({ key, namespace }) => {
         return !isSettingConfigured(namespace, key)
       })
       .map(({ key, namespace = '(top level)' }) => {
-        return `${knobName}: no configuration sets '${key}' under the '${namespace}' settings`
+        return `${settingName}: no configuration sets '${key}' under the '${namespace}' settings`
       })
 
-    return [...unreachableRules, ...unreachableSettings]
+    return [...unreachableParserOptions, ...unreachableRules, ...unreachableRuleOptions, ...unreachableSettings]
+  })
+}
+
+function isParserOptionConfigured(option: string) {
+  return flatConfigs.some((config) => {
+    const parserOptions = config.languageOptions?.parserOptions
+
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- See the comment in `isRuleOptionConfigured`
+    return isPlainObject(parserOptions) && Object.hasOwn(parserOptions, option)
+  })
+}
+
+function isRuleConfigured(ruleId: string) {
+  return flatConfigs.some((config) => {
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- See the comment in `isRuleOptionConfigured`
+    return config.rules !== undefined && Object.hasOwn(config.rules, ruleId)
   })
 }
 

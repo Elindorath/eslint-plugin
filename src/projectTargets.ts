@@ -1,5 +1,6 @@
 import { rewriteRule, toRecord, writeSetting } from './configWriters.ts'
 
+import type { WrittenTargets } from './configWriters.ts'
 import type { FixedLinterConfig } from './types.ts'
 
 
@@ -16,7 +17,21 @@ type ProjectTargets = {
   node?: string;
 }
 
-export { applyProjectTargets }
+const NODE_SETTINGS = 'n'
+const POLYFILLS_RULE = 'unicorn/no-unnecessary-polyfills'
+
+// `n` reads its version from its settings, which only the Node.js environment carries
+const TARGET_WRITES: WrittenTargets = {
+  parserOptions: [],
+  ruleOptions: [],
+  rules: [POLYFILLS_RULE],
+  settings: [{ key: NODE_SETTINGS }],
+}
+
+export {
+  applyProjectTargets,
+  TARGET_WRITES,
+}
 
 export type { ProjectTargets }
 
@@ -26,12 +41,12 @@ function applyProjectTargets(config: FixedLinterConfig, targets: ProjectTargets)
   return {
     ...config,
     ...(config.rules !== undefined && queries.length > 0 && {
-      rules: rewriteRule(config.rules, 'unicorn/no-unnecessary-polyfills', ([severity, firstOption, ...restOptions]) => {
+      rules: rewriteRule(config.rules, POLYFILLS_RULE, ([severity, firstOption, ...restOptions]) => {
         return [severity, { ...toRecord(firstOption), targets: queries }, ...restOptions]
       }),
     }),
-    ...(config.settings?.n !== undefined && targets.node !== undefined && {
-      settings: writeSetting(config.settings, 'n', { key: 'version', value: `>=${targets.node}` }),
+    ...(config.settings?.[NODE_SETTINGS] !== undefined && targets.node !== undefined && {
+      settings: writeSetting(config.settings, NODE_SETTINGS, { key: 'version', value: `>=${targets.node}` }),
     }),
   }
 }

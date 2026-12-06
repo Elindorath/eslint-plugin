@@ -9,6 +9,7 @@ import { getTypescriptResolvers } from './configs/plugins/import-x/syntax-typesc
 import { rewriteRule, toRecord, writeRuleOption, writeSetting } from './configWriters.ts'
 import { OFF } from './constants.ts'
 
+import type { WrittenTargets } from './configWriters.ts'
 import type { FixedLinterConfig, FixedRulesRecord } from './types.ts'
 
 
@@ -31,13 +32,26 @@ type ResolvedSources = {
 }
 
 const DEFAULT_TSCONFIG = 'tsconfig.json'
+const DOCUMENTATION_URL_RULE = 'eslint-plugin/require-meta-docs-url'
+const MODULE_SOURCES = { option: 'src', rule: 'import-x/no-unused-modules' }
+const PACKAGE_DIRECTORY = { option: 'packageDir', rule: 'import-x/no-extraneous-dependencies' }
+const PARSER_PROJECT_OPTION = 'project'
 const RESOLVER_SETTING = 'import-x/resolver-next'
+const UNREACHABLE_RULE = 'no-unreachable'
+
+const SOURCE_WRITES: WrittenTargets = {
+  parserOptions: [PARSER_PROJECT_OPTION],
+  ruleOptions: [MODULE_SOURCES, PACKAGE_DIRECTORY],
+  rules: [DOCUMENTATION_URL_RULE, UNREACHABLE_RULE],
+  settings: [{ key: RESOLVER_SETTING }],
+}
 
 export {
   applyProjectSources,
   getWorkingDirectorySources,
   isSameSources,
   resolveProjectSources,
+  SOURCE_WRITES,
 }
 
 export type {
@@ -57,14 +71,14 @@ function applyTsconfig(config: FixedLinterConfig, tsconfig: string): FixedLinter
     ...config,
     languageOptions: {
       ...config.languageOptions,
-      parserOptions: { ...toRecord(config.languageOptions?.parserOptions), project: tsconfig },
+      parserOptions: { ...toRecord(config.languageOptions?.parserOptions), [PARSER_PROJECT_OPTION]: tsconfig },
     },
     ...(config.settings?.[RESOLVER_SETTING] !== undefined && {
       settings: writeSetting(config.settings, undefined, { key: RESOLVER_SETTING, value: getTypescriptResolvers(tsconfig) }),
     }),
     // The compiler already fails on unreachable code
     ...(config.rules !== undefined && readAllowUnreachableCode(tsconfig) === false && {
-      rules: rewriteRule(config.rules, 'no-unreachable', () => {
+      rules: rewriteRule(config.rules, UNREACHABLE_RULE, () => {
         return [OFF]
       }),
     }),
@@ -83,7 +97,7 @@ function isSameSources(left: ResolvedSources, right: ResolvedSources) {
 
 // Only the configurations for TypeScript give the parser a TypeScript configuration
 function isTypescriptConfig(config: FixedLinterConfig) {
-  return toRecord(config.languageOptions?.parserOptions)?.project !== undefined
+  return toRecord(config.languageOptions?.parserOptions)?.[PARSER_PROJECT_OPTION] !== undefined
 }
 
 // An unreadable configuration reads as unset
@@ -112,11 +126,11 @@ function resolveProjectSources(inherited: ResolvedSources, declared: ProjectSour
 }
 
 function writeRootOptions(rules: FixedRulesRecord, root: string): FixedRulesRecord {
-  const withPackageDirectory = writeRuleOption(rules, 'import-x/no-extraneous-dependencies', { option: 'packageDir', value: root })
-  const withSources = writeRuleOption(withPackageDirectory, 'import-x/no-unused-modules', { option: 'src', value: [root] })
+  const withPackageDirectory = writeRuleOption(rules, PACKAGE_DIRECTORY.rule, { option: PACKAGE_DIRECTORY.option, value: root })
+  const withSources = writeRuleOption(withPackageDirectory, MODULE_SOURCES.rule, { option: MODULE_SOURCES.option, value: [root] })
 
   // The entry is replaced rather than spread, as spreading its options would read the package before ESLint resolves them
-  return rewriteRule(withSources, 'eslint-plugin/require-meta-docs-url', ([severity]) => {
+  return rewriteRule(withSources, DOCUMENTATION_URL_RULE, ([severity]) => {
     return getDocumentationUrlRuleEntry(severity, root)
   })
 }

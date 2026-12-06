@@ -153,6 +153,16 @@ const TSCONFIG = JSON.stringify({
   },
 })
 
+// The compiler fails on unreachable code with this, so `defineProject` turns `no-unreachable` off
+const STRICT_TSCONFIG = JSON.stringify({
+  compilerOptions: {
+    allowUnreachableCode: false,
+    module: 'Preserve',
+    strict: true,
+    target: 'ESNext',
+  },
+})
+
 /**
  * Together, these scenarios enable every rule an exported configuration enables. Files sharing a
  * directory need distinct basenames, as TypeScript keeps only one of `example.ts` and `example.tsx`.
@@ -217,6 +227,21 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
       return pluginExports.defineProject({ files: ['**/*.md'], language: 'markdown' })
     },
   },
+  'monorepo': {
+    files: {
+      'monorepo/packages/app/src/example.ts': TYPESCRIPT,
+      'monorepo/src/example.ts': TYPESCRIPT,
+    },
+    getConfig: (pluginExports) => {
+      return pluginExports.defineProject({
+        environment: ['node'],
+        files: ['monorepo/**/*.ts'],
+        overrides: [{ files: ['monorepo/packages/app/**/*.ts'], project: { root: 'monorepo/packages/app' } }],
+        project: { targets: { browsers: 'defaults', node: '22' } },
+        syntax: ['typescript'],
+      })
+    },
+  },
   'project-eslint-plugin': {
     files: {
       'project-eslint-plugin/package.json': PACKAGE_JSON,
@@ -262,6 +287,8 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
 
 // Written at the root of the fixture directory, which stands for a consumer project
 const projectFiles = {
+  'monorepo/packages/app/package.json': PACKAGE_JSON,
+  'monorepo/packages/app/tsconfig.json': STRICT_TSCONFIG,
   'package.json': PACKAGE_JSON,
   'tsconfig.json': TSCONFIG,
 }
