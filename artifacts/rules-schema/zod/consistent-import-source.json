@@ -1,0 +1,22 @@
+[
+  {
+    "type": "object",
+    "properties": {
+      "sources": {
+        "type": "array",
+        "description": "An array of allowed Zod import sources.",
+        "items": {
+          "type": "string",
+          "enum": [
+            "zod",
+            "zod/v4",
+            "zod/v3"
+          ]
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
+    "additionalProperties": false
+  }
+]

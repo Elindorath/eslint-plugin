@@ -884,6 +884,7 @@ __metadata:
     eslint-plugin-security: "npm:4.2.1"
     eslint-plugin-sonarjs: "npm:4.2.3"
     eslint-plugin-unicorn: "npm:80.0.0"
+    eslint-plugin-zod: "npm:5.4.0"
     fs-extra: "npm:11.4.1"
     globals: "npm:17.15.0"
     is-what: "npm:5.5.7"
@@ -1168,6 +1169,16 @@ __metadata:
     eslint:
       optional: true
   checksum: 10c0/77c0f6b9d65f192e99cec4214b0eb083ec4cb4e8667ae167847cc9c3dd446f1419e830a8574a945520fa0181ee6b41e2422e5c4029a9fbc5bb2cd137c045dc23
+  languageName: node
+  linkType: hard
+
+"@eslint-zod/utils@npm:7.1.0":
+  version: 7.1.0
+  resolution: "@eslint-zod/utils@npm:7.1.0"
+  dependencies:
+    "@typescript-eslint/types": "npm:^8.70.0"
+    esquery: "npm:^1.6.0"
+  checksum: 10c0/2d91e69706fcf468fc08fae638d06f7c6d705fd9b375925c96cc8fc67cf6df173020002e5405ea67612a2953e07994fe62aa215dd53e6f9e45ac90cf67c6464a
   languageName: node
   linkType: hard
 
@@ -2118,7 +2129,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/types@npm:8.74.0, @typescript-eslint/types@npm:^8.74.0":
+"@typescript-eslint/types@npm:8.74.0, @typescript-eslint/types@npm:^8.70.0, @typescript-eslint/types@npm:^8.74.0":
   version: 8.74.0
   resolution: "@typescript-eslint/types@npm:8.74.0"
   checksum: 10c0/211e96af23e34e61a2d545e9438366ed6c63663fea52d1d6150f293668924df7b76d362e8dcadf47d706fbb4b16159d7f752d1220c8a4ae93706c59f3bc7a123
@@ -4502,6 +4513,27 @@ __metadata:
     typescript:
       optional: true
   checksum: 10c0/fe0f1e8c8209cff4aecb7ea5e16cb57e5ec6fbdf87018dba9bd9321fdcec9d60f622092d73278d2b5aa164df8db71d5b3b97f68b7146235418a97147f986d158
+  languageName: node
+  linkType: hard
+
+"eslint-plugin-zod@npm:5.4.0":
+  version: 5.4.0
+  resolution: "eslint-plugin-zod@npm:5.4.0"
+  dependencies:
+    "@eslint-zod/utils": "npm:7.1.0"
+    "@typescript-eslint/types": "npm:^8.70.0"
+  peerDependencies:
+    eslint: ^9 || ^10
+    oxlint: ^1.59.0
+    zod: ^4
+  peerDependenciesMeta:
+    eslint:
+      optional: true
+    oxlint:
+      optional: true
+    zod:
+      optional: true
+  checksum: 10c0/6aeb7784184b1a91e7fb870b92f3beeb5b3743d5df060e1264c8ce2de2dec27fa41cc39bac0bf49c8a86eba9f58755cb8a4e97ddcecbde80ae140dbead06eef3
   languageName: node
   linkType: hard
 

@@ -1,0 +1,22 @@
+[
+  {
+    "type": "object",
+    "properties": {
+      "allow": {
+        "type": "array",
+        "description": "Decides which object methods are allowed",
+        "items": {
+          "type": "string",
+          "enum": [
+            "object",
+            "looseObject",
+            "strictObject"
+          ]
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
+    "additionalProperties": false
+  }
+]

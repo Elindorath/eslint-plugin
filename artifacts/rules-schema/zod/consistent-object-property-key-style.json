@@ -1,0 +1,30 @@
+[
+  {
+    "type": "object",
+    "properties": {
+      "style": {
+        "description": "Decides which naming style to enforce for object property keys",
+        "type": "string",
+        "enum": [
+          "camelCase",
+          "snake_case"
+        ]
+      },
+      "allow": {
+        "description": "Decides which object schema creation methods are checked",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "object",
+            "looseObject",
+            "strictObject"
+          ]
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
+    "additionalProperties": false
+  }
+]

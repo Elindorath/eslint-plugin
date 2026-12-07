@@ -1,0 +1,16 @@
+[
+  {
+    "type": "object",
+    "properties": {
+      "style": {
+        "description": "Decides which style for zod array function",
+        "type": "string",
+        "enum": [
+          "function",
+          "method"
+        ]
+      }
+    },
+    "additionalProperties": false
+  }
+]

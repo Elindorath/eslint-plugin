@@ -31,6 +31,7 @@ import { libraryTanstackQuerySyntaxTypescriptConfig } from './configs/library-ta
 import { libraryVitestConfig } from './configs/library-vitest.ts'
 import { libraryVitestSyntaxTypescriptConfig } from './configs/library-vitest&syntax-typescript.ts'
 import { libraryVitestLayoutConfig } from './configs/library-vitest-layout.ts'
+import { libraryZodConfig } from './configs/library-zod.ts'
 import { sourceTypeCommonJsConfig } from './configs/source-type-commonjs.ts'
 import { syntaxJsxConfig } from './configs/syntax-jsx.ts'
 import { syntaxJsxLayoutConfig } from './configs/syntax-jsx-layout.ts'
@@ -60,7 +61,7 @@ type FileType = 'package-json' | 'source' | 'test'
 
 type Language = 'css' | 'javascript' | 'json5' | 'json' | 'jsonc' | 'markdown'
 
-type Library = 'aws' | 'eslint-plugin' | 'i18next' | 'jest' | 'react' | 'react-native' | 'tanstack-query' | 'vitest'
+type Library = 'aws' | 'eslint-plugin' | 'i18next' | 'jest' | 'react' | 'react-native' | 'tanstack-query' | 'vitest' | 'zod'
 
 /**
  * An entry applies when every value it names is active. `terms` holds the axis values a
@@ -123,6 +124,7 @@ const REGISTRY: RegistryEntry[] = [
   { config: libraryTanstackQueryConfig, layout: false, terms: { library: [TANSTACK_QUERY] } },
   { config: libraryVitestConfig, layout: false, terms: { library: ['vitest'] } },
   { config: libraryVitestLayoutConfig, layout: true, terms: { library: ['vitest'] } },
+  { config: libraryZodConfig, layout: false, terms: { library: ['zod'] } },
   {
     config: environmentNodeSourceTypeCommonJsConfig,
     layout: false,

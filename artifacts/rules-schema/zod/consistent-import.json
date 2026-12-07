@@ -1,0 +1,17 @@
+[
+  {
+    "type": "object",
+    "properties": {
+      "syntax": {
+        "description": "Specifies the import syntax to use for Zod.",
+        "type": "string",
+        "enum": [
+          "namespace",
+          "named",
+          "default"
+        ]
+      }
+    },
+    "additionalProperties": false
+  }
+]
