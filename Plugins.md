@@ -22,7 +22,6 @@
 | [eslint-plugin-jest][jest]                                         |
 | [eslint-plugin-jest-dom][jest-dom]                                 |
 | [eslint-plugin-jest-extended][jest-extended]                       |
-| [eslint-plugin-jest-formatting][jest-formatting]                   |
 | [eslint-plugin-jsonc][jsonc]                                       |
 | [eslint-plugin-jsx-a11y][jsx-a11y]                                 |
 | [eslint-plugin-listeners][listeners]                               |
@@ -138,7 +137,6 @@
 [jest]: https://github.com/jest-community/eslint-plugin-jest
 [jest-dom]: https://github.com/testing-library/eslint-plugin-jest-dom
 [jest-extended]: https://github.com/jest-community/eslint-plugin-jest-extended
-[jest-formatting]: https://github.com/dangreenisrael/eslint-plugin-jest-formatting
 [jsonc]: https://github.com/ota-meshi/eslint-plugin-jsonc
 [jsx-a11y]: https://github.com/jsx-eslint/eslint-plugin-jsx-a11y
 [listeners]: https://github.com/foad/eslint-plugin-listeners

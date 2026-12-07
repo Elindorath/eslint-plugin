@@ -1,5 +1,4 @@
 import jestPlugin from 'eslint-plugin-jest'
-import globals from 'globals'
 
 import { ERROR, OFF, WARN } from '../../../constants.ts'
 import type { FixedLinterConfig } from '../../../types.ts'
@@ -43,13 +42,10 @@ export const jestConfig: FixedLinterConfig = {
     jest: jestPlugin,
   },
 
-  /* ----- Language options ----- */
-  languageOptions: {
-    globals: {
-      ...globals.jest,
-    },
-  },
-
+  /*
+   * The Jest globals are left out: the 'jest/prefer-importing-jest-globals' rule has them imported,
+   * which `@typescript-eslint/no-shadow` reports when they are declared as globals
+   */
   rules: {
     'jest/consistent-test-it': [ERROR, {
       fn: 'test',
@@ -105,14 +101,6 @@ export const jestConfig: FixedLinterConfig = {
     'jest/no-unneeded-async-expect-function': [ERROR],
     // OFF as it requires TypeScript
     'jest/no-untyped-mock-factory': [OFF],
-    'jest/padding-around-after-all-blocks': [ERROR],
-    'jest/padding-around-after-each-blocks': [ERROR],
-    'jest/padding-around-all': [ERROR],
-    'jest/padding-around-before-all-blocks': [ERROR],
-    'jest/padding-around-before-each-blocks': [ERROR],
-    'jest/padding-around-describe-blocks': [ERROR],
-    'jest/padding-around-expect-groups': [ERROR],
-    'jest/padding-around-test-blocks': [ERROR],
     'jest/prefer-called-with': [ERROR],
     'jest/prefer-comparison-matcher': [ERROR],
     'jest/prefer-each': [ERROR],
