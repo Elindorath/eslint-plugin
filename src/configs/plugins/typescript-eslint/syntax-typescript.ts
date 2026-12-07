@@ -518,8 +518,7 @@ export const typescriptConfig: FixedLinterConfig = {
     '@typescript-eslint/default-param-last': [ERROR],
     '@typescript-eslint/dot-notation': [ERROR, {
       allowIndexSignaturePropertyAccess: false,
-      // Configured value
-      allowKeywords: false,
+      allowKeywords: true,
       allowPattern: '',
       allowPrivateClassPropertyAccess: false,
       allowProtectedClassPropertyAccess: false,
