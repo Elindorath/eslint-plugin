@@ -1,0 +1,83 @@
+[
+  {
+    "additionalProperties": false,
+    "properties": {
+      "ignoreCommands": {
+        "description": "Commands that should not be reported, e.g. because they are available on all platforms you target.",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "ignoreScriptPatterns": {
+        "description": "Regex patterns for script names to ignore.",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "ignoreScripts": {
+        "description": "Specific script names to ignore.",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "platforms": {
+        "description": "Platforms that scripts need to work on. Defaults to all platforms, except for install scripts and `prepare` of published packages, which default to the platforms allowed by the `os` field of package.json.",
+        "items": {
+          "enum": [
+            "darwin",
+            "linux",
+            "win32"
+          ],
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array",
+        "uniqueItems": true
+      },
+      "runner": {
+        "description": "What runs the scripts: a package manager, `node` for `node --run`, or a list of them, to report what breaks with any of them. Defaults to the package manager in `packageManager` or `devEngines.packageManager` fields of package.json, or the one detected for the project (e.g. from the lockfile at the root of a monorepo), or `npm` otherwise. Install scripts and `prepare` of published packages are always checked with all package managers.",
+        "oneOf": [
+          {
+            "description": "One runner.",
+            "enum": [
+              "aube",
+              "node",
+              "npm",
+              "pnpm",
+              "pnpm-10",
+              "upm",
+              "yarn",
+              "yarn-classic"
+            ]
+          },
+          {
+            "description": "Multiple runners.",
+            "items": {
+              "enum": [
+                "aube",
+                "node",
+                "npm",
+                "pnpm",
+                "pnpm-10",
+                "upm",
+                "yarn",
+                "yarn-classic"
+              ]
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          }
+        ]
+      },
+      "shellEmulator": {
+        "description": "Whether pnpm's `shell-emulator` setting is on, so that pnpm runs scripts with Yarn's portable shell, which supports POSIX shell syntax on all platforms.",
+        "type": "boolean"
+      }
+    },
+    "type": "object"
+  }
+]

@@ -40,6 +40,7 @@ const cspellConfig = defineConfig({
     'nonblock',
     'nonconstructor',
     'nonoctal',
+    'nonportable',
     'nonwords',
     'opensearchservice',
     'optionless',
