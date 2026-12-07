@@ -1,0 +1,21 @@
+[
+  {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "checkPluralization": {
+        "description": "Check that controller paths use plural resource names",
+        "type": "boolean"
+      },
+      "caseFormat": {
+        "description": "The case format to enforce for paths. Options: kebab-case, snake_case, camelCase",
+        "type": "string",
+        "enum": [
+          "kebab-case",
+          "snake_case",
+          "camelCase"
+        ]
+      }
+    }
+  }
+]

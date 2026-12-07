@@ -1,0 +1,17 @@
+[
+  {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "additionalCustomApiResponseDecorators": {
+        "description": "A list of custom api response decorators that this rule will use to validate",
+        "type": "array",
+        "minItems": 0,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+]

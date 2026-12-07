@@ -21,6 +21,10 @@ import { libraryI18nextConfig } from './configs/library-i18next.ts'
 import { libraryJestConfig } from './configs/library-jest.ts'
 import { libraryJestSyntaxTypescriptConfig } from './configs/library-jest&syntax-typescript.ts'
 import { libraryJestLayoutConfig } from './configs/library-jest-layout.ts'
+import { libraryNestjsConfig } from './configs/library-nestjs.ts'
+import { libraryNestjsSyntaxTypescriptConfig } from './configs/library-nestjs&syntax-typescript.ts'
+import { libraryNestjsSwaggerConfig } from './configs/library-nestjs-swagger.ts'
+import { libraryNestjsSwaggerSyntaxTypescriptConfig } from './configs/library-nestjs-swagger&syntax-typescript.ts'
 import { libraryReactConfig } from './configs/library-react.ts'
 import { libraryReactEnvironmentBrowserConfig } from './configs/library-react&environment-browser.ts'
 import { libraryReactLibraryTanstackQueryConfig } from './configs/library-react&library-tanstack-query.ts'
@@ -69,6 +73,10 @@ export const configs = {
   'library-jest': libraryJestConfig,
   'library-jest&syntax-typescript': libraryJestSyntaxTypescriptConfig,
   'library-jest-layout': libraryJestLayoutConfig,
+  'library-nestjs': libraryNestjsConfig,
+  'library-nestjs&syntax-typescript': libraryNestjsSyntaxTypescriptConfig,
+  'library-nestjs-swagger': libraryNestjsSwaggerConfig,
+  'library-nestjs-swagger&syntax-typescript': libraryNestjsSwaggerSyntaxTypescriptConfig,
   'library-react': libraryReactConfig,
   'library-react&environment-browser': libraryReactEnvironmentBrowserConfig,
   'library-react&library-tanstack-query': libraryReactLibraryTanstackQueryConfig,

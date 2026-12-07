@@ -1,0 +1,15 @@
+[
+  {
+    "type": "object",
+    "properties": {
+      "additionalDecorators": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "List of custom decorator names that should be treated as class-validator decorators"
+      }
+    },
+    "additionalProperties": false
+  }
+]
