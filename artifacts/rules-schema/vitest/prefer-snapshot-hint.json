@@ -1,0 +1,10 @@
+[
+  {
+    "description": "When to require snapshot hints.",
+    "type": "string",
+    "enum": [
+      "always",
+      "multi"
+    ]
+  }
+]

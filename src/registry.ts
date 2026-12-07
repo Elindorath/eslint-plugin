@@ -27,6 +27,9 @@ import { libraryReactNativeEnvironmentNativeConfig } from './configs/library-rea
 import { libraryReactNativeSyntaxJsxConfig } from './configs/library-react-native&syntax-jsx.ts'
 import { libraryTanstackQueryConfig } from './configs/library-tanstack-query.ts'
 import { libraryTanstackQuerySyntaxTypescriptConfig } from './configs/library-tanstack-query&syntax-typescript.ts'
+import { libraryVitestConfig } from './configs/library-vitest.ts'
+import { libraryVitestSyntaxTypescriptConfig } from './configs/library-vitest&syntax-typescript.ts'
+import { libraryVitestLayoutConfig } from './configs/library-vitest-layout.ts'
 import { sourceTypeCommonJsConfig } from './configs/source-type-commonjs.ts'
 import { syntaxJsxConfig } from './configs/syntax-jsx.ts'
 import { syntaxJsxLayoutConfig } from './configs/syntax-jsx-layout.ts'
@@ -56,7 +59,7 @@ type FileType = 'source' | 'test'
 
 type Language = 'css' | 'javascript' | 'json5' | 'json' | 'jsonc' | 'markdown'
 
-type Library = 'aws' | 'eslint-plugin' | 'i18next' | 'jest' | 'react' | 'react-native' | 'tanstack-query'
+type Library = 'aws' | 'eslint-plugin' | 'i18next' | 'jest' | 'react' | 'react-native' | 'tanstack-query' | 'vitest'
 
 /**
  * An entry applies when every value it names is active. `terms` holds the axis values a
@@ -117,6 +120,8 @@ const REGISTRY: RegistryEntry[] = [
   { config: libraryJestLayoutConfig, layout: true, terms: { library: ['jest'] } },
   { config: libraryReactConfig, layout: false, terms: { library: ['react'] } },
   { config: libraryTanstackQueryConfig, layout: false, terms: { library: [TANSTACK_QUERY] } },
+  { config: libraryVitestConfig, layout: false, terms: { library: ['vitest'] } },
+  { config: libraryVitestLayoutConfig, layout: true, terms: { library: ['vitest'] } },
   {
     config: environmentNodeSourceTypeCommonJsConfig,
     layout: false,
@@ -176,6 +181,11 @@ const REGISTRY: RegistryEntry[] = [
     config: libraryTanstackQuerySyntaxTypescriptConfig,
     layout: false,
     terms: { library: [TANSTACK_QUERY], syntax: ['typescript'] },
+  },
+  {
+    config: libraryVitestSyntaxTypescriptConfig,
+    layout: false,
+    terms: { library: ['vitest'], syntax: ['typescript'] },
   },
 ]
 

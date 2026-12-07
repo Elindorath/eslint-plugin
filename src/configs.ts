@@ -27,6 +27,9 @@ import { libraryReactSyntaxJsxConfig } from './configs/library-react&syntax-jsx.
 import { libraryReactNativeSyntaxJsxConfig } from './configs/library-react-native&syntax-jsx.ts'
 import { libraryTanstackQueryConfig } from './configs/library-tanstack-query.ts'
 import { libraryTanstackQuerySyntaxTypescriptConfig } from './configs/library-tanstack-query&syntax-typescript.ts'
+import { libraryVitestConfig } from './configs/library-vitest.ts'
+import { libraryVitestSyntaxTypescriptConfig } from './configs/library-vitest&syntax-typescript.ts'
+import { libraryVitestLayoutConfig } from './configs/library-vitest-layout.ts'
 import { projectEslintPluginConfig } from './configs/projects/eslint-plugin.ts'
 import { projectReactConfig } from './configs/projects/react.ts'
 import { projectReactNativeConfig } from './configs/projects/react-native.ts'
@@ -70,6 +73,9 @@ export const configs = {
   'library-react-native&syntax-jsx': libraryReactNativeSyntaxJsxConfig,
   'library-tanstack-query': libraryTanstackQueryConfig,
   'library-tanstack-query&syntax-typescript': libraryTanstackQuerySyntaxTypescriptConfig,
+  'library-vitest': libraryVitestConfig,
+  'library-vitest&syntax-typescript': libraryVitestSyntaxTypescriptConfig,
+  'library-vitest-layout': libraryVitestLayoutConfig,
   'project-eslint-plugin': projectEslintPluginConfig,
   'project-react': projectReactConfig,
   'project-react-native': projectReactNativeConfig,

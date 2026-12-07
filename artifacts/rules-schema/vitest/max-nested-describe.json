@@ -1,0 +1,12 @@
+[
+  {
+    "type": "object",
+    "properties": {
+      "max": {
+        "description": "Maximum allowed nesting depth for `describe` blocks.",
+        "type": "number"
+      }
+    },
+    "additionalProperties": false
+  }
+]

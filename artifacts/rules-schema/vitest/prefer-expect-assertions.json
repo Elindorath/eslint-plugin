@@ -1,0 +1,24 @@
+[
+  {
+    "type": "object",
+    "properties": {
+      "onlyFunctionsWithAsyncKeyword": {
+        "description": "Only check test functions declared with the async keyword.",
+        "type": "boolean"
+      },
+      "onlyFunctionsWithExpectInLoop": {
+        "description": "Only check test functions that contain `expect` inside loops.",
+        "type": "boolean"
+      },
+      "onlyFunctionsWithExpectInCallback": {
+        "description": "Only check test functions that contain `expect` in callbacks.",
+        "type": "boolean"
+      },
+      "disallowHasAssertions": {
+        "description": "Warn when `expect.hasAssertions()` is used instead of `expect.assertions()`.",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false
+  }
+]

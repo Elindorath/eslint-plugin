@@ -12,6 +12,7 @@
 | [@eslint/markdown][markdown]                                       |
 | [@stylistic/eslint-plugin][@stylistic]                             |
 | [@tanstack/eslint-plugin-query][@tanstack/query]                   |
+| [@vitest/eslint-plugin][@vitest]                                   |
 | [eslint][eslint]                                                   |
 | [eslint-plugin-array-func][array-func]                             |
 | [eslint-plugin-canonical][canonical]                               |
@@ -127,6 +128,7 @@
 [markdown]: https://github.com/eslint/markdown
 [@stylistic]: https://github.com/eslint-stylistic/eslint-stylistic
 [@tanstack/query]: https://tanstack.com/query/latest/docs/eslint/eslint-plugin-query
+[@vitest]: https://github.com/vitest-dev/eslint-plugin-vitest
 [eslint]: https://github.com/eslint/eslint
 [array-func]: https://github.com/freaktechnik/eslint-plugin-array-func
 [canonical]: https://github.com/gajus/eslint-plugin-canonical
