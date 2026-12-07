@@ -270,9 +270,8 @@ export const importJavascriptConfig: FixedLinterConfig = {
     'import-x/no-named-default': [ERROR],
     // OFF as we prefer named exports in regards to tree-shaking
     'import-x/no-named-export': [OFF],
-    // OFF as namespace imports can improve readability
-    'import-x/no-namespace': [OFF, {
-      ignore: [''],
+    'import-x/no-namespace': [ERROR, {
+      ignore: [],
     }],
     'import-x/no-rename-default': [ERROR, {
       // Configured value

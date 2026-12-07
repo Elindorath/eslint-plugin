@@ -105,7 +105,7 @@ export const projectEslintPluginConfig = [
   {
     rules: {
       // OFF as this repository hands whole module objects to ESLint, be it parsers or the utility namespace it exposes
-      'sonarjs/no-wildcard-import': [OFF],
+      'import-x/no-namespace': [OFF],
     },
   },
 ]
