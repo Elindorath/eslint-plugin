@@ -230,7 +230,7 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
   'libraries': {
     // The test override gets a full configuration, which keeps the declaration's rules
     expectedRules: {
-      'libraries/example.test.ts': { '@typescript-eslint/no-magic-numbers': 'off', 'sonarjs/assertions-in-tests': 'on' },
+      'libraries/example.test.ts': { '@typescript-eslint/no-magic-numbers': 'off', 'jest/padding-around-all': 'on', 'sonarjs/assertions-in-tests': 'on' },
       'libraries/example.ts': { '@typescript-eslint/no-magic-numbers': 'off' },
     },
     files: {
