@@ -851,7 +851,7 @@ __metadata:
     "@types/json-schema": "npm:7.0.15"
     "@types/node": "npm:26.6.11"
     "@vitest/eslint-plugin": "npm:1.6.28"
-    ajv: "npm:6.12.6"
+    ajv: "npm:6.15.0"
     better-typescript-lib: "npm:2.12.0"
     case-anything: "npm:3.1.7"
     cspell: "npm:10.7.0"
@@ -2670,7 +2670,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ajv@npm:6.12.6, ajv@npm:^6.12.4":
+"ajv@npm:6.15.0":
+  version: 6.15.0
+  resolution: "ajv@npm:6.15.0"
+  dependencies:
+    fast-deep-equal: "npm:^3.1.1"
+    fast-json-stable-stringify: "npm:^2.0.0"
+    json-schema-traverse: "npm:^0.4.1"
+    uri-js: "npm:^4.2.2"
+  checksum: 10c0/67966499dd272ecde1c2e467084411132891523d057487587879d39ac04207f4351b7b2324c83198013967fbfa632c1612adc960114a30770fbe07a0773b32c2
+  languageName: node
+  linkType: hard
+
+"ajv@npm:^6.12.4":
   version: 6.12.6
   resolution: "ajv@npm:6.12.6"
   dependencies:

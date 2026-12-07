@@ -105,7 +105,7 @@
     "@types/fs-extra": "11.0.4",
     "@types/json-schema": "7.0.15",
     "@types/node": "26.6.11",
-    "ajv": "6.12.6",
+    "ajv": "6.15.0",
     "better-typescript-lib": "2.12.0",
     "case-anything": "3.1.7",
     "cspell": "10.7.0",
