@@ -1,0 +1,17 @@
+[
+  {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "additionalSwaggerDecorators": {
+        "description": "Custom method or controller decorators that provide both multipart consumption and the upload body schema.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 0
+      }
+    }
+  }
+]

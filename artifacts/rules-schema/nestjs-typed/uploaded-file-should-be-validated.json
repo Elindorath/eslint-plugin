@@ -1,0 +1,26 @@
+[
+  {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "additionalFileValidationDecorators": {
+        "description": "Custom method or controller decorators that establish file-upload validation.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 0
+      },
+      "additionalFileValidationPipes": {
+        "description": "Custom pipe constructor names accepted as uploaded-file validation.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 0
+      }
+    }
+  }
+]

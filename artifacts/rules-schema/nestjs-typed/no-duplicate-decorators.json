@@ -1,0 +1,17 @@
+[
+  {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "customList": {
+        "description": "A list of custom decorators that this rule will validate for duplicates",
+        "type": "array",
+        "minItems": 0,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+]

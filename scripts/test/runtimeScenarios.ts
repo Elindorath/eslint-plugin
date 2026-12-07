@@ -88,7 +88,11 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
     // The test override gets a full configuration, which keeps the declaration's rules
     expectedRules: {
       'libraries/example.test.ts': { '@typescript-eslint/no-magic-numbers': 'off', 'jest/padding-around-all': 'on', 'sonarjs/assertions-in-tests': 'on' },
-      'libraries/example.ts': { '@typescript-eslint/no-magic-numbers': 'off', 'zod/consistent-import': 'on' },
+      'libraries/example.ts': {
+        '@darraghor/nestjs-typed/injectable-should-be-provided': 'on',
+        '@typescript-eslint/no-magic-numbers': 'off',
+        'zod/consistent-import': 'on',
+      },
     },
     files: {
       'libraries/Counter.tsx': TSX,
@@ -100,7 +104,7 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
         environment: ['browser', 'node'],
         files: ['**/*.ts', '**/*.tsx'],
         layout: true,
-        library: ['aws', 'eslint-plugin', 'i18next', 'jest', 'react', 'tanstack-query', 'zod'],
+        library: ['aws', 'eslint-plugin', 'i18next', 'jest', 'nestjs', 'nestjs-swagger', 'react', 'tanstack-query', 'zod'],
         overrides: [{ files: [TEST_FILES], fileType: 'test' }],
         rules: { '@typescript-eslint/no-magic-numbers': ['off'] },
         syntax: ['typescript', 'jsx'],

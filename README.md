@@ -11,7 +11,7 @@ We define 6 axes of rules:
 - Syntax: jsx, typescript. Those are rules that only apply for code written in a specific syntax. File names containing those rules are formatted as `syntax-${syntaxIdentifier}`.
 - Environment: browser, native, node. Those are rules that only apply for code executed in specific environment. File names containing those rules are formatted as `environment-${environmentIdentifier}`.
 - File type: package-json, source, test. Those are rules that only apply to test files or to `package.json` files, files being source files by default. The package-json rules also need the json language. File names containing those rules are formatted as `file-type-${fileTypeIdentifier}`.
-- Library: aws, eslint-plugin, i18next, jest, react, react-native, tanstack-query, vitest, zod. Those are rules that only apply for code using specific library. File names containing those rules are formatted as `library-${libraryIdentifier}`. Declaring both jest and vitest on the same files isn't supported. The zod rules expect Zod 4.6 or later.
+- Library: aws, eslint-plugin, i18next, jest, nestjs, nestjs-swagger, react, react-native, tanstack-query, vitest, zod. Those are rules that only apply for code using specific library. File names containing those rules are formatted as `library-${libraryIdentifier}`. Declaring both jest and vitest on the same files isn't supported. The zod rules expect Zod 4.6 or later.
 
 Additionally, as [Eslint deprecated rules for layout issues](https://eslint.org/blog/2023/10/deprecating-formatting-rules/), we isolate those rules in their own file by adding the suffix `-layout`. We may use a formatter like [Prettier](https://prettier.io/) or [dprint](https://dprint.dev/) in the future and doing so should help the transition.
 
@@ -58,7 +58,7 @@ elindorath.defineProject({
 
 ESLint reads the configuration file closest to each linted file, but the working directory stays wherever the command runs: an editor, a hook at the root of a monorepo, or `eslint packages/app` from there. `root: import.meta.dirname` reads the project from the directory of the configuration file whatever the working directory. In a monorepo, each package gets its own configuration file and its own declaration.
 
-They point the TypeScript parser and import resolver, the `package.json` that `import-x/no-extraneous-dependencies` and `eslint-plugin/require-meta-docs-url` read, and the TypeScript configuration `no-unreachable` depends on: the compiler already fails on unreachable code when `allowUnreachableCode` is `false`, so the rule is turned off there.
+They point the TypeScript parser and import resolver, the `package.json` that `import-x/no-extraneous-dependencies` and `eslint-plugin/require-meta-docs-url` read, the directory `@darraghor/nestjs-typed/injectable-should-be-provided` searches for NestJS modules, and the TypeScript configuration `no-unreachable` depends on: the compiler already fails on unreachable code when `allowUnreachableCode` is `false`, so the rule is turned off there.
 
 ### Naming what the rules cannot guess
 

@@ -33,6 +33,7 @@ type ResolvedSources = {
 
 const DEFAULT_TSCONFIG = 'tsconfig.json'
 const DOCUMENTATION_URL_RULE = 'eslint-plugin/require-meta-docs-url'
+const INJECTABLE_SOURCES = { option: 'src', rule: '@darraghor/nestjs-typed/injectable-should-be-provided' }
 const MODULE_SOURCES = { option: 'src', rule: 'import-x/no-unused-modules' }
 const PACKAGE_DIRECTORY = { option: 'packageDir', rule: 'import-x/no-extraneous-dependencies' }
 const PARSER_PROJECT_OPTION = 'project'
@@ -41,7 +42,7 @@ const UNREACHABLE_RULE = 'no-unreachable'
 
 const SOURCE_WRITES: WrittenTargets = {
   parserOptions: [PARSER_PROJECT_OPTION],
-  ruleOptions: [MODULE_SOURCES, PACKAGE_DIRECTORY],
+  ruleOptions: [INJECTABLE_SOURCES, MODULE_SOURCES, PACKAGE_DIRECTORY],
   rules: [DOCUMENTATION_URL_RULE, UNREACHABLE_RULE],
   settings: [{ key: RESOLVER_SETTING }],
 }
@@ -108,9 +109,10 @@ function resolveProjectSources(declared: ProjectSources): ResolvedSources {
 function writeRootOptions(rules: FixedRulesRecord, root: string): FixedRulesRecord {
   const withPackageDirectory = writeRuleOption(rules, PACKAGE_DIRECTORY.rule, { option: PACKAGE_DIRECTORY.option, value: root })
   const withSources = writeRuleOption(withPackageDirectory, MODULE_SOURCES.rule, { option: MODULE_SOURCES.option, value: [root] })
+  const withInjectableSources = writeRuleOption(withSources, INJECTABLE_SOURCES.rule, { option: INJECTABLE_SOURCES.option, value: [root] })
 
   // The entry is replaced rather than spread, as spreading its options would read the package before ESLint resolves them
-  return rewriteRule(withSources, DOCUMENTATION_URL_RULE, ([severity]) => {
+  return rewriteRule(withInjectableSources, DOCUMENTATION_URL_RULE, ([severity]) => {
     return getDocumentationUrlRuleEntry(severity, root)
   })
 }

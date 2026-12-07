@@ -1,0 +1,26 @@
+[
+  {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "additionalTypeDecorators": {
+        "description": "A list of custom type decorators that this rule will use to validate",
+        "type": "array",
+        "minItems": 0,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalCustomValidatorDecorators": {
+        "description": "A list of custom validator decorators that this rule will use to validate",
+        "type": "array",
+        "minItems": 0,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+]

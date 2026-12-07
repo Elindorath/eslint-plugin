@@ -15,6 +15,7 @@ const cspellConfig = defineConfig({
     'chunkname',
     'combinators',
     'commonmark',
+    'darraghor',
     'definitelytyped',
     'elindorath',
     'esmodule',

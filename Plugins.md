@@ -5,6 +5,7 @@
 | Name                                                               |
 | ------------------------------------------------------------------ |
 | [@cspell/eslint-plugin][cspell]                                    |
+| [@darraghor/eslint-plugin-nestjs-typed][@darraghor/nestjs-typed]   |
 | [@eslint-community/eslint-plugin-eslint-comments][eslint-comments] |
 | [@eslint-react/eslint-plugin][@eslint-react]                       |
 | [@eslint/css][css]                                                 |
@@ -95,6 +96,7 @@
 | [eslint-plugin-jsx-expressions][jsx-expressions]             |                                                    |
 | [eslint-plugin-tsdoc][tsdoc]                                 |                                                    |
 | [eslint-plugin-drizzle][drizzle]                             |                                                    |
+| [eslint-plugin-typeorm-typescript][typeorm-typescript]       |                                                    |
 
 ## Removed
 
@@ -120,6 +122,7 @@
 
 <!-- Included -->
 [cspell]: https://github.com/streetsidesoftware/cspell/tree/main/packages/cspell-eslint-plugin
+[@darraghor/nestjs-typed]: https://github.com/darraghoriordan/eslint-plugin-nestjs-typed
 [eslint-comments]: https://github.com/eslint-community/eslint-plugin-eslint-comments
 [@eslint-react]: https://github.com/Rel1cx/eslint-react
 [css]: https://github.com/eslint/css
@@ -207,6 +210,7 @@
 [jsx-expressions]: https://github.com/hluisson/eslint-plugin-jsx-expressions
 [tsdoc]: https://tsdoc.org/pages/packages/eslint-plugin-tsdoc
 [drizzle]: https://github.com/drizzle-team/drizzle-orm/tree/main/eslint-plugin-drizzle
+[typeorm-typescript]: https://github.com/daniel7grant/eslint-plugin-typeorm-typescript
 
 <!-- Removed -->
 [@mysticatea]: https://github.com/mysticatea/eslint-plugin

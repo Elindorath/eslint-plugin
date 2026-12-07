@@ -1,0 +1,12 @@
+[
+  {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "checkRedundantRequired": {
+        "description": "Check for redundant 'required: true' in @ApiProperty (default: true)",
+        "type": "boolean"
+      }
+    }
+  }
+]

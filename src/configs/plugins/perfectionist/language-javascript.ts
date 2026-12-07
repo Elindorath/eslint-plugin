@@ -104,7 +104,8 @@ export const perfectionistJavascriptConfig: FixedLinterConfig = {
       // Configured value
       newlinesBetween: 1,
       newlinesBetweenOverloadSignatures: 0,
-      newlinesInside: 'newlinesBetween',
+      // Configured value, as `@stylistic/lines-between-class-members` asks for a blank line between every member
+      newlinesInside: 1,
       useConfigurationIf: {},
       useExperimentalDependencyDetection: true,
     }],
