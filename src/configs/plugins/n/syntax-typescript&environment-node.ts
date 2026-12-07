@@ -1,5 +1,6 @@
 import nPlugin from 'eslint-plugin-n'
 
+import { OFF } from '../../../constants.ts'
 import type { FixedLinterConfig } from '../../../types.ts'
 import { getRuleConfigOverride } from '../../../utilities.ts'
 
@@ -41,5 +42,7 @@ export const nTypescriptNodeConfig: FixedLinterConfig = {
     'n/no-unpublished-import': getRuleConfigOverride('n/no-unpublished-import', nNodeConfig, {
       ignoreTypeImport: true,
     }),
+    // OFF as `@typescript-eslint/no-shadow` replaces it
+    'no-shadow': [OFF],
   },
 }
