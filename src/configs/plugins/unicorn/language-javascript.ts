@@ -311,13 +311,8 @@ export const unicornJavascriptConfig: FixedLinterConfig = {
     'unicorn/no-unnecessary-parameters': [ERROR, {
       minimumCallCount: 2,
     }],
-    // TODO: Should be configured for every supported environments
-    'unicorn/no-unnecessary-polyfills': [ERROR, {
-      // Configured value
-      targets: {
-        node: 'current',
-      },
-    }],
+    // Reads the targets from the Browserslist configuration or the closest `engines`, unless `defineProject` declares them
+    'unicorn/no-unnecessary-polyfills': [ERROR],
     'unicorn/no-unnecessary-slice-end': [ERROR],
     'unicorn/no-unnecessary-splice': [ERROR],
     'unicorn/no-unnecessary-string-trim': [ERROR],

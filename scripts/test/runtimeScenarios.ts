@@ -5,6 +5,9 @@ import type { Linter } from 'eslint'
 import type { Except } from 'type-fest'
 
 
+// Whether each listed rule is enabled for the file
+type ExpectedRules = { [filePath: string]: { [ruleId: string]: 'off' | 'on'; }; }
+
 type PluginExports = {
   configs: typeof configs;
   defineProject: typeof defineProject;
@@ -14,6 +17,7 @@ type RuntimeScenario = {
   // Paths are relative to the fixture directory
   files: { [filePath: string]: string; };
   getConfig: (pluginExports: PluginExports) => ScenarioConfig[];
+  expectedRules?: ExpectedRules;
 }
 
 // Exported configurations write rule entries as plain arrays
@@ -143,10 +147,22 @@ const PACKAGE_JSON = `{
 }
 `
 
+// A package of the monorepo is read only through its own TypeScript configuration
 const TSCONFIG = JSON.stringify({
   compilerOptions: {
     allowJs: true,
     jsx: 'preserve',
+    module: 'Preserve',
+    strict: true,
+    target: 'ESNext',
+  },
+  exclude: ['monorepo/packages'],
+})
+
+// The compiler fails on unreachable code with this, so `defineProject` turns `no-unreachable` off
+const STRICT_TSCONFIG = JSON.stringify({
+  compilerOptions: {
+    allowUnreachableCode: false,
     module: 'Preserve',
     strict: true,
     target: 'ESNext',
@@ -195,6 +211,11 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
     },
   },
   'libraries': {
+    // The test override gets a full configuration, which keeps the declaration's rules
+    expectedRules: {
+      'libraries/example.test.ts': { '@typescript-eslint/no-magic-numbers': 'off', 'sonarjs/assertions-in-tests': 'on' },
+      'libraries/example.ts': { '@typescript-eslint/no-magic-numbers': 'off' },
+    },
     files: {
       'libraries/Counter.tsx': TSX,
       'libraries/example.test.ts': JEST,
@@ -207,6 +228,7 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
         layout: true,
         library: ['aws', 'eslint-plugin', 'i18next', 'jest', 'react', 'tanstack-query'],
         overrides: [{ files: ['**/*.test.ts'], fileType: 'test' }],
+        rules: { '@typescript-eslint/no-magic-numbers': ['off'] },
         syntax: ['typescript', 'jsx'],
       })
     },
@@ -215,6 +237,28 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
     files: { 'markdown/README.md': MARKDOWN },
     getConfig: (pluginExports) => {
       return pluginExports.defineProject({ files: ['**/*.md'], language: 'markdown' })
+    },
+  },
+  'monorepo': {
+    files: {
+      'monorepo/packages/app/src/example.ts': TYPESCRIPT,
+      'monorepo/src/example.ts': TYPESCRIPT,
+    },
+    // Each package declares its own project, as its own configuration file would
+    getConfig: (pluginExports) => {
+      return [
+        ...pluginExports.defineProject({
+          environment: ['node'],
+          files: ['monorepo/src/**/*.ts'],
+          syntax: ['typescript'],
+        }),
+        ...pluginExports.defineProject({
+          environment: ['node'],
+          files: ['monorepo/packages/app/**/*.ts'],
+          project: { root: 'monorepo/packages/app', targets: { browsers: 'defaults', node: '22' } },
+          syntax: ['typescript'],
+        }),
+      ]
     },
   },
   'project-eslint-plugin': {
@@ -262,10 +306,12 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
 
 // Written at the root of the fixture directory, which stands for a consumer project
 const projectFiles = {
+  'monorepo/packages/app/package.json': PACKAGE_JSON,
+  'monorepo/packages/app/tsconfig.json': STRICT_TSCONFIG,
   'package.json': PACKAGE_JSON,
   'tsconfig.json': TSCONFIG,
 }
 
 export { projectFiles, runtimeScenarios }
 
-export type { PluginExports, RuntimeScenario }
+export type { ExpectedRules, PluginExports, RuntimeScenario }

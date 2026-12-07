@@ -1,6 +1,12 @@
 import { mergeConfigs } from './configMerger.ts'
+import { applyProjectNames } from './projectNames.ts'
+import { applyProjectSources, resolveProjectSources } from './projectSources.ts'
+import { applyProjectTargets } from './projectTargets.ts'
 import { selectConfigs } from './registry.ts'
 
+import type { ProjectNames } from './projectNames.ts'
+import type { ProjectSources, ResolvedSources } from './projectSources.ts'
+import type { ProjectTargets } from './projectTargets.ts'
 import type { Axes } from './registry.ts'
 import type { FixedLinterConfig, FixedRulesRecord } from './types.ts'
 
@@ -11,12 +17,36 @@ import type { FixedLinterConfig, FixedRulesRecord } from './types.ts'
  */
 type ProjectDeclaration = ProjectGroup & {
   overrides?: ProjectGroup[];
+  project?: ProjectSettings;
 }
 
 type ProjectGroup = Partial<Axes> & {
   files?: string[];
   layout?: boolean;
   rules?: FixedRulesRecord;
+}
+
+type ProjectReading = {
+  sources: ResolvedSources;
+  targets: ProjectTargets;
+}
+
+/**
+ * What the configurations need to know about the project: where to read it, and what they cannot
+ * read from it. It applies to every group of the declaration.
+ */
+type ProjectSettings = ProjectSources & {
+
+  /** The names this codebase gives its own components, hooks, functions and modules. */
+  names?: ProjectNames;
+
+  /** The environments the project runs in. */
+  targets?: ProjectTargets;
+}
+
+type ResolvedGroup = {
+  axes: Axes;
+  hasLayout: boolean;
 }
 
 const DEFAULT_AXES: Axes = {
@@ -30,29 +60,37 @@ const DEFAULT_AXES: Axes = {
 
 /** Turns a file architecture into the configurations the declared axes call for. */
 export function defineProject(declaration: ProjectDeclaration): FixedLinterConfig[] {
-  const { overrides = [], ...rootGroup } = declaration
-  const rootAxes = resolveAxes(DEFAULT_AXES, rootGroup)
+  const { overrides = [], project = {}, ...rootGroup } = declaration
+  const { names = {}, targets = {}, ...sources } = project
+  const reading: ProjectReading = { sources: resolveProjectSources(sources), targets }
+  const root: ResolvedGroup = {
+    axes: resolveAxes(DEFAULT_AXES, rootGroup),
+    hasLayout: rootGroup.layout ?? false,
+  }
 
   return [
-    buildGroupConfig(rootGroup, rootAxes, rootGroup.layout ?? false),
+    buildGroupConfig(rootGroup, root, reading),
     ...overrides.map((override) => {
-      const overrideAxes = resolveAxes(rootAxes, override)
-      const hasRootLayout = rootGroup.layout ?? false
-      const hasSameLayout = (override.layout ?? hasRootLayout) === hasRootLayout
+      const resolved: ResolvedGroup = {
+        axes: resolveAxes(root.axes, override),
+        hasLayout: override.layout ?? root.hasLayout,
+      }
 
-      /*
-       * A group that moves no axis is already covered by the one it belongs to, so it carries what
-       * it adds and nothing else
-       */
-      return (hasSameLayout && isSameAxes(rootAxes, overrideAxes))
+      // A group that moves no axis is already covered by the declaration, so it carries what it adds and nothing else
+      return isSameGroup(root, resolved)
         ? buildOwnConfig(override)
-        : buildGroupConfig(override, overrideAxes, override.layout ?? hasRootLayout)
+        : buildGroupConfig(withDeclarationRules(override, rootGroup), resolved, reading)
     }),
-  ]
+  ].map((config) => {
+    return applyProjectNames(config, names)
+  })
 }
 
-function buildGroupConfig(group: ProjectGroup, axes: Axes, hasLayout: boolean): FixedLinterConfig {
-  return mergeConfigs(...selectConfigs(axes, hasLayout), buildOwnConfig(group))
+// The sources and targets are applied before the group's own rules, which keep the last word
+function buildGroupConfig(group: ProjectGroup, { axes, hasLayout }: ResolvedGroup, { sources, targets }: ProjectReading): FixedLinterConfig {
+  const axesConfig = mergeConfigs(...selectConfigs(axes, hasLayout))
+
+  return mergeConfigs(applyProjectTargets(applyProjectSources(axesConfig, sources), targets), buildOwnConfig(group))
 }
 
 function buildOwnConfig(group: ProjectGroup): FixedLinterConfig {
@@ -70,6 +108,10 @@ function isSameAxes(left: Axes, right: Axes) {
   return isSameValues(left.syntax, right.syntax)
     && isSameValues(left.environment, right.environment)
     && isSameValues(left.library, right.library)
+}
+
+function isSameGroup(left: ResolvedGroup, right: ResolvedGroup) {
+  return left.hasLayout === right.hasLayout && isSameAxes(left.axes, right.axes)
 }
 
 function isSameValues<Value>(left: Value[], right: Value[]) {
@@ -90,4 +132,9 @@ function resolveAxes(inherited: Axes, group: ProjectGroup): Axes {
   }
 }
 
-export type { ProjectDeclaration, ProjectGroup }
+// A full configuration sets every rule again after the declaration, so it carries the declaration's rules under its own
+function withDeclarationRules(group: ProjectGroup, declaration: ProjectGroup): ProjectGroup {
+  return (declaration.rules === undefined) ? group : { ...group, rules: { ...declaration.rules, ...group.rules } }
+}
+
+export type { ProjectDeclaration, ProjectGroup, ProjectSettings }

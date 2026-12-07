@@ -179,15 +179,9 @@ const REGISTRY: RegistryEntry[] = [
   },
 ]
 
-/** Selects every configuration whose axis values are all active, in registry order. */
-export function selectConfigs(axes: Axes, hasLayout: boolean): FixedLinterConfig[] {
-  return REGISTRY
-    .filter((entry) => {
-      return (!entry.layout || hasLayout) && isEntryActive(entry.terms, axes)
-    })
-    .map((entry) => {
-      return entry.config
-    })
+export {
+  listRegisteredConfigs,
+  selectConfigs,
 }
 
 function isEntryActive(terms: RegistryTerms, axes: Axes) {
@@ -208,6 +202,23 @@ function isSetActive<Value>(termValues: Value[] | undefined, activeValues: Value
   return termValues?.every((termValue) => {
     return activeValues.includes(termValue)
   }) ?? true
+}
+
+function listRegisteredConfigs(): FixedLinterConfig[] {
+  return REGISTRY.map((entry) => {
+    return entry.config
+  })
+}
+
+/** Selects every configuration whose axis values are all active, in registry order. */
+function selectConfigs(axes: Axes, hasLayout: boolean): FixedLinterConfig[] {
+  return REGISTRY
+    .filter((entry) => {
+      return (!entry.layout || hasLayout) && isEntryActive(entry.terms, axes)
+    })
+    .map((entry) => {
+      return entry.config
+    })
 }
 
 export type { Axes, Environment, FileType, Language, Library, SourceType, Syntax }

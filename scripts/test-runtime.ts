@@ -11,12 +11,12 @@ import { projectFiles, runtimeScenarios } from './test/runtimeScenarios.ts'
 
 import type { Linter } from 'eslint'
 
-import type { PluginExports, RuntimeScenario } from './test/runtimeScenarios.ts'
+import type { ExpectedRules, PluginExports, RuntimeScenario } from './test/runtimeScenarios.ts'
 
 /**
  * `test-schema` and `test-update` read rules without running them. Here every rule an exported
  * configuration enables runs on a fixture, so that a rule throwing while loading or linting fails
- * the check. What the rules report is ignored.
+ * the check. What the rules report is ignored, but a scenario can state which rules a file gets.
  */
 
 type Crash = {
@@ -34,6 +34,7 @@ type ScenarioEntry = [string, RuntimeScenario]
 type ScenarioOutcome = {
   crashes: Crash[];
   ranRuleIds: string[];
+  ruleMismatches: string[];
   unparsedFiles: string[];
 }
 
@@ -51,10 +52,16 @@ try {
   await rm(fixtureDirectory, { force: true, recursive: true })
 }
 
-async function collectOutcome(eslint: ESLint, filePaths: string[]): Promise<ScenarioOutcome> {
+async function collectOutcome(eslint: ESLint, scenario: RuntimeScenario): Promise<ScenarioOutcome> {
+  const filePaths = Object.keys(scenario.files)
   const results = await eslint.lintFiles(filePaths)
 
-  return { crashes: [], ranRuleIds: await getRanRuleIds(eslint, filePaths), unparsedFiles: collectUnparsedFiles(results) }
+  return {
+    crashes: [],
+    ranRuleIds: await getRanRuleIds(eslint, filePaths),
+    ruleMismatches: await findRuleMismatches(eslint, scenario.expectedRules),
+    unparsedFiles: collectUnparsedFiles(results),
+  }
 }
 
 function collectUnparsedFiles(results: ESLint.LintResult[]) {
@@ -97,6 +104,22 @@ function describeCrash(error: unknown, scenarioName: string): Crash {
     : (/^Error while loading rule '(?<ruleId>[^']+)'/u).exec(error.message)?.groups?.ruleId
 
   return { ruleId, scenarioName, message: error.message.split('\n', FIRST_LINE_ONLY)[0] }
+}
+
+async function findRuleMismatches(eslint: ESLint, expectedRules: ExpectedRules = {}) {
+  const mismatches = await Promise.all(Object.entries(expectedRules).map(async ([filePath, expectedStates]) => {
+    const enabledRuleIds = getEnabledRuleIds([await eslint.calculateConfigForFile(filePath)])
+
+    return Object.entries(expectedStates)
+      .filter(([ruleId, expectedState]) => {
+        return (expectedState === 'on') !== enabledRuleIds.has(ruleId)
+      })
+      .map(([ruleId, expectedState]) => {
+        return `${filePath}: '${ruleId}' should be ${expectedState}`
+      })
+  }))
+
+  return mismatches.flat()
 }
 
 // A rule usually crashes the same way in every scenario enabling it, so it is listed once
@@ -153,7 +176,7 @@ async function lintScenario(scenarioEntry: ScenarioEntry, pluginExports: PluginE
   const { crash } = run
 
   if (crash.ruleId === undefined || crashedRuleIds.includes(crash.ruleId)) {
-    return { crashes: [crash], ranRuleIds: [], unparsedFiles: [] }
+    return { crashes: [crash], ranRuleIds: [], ruleMismatches: [], unparsedFiles: [] }
   }
 
   const nextOutcome = await lintScenario(scenarioEntry, pluginExports, [...crashedRuleIds, crash.ruleId])
@@ -210,6 +233,9 @@ function reportOutcomes(outcomes: ScenarioOutcome[], enabledRuleIds: Set<string>
   report('Unparsed fixtures', outcomes.flatMap((outcome) => {
     return outcome.unparsedFiles
   }))
+  report('Unexpected rule states', outcomes.flatMap((outcome) => {
+    return outcome.ruleMismatches
+  }))
   report('Enabled rules no scenario runs', [...enabledRuleIds].filter((ruleId) => {
     return !exercisedRuleIds.has(ruleId)
   }))
@@ -220,11 +246,10 @@ function reportOutcomes(outcomes: ScenarioOutcome[], enabledRuleIds: Set<string>
 }
 
 async function runScenario([scenarioName, scenario]: ScenarioEntry, pluginExports: PluginExports, crashedRuleIds: string[]): Promise<ScenarioRun> {
-  const filePaths = Object.keys(scenario.files)
   const eslint = createScenarioLinter(scenario, pluginExports, crashedRuleIds)
 
   try {
-    return { outcome: await collectOutcome(eslint, filePaths) }
+    return { outcome: await collectOutcome(eslint, scenario) }
   } catch (error) {
     return { crash: describeCrash(error, scenarioName) }
   }
