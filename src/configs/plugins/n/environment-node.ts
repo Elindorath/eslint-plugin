@@ -77,7 +77,7 @@ const nNodeConfig: FixedLinterConfig = {
     }],
     'n/global-require': [ERROR],
     // Configured value
-    'n/handle-callback-err': [ERROR, '^.*(?:e|E)rr(?:or)?|e|E'],
+    'n/handle-callback-err': [ERROR, '^(?:.*(?:e|E)rr(?:or)?|e|E)$'],
     'n/hashbang': [ERROR, {
       additionalExecutables: [],
       // TODO: Should be configured for at least TypeScript
