@@ -1,0 +1,16 @@
+[
+  {
+    "type": "object",
+    "properties": {
+      "fn": {
+        "description": "Preferred utility keyword to enforce.",
+        "type": "string",
+        "enum": [
+          "vi",
+          "vitest"
+        ]
+      }
+    },
+    "additionalProperties": false
+  }
+]

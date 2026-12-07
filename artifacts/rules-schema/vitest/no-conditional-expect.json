@@ -1,0 +1,12 @@
+[
+  {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "expectAssertions": {
+        "description": "Enable/disable whether expect.assertions() is taken into account",
+        "type": "boolean"
+      }
+    }
+  }
+]

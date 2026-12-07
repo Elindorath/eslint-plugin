@@ -1,0 +1,12 @@
+[
+  {
+    "description": "Restricted matcher chains mapped to optional custom messages.",
+    "type": "object",
+    "additionalProperties": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+]

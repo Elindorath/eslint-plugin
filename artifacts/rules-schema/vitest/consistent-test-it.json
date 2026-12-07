@@ -1,0 +1,24 @@
+[
+  {
+    "type": "object",
+    "properties": {
+      "fn": {
+        "description": "Preferred global test function keyword.",
+        "type": "string",
+        "enum": [
+          "test",
+          "it"
+        ]
+      },
+      "withinDescribe": {
+        "description": "Preferred test function keyword inside `describe`.",
+        "type": "string",
+        "enum": [
+          "test",
+          "it"
+        ]
+      }
+    },
+    "additionalProperties": false
+  }
+]

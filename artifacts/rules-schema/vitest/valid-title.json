@@ -1,0 +1,68 @@
+[
+  {
+    "type": "object",
+    "properties": {
+      "ignoreTypeOfDescribeName": {
+        "description": "Skip validating `describe` titles that come from `typeof`.",
+        "type": "boolean"
+      },
+      "allowArguments": {
+        "description": "Allow dynamic arguments as titles.",
+        "type": "boolean"
+      },
+      "disallowedWords": {
+        "description": "Words that are not allowed in test titles.",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "patternProperties": {
+      "^must(?:Not)?Match$": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 2,
+            "additionalItems": false
+          },
+          {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "enum": [
+                "describe",
+                "test",
+                "it"
+              ]
+            },
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "maxItems": 2,
+                  "additionalItems": false
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "additionalProperties": false
+  }
+]

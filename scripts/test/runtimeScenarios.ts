@@ -105,6 +105,21 @@ describe('getUserName', () => {
 })
 `
 
+const VITEST = `import { describe, expect, it, vi } from 'vitest'
+
+import { getUserName } from './example'
+
+describe(getUserName, () => {
+  it('should return the name', () => {
+    const log = vi.fn<(message: string) => void>()
+
+    log(getUserName({ id: 1, name: 'Ada' }))
+
+    expect(log).toHaveBeenCalledExactlyOnceWith('Ada')
+  })
+})
+`
+
 const STYLESHEET = `.button {
   color: red;
   padding: 1rem;
@@ -169,6 +184,8 @@ const STRICT_TSCONFIG = JSON.stringify({
   },
 })
 
+const TEST_FILES = '**/*.test.ts'
+
 /**
  * Together, these scenarios enable every rule an exported configuration enables. Files sharing a
  * directory need distinct basenames, as TypeScript keeps only one of `example.ts` and `example.tsx`.
@@ -227,7 +244,7 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
         files: ['**/*.ts', '**/*.tsx'],
         layout: true,
         library: ['aws', 'eslint-plugin', 'i18next', 'jest', 'react', 'tanstack-query'],
-        overrides: [{ files: ['**/*.test.ts'], fileType: 'test' }],
+        overrides: [{ files: [TEST_FILES], fileType: 'test' }],
         rules: { '@typescript-eslint/no-magic-numbers': ['off'] },
         syntax: ['typescript', 'jsx'],
       })
@@ -299,6 +316,33 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
         files: ['**/*.jsx'],
         library: ['react'],
         syntax: ['jsx'],
+      })
+    },
+  },
+  'vitest': {
+    // jest-dom and jest-extended come along, with the rule Vitest supersedes turned off
+    expectedRules: {
+      'vitest/example.test.ts': {
+        '@typescript-eslint/unbound-method': 'off',
+        'jest-dom/prefer-in-document': 'on',
+        'jest-extended/prefer-to-have-been-called-once': 'off',
+        'vitest/expect-expect': 'on',
+        'vitest/padding-around-all': 'on',
+        'vitest/unbound-method': 'on',
+      },
+    },
+    files: {
+      'vitest/example.test.ts': VITEST,
+      'vitest/example.ts': TYPESCRIPT,
+    },
+    getConfig: (pluginExports) => {
+      return pluginExports.defineProject({
+        environment: ['node'],
+        files: ['**/*.ts'],
+        layout: true,
+        library: ['vitest'],
+        overrides: [{ files: [TEST_FILES], fileType: 'test' }],
+        syntax: ['typescript'],
       })
     },
   },

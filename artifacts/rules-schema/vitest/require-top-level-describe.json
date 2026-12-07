@@ -1,0 +1,13 @@
+[
+  {
+    "type": "object",
+    "properties": {
+      "maxNumberOfTopLevelDescribes": {
+        "description": "Maximum number of `describe` blocks allowed at the top level.",
+        "type": "number",
+        "minimum": 1
+      }
+    },
+    "additionalProperties": false
+  }
+]
