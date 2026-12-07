@@ -10,6 +10,7 @@ const TAB_WIDTH = 2
 const INDENT_SPACE_COUNT = 2
 const ALWAYS_MULTILINE = 'always-multiline'
 const BLOCK_LIKE = 'block-like'
+const SINGLELINE_TYPE = 'singleline-type'
 
 export const stylisticJavascriptLayoutConfig: FixedLinterConfig = {
   plugins: {
@@ -408,8 +409,11 @@ export const stylisticJavascriptLayoutConfig: FixedLinterConfig = {
       allowSingleLineBlocks: false,
     }],
     '@stylistic/padding-line-between-statements': [ERROR,
-      // return
-      { blankLine: 'always', next: 'return', prev: '*' },
+      // jump, except as the first statement of a block, which has nothing before it
+      { blankLine: 'always', next: ['break', 'continue', 'return', 'throw'], prev: '*' },
+      // import
+      { blankLine: 'always', next: '*', prev: ['import', 'require'] },
+      { blankLine: 'any', next: ['import', 'require'], prev: ['import', 'require'] },
       // variable declaration
       { blankLine: 'always', next: '*', prev: ['const', 'let', 'var', 'using'] },
       { blankLine: 'always', next: ['const', 'let', 'var', 'using'], prev: ['*'] },
@@ -417,6 +421,13 @@ export const stylisticJavascriptLayoutConfig: FixedLinterConfig = {
       // directive
       { blankLine: 'always', next: '*', prev: 'directive' },
       { blankLine: 'any', next: 'directive', prev: 'directive' },
+      // type
+      { blankLine: 'always', next: ['enum', 'interface', 'type'], prev: '*' },
+      { blankLine: 'always', next: '*', prev: ['enum', 'interface', 'type'] },
+      { blankLine: 'any', next: SINGLELINE_TYPE, prev: SINGLELINE_TYPE },
+      // class, whose body isn't a block
+      { blankLine: 'always', next: 'class', prev: '*' },
+      { blankLine: 'always', next: '*', prev: 'class' },
       // export
       { blankLine: 'always', next: 'export', prev: '*' },
       { blankLine: 'always', next: '*', prev: 'export' },

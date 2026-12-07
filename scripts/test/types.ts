@@ -12,6 +12,7 @@ type Config = {
 
 
 type ESLintPluginWithRule = SetNonNullable<SetRequired<ESLint.Plugin, 'rules'>, 'rules'>
+
 type PluginChangesDescriptor = {
   absentConfiguredRuleNames: RuleName[];
   deprecatedRuleNames: RuleName[];
@@ -21,6 +22,7 @@ type PluginChangesDescriptor = {
 }
 
 type PluginConfigEntry = [PluginFilename, Linter.Config]
+
 type PluginDescriptor = {
   configEntries: PluginConfigEntry[];
   configuredRuleSet: Set<RuleId>;
@@ -28,6 +30,7 @@ type PluginDescriptor = {
   name: PluginName;
   prefix: PluginPrefix;
 }
+
 type PluginEntry = [PluginPrefix, ESLint.Plugin]
 type PluginFilename = string
 
@@ -40,6 +43,7 @@ type PluginRuleSchemaDescriptor = {
   pluginName: PluginName;
   ruleSchemaEntries: RuleSchemaEntry[];
 }
+
 type RuleId = `${PluginPrefix}/${RuleName}`
 
 type RuleName = string

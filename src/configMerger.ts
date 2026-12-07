@@ -116,6 +116,7 @@ function mergeTwoConfig(config1: FixedLinterConfig, config2: FixedLinterConfig) 
             }
             default: {
               property satisfies never
+
               // eslint-disable-next-line @typescript-eslint/restrict-template-expressions -- This should never happen
               throw new TypeError(`no configuration merger found for property ${property}`)
             }
@@ -202,6 +203,7 @@ function mergeLanguageOptions(languageOptions1: LanguageOptions, languageOptions
             }
             default: {
               property satisfies never
+
               // eslint-disable-next-line @typescript-eslint/restrict-template-expressions -- This should never happen
               throw new TypeError(`no language option merger found for property ${property}`)
             }
