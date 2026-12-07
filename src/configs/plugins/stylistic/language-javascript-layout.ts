@@ -9,6 +9,7 @@ const CODE_MAX_LEN = 180
 const TAB_WIDTH = 2
 const INDENT_SPACE_COUNT = 2
 const ALWAYS_MULTILINE = 'always-multiline'
+const BLOCK_LIKE = 'block-like'
 
 export const stylisticJavascriptLayoutConfig: FixedLinterConfig = {
   plugins: {
@@ -407,14 +408,24 @@ export const stylisticJavascriptLayoutConfig: FixedLinterConfig = {
       allowSingleLineBlocks: false,
     }],
     '@stylistic/padding-line-between-statements': [ERROR,
-      // Configured value
+      // return
       { blankLine: 'always', next: 'return', prev: '*' },
-      // Configured value
+      // variable declaration
       { blankLine: 'always', next: '*', prev: ['const', 'let', 'var', 'using'] },
-      // Configured value
       { blankLine: 'always', next: ['const', 'let', 'var', 'using'], prev: ['*'] },
-      // Configured value
       { blankLine: 'any', next: ['const', 'let', 'var', 'using'], prev: ['const', 'let', 'var', 'using'] },
+      // directive
+      { blankLine: 'always', next: '*', prev: 'directive' },
+      { blankLine: 'any', next: 'directive', prev: 'directive' },
+      // export
+      { blankLine: 'always', next: 'export', prev: '*' },
+      { blankLine: 'always', next: '*', prev: 'export' },
+      { blankLine: 'any', next: 'export', prev: 'export' },
+      // block-like, which includes every `if` as `curly` requires braces, and exported functions as it comes after export
+      { blankLine: 'always', next: BLOCK_LIKE, prev: '*' },
+      { blankLine: 'always', next: '*', prev: BLOCK_LIKE },
+      // switch case, whose block body is block-like
+      { blankLine: 'any', next: ['case', 'default'], prev: 'case' },
 
       /**
        * "block-like"
