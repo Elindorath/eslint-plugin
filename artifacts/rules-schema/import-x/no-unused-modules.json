@@ -36,7 +36,7 @@
             "type": "boolean"
           },
           "suppressMissingFileEnumeratorAPIWarning": {
-            "description": "ESLint 10 and later versions remove the FileEnumerator API, which is required by the \"no-unused-modules\" rule. Therefore a warning message will be logged before an alternative is implemented. You can suppress the warning with this option",
+            "description": "deprecated, no longer has any effect",
             "type": "boolean"
           }
         },
@@ -79,7 +79,7 @@
             "type": "boolean"
           },
           "suppressMissingFileEnumeratorAPIWarning": {
-            "description": "ESLint 10 and later versions remove the FileEnumerator API, which is required by the \"no-unused-modules\" rule. Therefore a warning message will be logged before an alternative is implemented. You can suppress the warning with this option",
+            "description": "deprecated, no longer has any effect",
             "type": "boolean"
           }
         },

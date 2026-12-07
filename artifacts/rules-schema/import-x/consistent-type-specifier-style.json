@@ -3,7 +3,10 @@
     "type": "string",
     "enum": [
       "prefer-top-level",
-      "prefer-inline"
+      "prefer-inline",
+      "prefer-top-level-if-only-type-imports",
+      "top-level",
+      "inline"
     ],
     "default": "prefer-top-level"
   }

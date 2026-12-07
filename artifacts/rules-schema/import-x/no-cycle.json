@@ -46,6 +46,11 @@
         "description": "Allow cyclic dependency if there is at least one dynamic import in the chain",
         "type": "boolean",
         "default": false
+      },
+      "includeTypes": {
+        "description": "also report cycles through type-only imports and exports",
+        "type": "boolean",
+        "default": false
       }
     },
     "additionalProperties": false

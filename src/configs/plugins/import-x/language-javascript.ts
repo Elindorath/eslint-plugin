@@ -61,19 +61,21 @@ export const importJavascriptConfig: FixedLinterConfig = {
       optionalDependencies: false,
       packageDir: process.cwd(),
       peerDependencies: false,
+      transitiveDependencies: {},
       whitelist: [],
     }],
     'import-x/no-mutable-exports': [ERROR],
     'import-x/no-named-as-default': [ERROR],
     'import-x/no-named-as-default-member': [ERROR],
-    // OFF as it doesn't support flat config
-    'import-x/no-unused-modules': [ERROR, {
+    // OFF as it reports the exports of entry points and configuration files, which only the project knows
+    'import-x/no-unused-modules': [OFF, {
       ignoreExports: [],
       // Configured value
       ignoreUnusedTypeExports: true,
       // Configured value
       missingExports: true,
       src: [process.cwd()],
+      // Deprecated
       suppressMissingFileEnumeratorAPIWarning: false,
       // Configured value
       unusedExports: true,
@@ -134,6 +136,7 @@ export const importJavascriptConfig: FixedLinterConfig = {
       // Configured value
       commonjs: true,
       ignoreExternal: false,
+      includeTypes: false,
       maxDepth: Number.POSITIVE_INFINITY,
     }],
     'import-x/no-dynamic-require': [ERROR, {
@@ -165,6 +168,9 @@ export const importJavascriptConfig: FixedLinterConfig = {
       esmodule: true,
       // Undocumented option
       ignore: [''],
+      // Configured value as subpath imports of `package.json` exist to avoid parent paths
+      ignorePrivateImports: true,
+      maxLevels: 0,
     }],
 
     /**
@@ -184,6 +190,10 @@ export const importJavascriptConfig: FixedLinterConfig = {
      */
     'import-x/no-restricted-paths': [OFF],
     'import-x/no-self-import': [ERROR],
+    'import-x/no-self-package-import': [ERROR, {
+      allowInFiles: [],
+      ignoreTypeImports: false,
+    }],
 
     /**
      * OFF as it doesn't work when an ES module doesn't specify the 'main' property in its 'package.json'
@@ -200,6 +210,7 @@ export const importJavascriptConfig: FixedLinterConfig = {
       // Configured value
       commonjs: true,
       ignore: [''],
+      includeTypes: false,
     }],
     'import-x/no-useless-path-segments': [ERROR, {
       noUselessIndex: false,
@@ -251,6 +262,8 @@ export const importJavascriptConfig: FixedLinterConfig = {
     /* ----- ^ Linked rule v ----- */
     'import-x/no-duplicates': [ERROR, {
       'considerQueryString': false,
+      // Configured value as it merges the re-exports that `group-exports` only reports
+      'considerReexports': true,
       'prefer-inline': false,
       'whitelist': [],
     }],

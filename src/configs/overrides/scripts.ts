@@ -32,6 +32,7 @@ const overrideScriptsConfig = mergeConfigs(
         optionalDependencies: false,
         packageDir: process.cwd(),
         peerDependencies: false,
+        transitiveDependencies: {},
         whitelist: [],
       }],
       // OFF as we need shebang to execute scripts
@@ -76,6 +77,7 @@ const overrideScriptsTypescriptConfig = mergeConfigs(
         optionalDependencies: false,
         packageDir: process.cwd(),
         peerDependencies: false,
+        transitiveDependencies: {},
         whitelist: [],
       }],
       // OFF as we need shebang to execute scripts

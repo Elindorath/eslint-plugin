@@ -29,6 +29,7 @@ export const overrideEslintConfig = mergeConfigs(
         optionalDependencies: false,
         packageDir: process.cwd(),
         peerDependencies: false,
+        transitiveDependencies: {},
         whitelist: [],
       }],
       'multiline-comment-style': [OFF, 'starred-block'],

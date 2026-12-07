@@ -5,6 +5,9 @@
       "considerQueryString": {
         "type": "boolean"
       },
+      "considerReexports": {
+        "type": "boolean"
+      },
       "prefer-inline": {
         "type": "boolean"
       },
