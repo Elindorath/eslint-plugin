@@ -194,7 +194,8 @@ export const sonarJsJavascriptConfig: FixedLinterConfig = {
     'sonarjs/no-vue-class-component': [ERROR],
     // TODO: Should be put in a library Vue.js specific configuration file
     'sonarjs/no-vue-mixins': [ERROR],
-    'sonarjs/no-wildcard-import': [ERROR],
+    // OFF as `import-x/no-namespace` replaces it, and takes exceptions
+    'sonarjs/no-wildcard-import': [OFF],
     'sonarjs/non-existent-operator': [ERROR],
     'sonarjs/prefer-default-last': [ERROR],
     'sonarjs/prefer-immediate-return': [ERROR],

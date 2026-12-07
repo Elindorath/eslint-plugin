@@ -22,6 +22,7 @@ import { libraryJestConfig } from './configs/library-jest.ts'
 import { libraryJestSyntaxTypescriptConfig } from './configs/library-jest&syntax-typescript.ts'
 import { libraryJestLayoutConfig } from './configs/library-jest-layout.ts'
 import { libraryNestjsConfig } from './configs/library-nestjs.ts'
+import { libraryNestjsLibraryZodSyntaxTypescriptConfig } from './configs/library-nestjs&library-zod&syntax-typescript.ts'
 import { libraryNestjsSyntaxTypescriptConfig } from './configs/library-nestjs&syntax-typescript.ts'
 import { libraryNestjsSwaggerConfig } from './configs/library-nestjs-swagger.ts'
 import { libraryNestjsSwaggerSyntaxTypescriptConfig } from './configs/library-nestjs-swagger&syntax-typescript.ts'
@@ -36,6 +37,7 @@ import { libraryVitestConfig } from './configs/library-vitest.ts'
 import { libraryVitestSyntaxTypescriptConfig } from './configs/library-vitest&syntax-typescript.ts'
 import { libraryVitestLayoutConfig } from './configs/library-vitest-layout.ts'
 import { libraryZodConfig } from './configs/library-zod.ts'
+import { libraryZodSyntaxTypescriptConfig } from './configs/library-zod&syntax-typescript.ts'
 import { sourceTypeCommonJsConfig } from './configs/source-type-commonjs.ts'
 import { syntaxJsxConfig } from './configs/syntax-jsx.ts'
 import { syntaxJsxLayoutConfig } from './configs/syntax-jsx-layout.ts'
@@ -211,6 +213,16 @@ const REGISTRY: RegistryEntry[] = [
     config: libraryVitestSyntaxTypescriptConfig,
     layout: false,
     terms: { library: ['vitest'], syntax: ['typescript'] },
+  },
+  {
+    config: libraryZodSyntaxTypescriptConfig,
+    layout: false,
+    terms: { library: ['zod'], syntax: ['typescript'] },
+  },
+  {
+    config: libraryNestjsLibraryZodSyntaxTypescriptConfig,
+    layout: false,
+    terms: { library: ['nestjs', 'zod'], syntax: ['typescript'] },
   },
 ]
 
