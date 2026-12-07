@@ -40,11 +40,8 @@ elindorath.defineProject({
   library: ['react'],
   syntax: ['jsx', 'typescript'],
 
-  overrides: [
-    { files: ['packages/app/**'], project: { root: 'packages/app' } },
-  ],
-
   project: {
+    root: import.meta.dirname,
     names: {
       componentElements: { MyButton: 'button' },
       effectHooks: ['useDeepEffect'],
@@ -57,7 +54,9 @@ elindorath.defineProject({
 
 ### Where the project is read from
 
-`root` is the directory holding the project's `package.json`, the working directory by default. `tsconfig` is its TypeScript configuration, relative to `root`, `tsconfig.json` by default. An override can move either: a relative `root` starts from the root it inherits, and an override moving `root` reads the `tsconfig.json` of its new root unless it names another one.
+`root` is the directory holding the project's `package.json`, relative to the working directory, which it defaults to. `tsconfig` is its TypeScript configuration, relative to `root`, `tsconfig.json` by default. Both apply to every group of the declaration.
+
+ESLint reads the configuration file closest to each linted file, but the working directory stays wherever the command runs: an editor, a hook at the root of a monorepo, or `eslint packages/app` from there. `root: import.meta.dirname` reads the project from the directory of the configuration file whatever the working directory. In a monorepo, each package gets its own configuration file and its own declaration.
 
 They point the TypeScript parser and import resolver, the `package.json` that `import-x/no-extraneous-dependencies` and `eslint-plugin/require-meta-docs-url` read, and the TypeScript configuration `no-unreachable` depends on: the compiler already fails on unreachable code when `allowUnreachableCode` is `false`, so the rule is turned off there.
 

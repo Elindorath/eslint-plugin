@@ -17,8 +17,8 @@ import type { FixedLinterConfig, FixedRulesRecord } from './types.ts'
 type ProjectSources = {
 
   /**
-   * The directory holding the project's `package.json`. A relative path starts from the root the
-   * group inherits, the working directory at the top of the declaration.
+   * The directory holding the project's `package.json`, relative to the working directory, which it
+   * defaults to. `import.meta.dirname` keeps the configuration independent of where ESLint runs.
    */
   root?: string;
 
@@ -48,8 +48,6 @@ const SOURCE_WRITES: WrittenTargets = {
 
 export {
   applyProjectSources,
-  getWorkingDirectorySources,
-  isSameSources,
   resolveProjectSources,
   SOURCE_WRITES,
 }
@@ -85,16 +83,6 @@ function applyTsconfig(config: FixedLinterConfig, tsconfig: string): FixedLinter
   }
 }
 
-function getWorkingDirectorySources(): ResolvedSources {
-  const root = process.cwd()
-
-  return { root, tsconfig: path.resolve(root, DEFAULT_TSCONFIG) }
-}
-
-function isSameSources(left: ResolvedSources, right: ResolvedSources) {
-  return left.root === right.root && left.tsconfig === right.tsconfig
-}
-
 // Only the configurations for TypeScript give the parser a TypeScript configuration
 function isTypescriptConfig(config: FixedLinterConfig) {
   return toRecord(config.languageOptions?.parserOptions)?.[PARSER_PROJECT_OPTION] !== undefined
@@ -111,16 +99,8 @@ function readAllowUnreachableCode(tsconfigPath: string): boolean | undefined {
     : undefined
 }
 
-// A group that moves the root looks for the TypeScript configuration in it
-function resolveProjectSources(inherited: ResolvedSources, declared: ProjectSources): ResolvedSources {
-  if (declared.root === undefined) {
-    return {
-      root: inherited.root,
-      tsconfig: (declared.tsconfig === undefined) ? inherited.tsconfig : path.resolve(inherited.root, declared.tsconfig),
-    }
-  }
-
-  const root = path.resolve(inherited.root, declared.root)
+function resolveProjectSources(declared: ProjectSources): ResolvedSources {
+  const root = path.resolve(process.cwd(), declared.root ?? '.')
 
   return { root, tsconfig: path.resolve(root, declared.tsconfig ?? DEFAULT_TSCONFIG) }
 }

@@ -1,6 +1,6 @@
 import { mergeConfigs } from './configMerger.ts'
 import { applyProjectNames } from './projectNames.ts'
-import { applyProjectSources, getWorkingDirectorySources, isSameSources, resolveProjectSources } from './projectSources.ts'
+import { applyProjectSources, resolveProjectSources } from './projectSources.ts'
 import { applyProjectTargets } from './projectTargets.ts'
 import { selectConfigs } from './registry.ts'
 
@@ -16,7 +16,7 @@ import type { FixedLinterConfig, FixedRulesRecord } from './types.ts'
  * rest from the declaration it belongs to, so `library: []` is how a group opts out of every library.
  */
 type ProjectDeclaration = ProjectGroup & {
-  overrides?: ProjectOverride[];
+  overrides?: ProjectGroup[];
   project?: ProjectSettings;
 }
 
@@ -26,12 +26,15 @@ type ProjectGroup = Partial<Axes> & {
   rules?: FixedRulesRecord;
 }
 
-// A group of a monorepo reads its own package and TypeScript configuration
-type ProjectOverride = ProjectGroup & {
-  project?: ProjectSources;
+type ProjectReading = {
+  sources: ResolvedSources;
+  targets: ProjectTargets;
 }
 
-/** What the configurations need to know about the project: where to read it, and what they cannot read from it. */
+/**
+ * What the configurations need to know about the project: where to read it, and what they cannot
+ * read from it. It applies to every group of the declaration.
+ */
 type ProjectSettings = ProjectSources & {
 
   /** The names this codebase gives its own components, hooks, functions and modules. */
@@ -44,7 +47,6 @@ type ProjectSettings = ProjectSources & {
 type ResolvedGroup = {
   axes: Axes;
   hasLayout: boolean;
-  sources: ResolvedSources;
 }
 
 const DEFAULT_AXES: Axes = {
@@ -59,29 +61,25 @@ const DEFAULT_AXES: Axes = {
 /** Turns a file architecture into the configurations the declared axes call for. */
 export function defineProject(declaration: ProjectDeclaration): FixedLinterConfig[] {
   const { overrides = [], project = {}, ...rootGroup } = declaration
-  const { names = {}, targets = {}, ...rootSources } = project
+  const { names = {}, targets = {}, ...sources } = project
+  const reading: ProjectReading = { sources: resolveProjectSources(sources), targets }
   const root: ResolvedGroup = {
     axes: resolveAxes(DEFAULT_AXES, rootGroup),
     hasLayout: rootGroup.layout ?? false,
-    sources: resolveProjectSources(getWorkingDirectorySources(), rootSources),
   }
 
   return [
-    buildGroupConfig(rootGroup, root, targets),
+    buildGroupConfig(rootGroup, root, reading),
     ...overrides.map((override) => {
       const resolved: ResolvedGroup = {
         axes: resolveAxes(root.axes, override),
         hasLayout: override.layout ?? root.hasLayout,
-        sources: resolveProjectSources(root.sources, override.project ?? {}),
       }
 
-      /*
-       * A group that moves no axis and reads the same sources is already covered by the one it
-       * belongs to, so it carries what it adds and nothing else
-       */
+      // A group that moves no axis is already covered by the declaration, so it carries what it adds and nothing else
       return isSameGroup(root, resolved)
         ? buildOwnConfig(override)
-        : buildGroupConfig(override, resolved, targets)
+        : buildGroupConfig(override, resolved, reading)
     }),
   ].map((config) => {
     return applyProjectNames(config, names)
@@ -89,7 +87,7 @@ export function defineProject(declaration: ProjectDeclaration): FixedLinterConfi
 }
 
 // The sources and targets are applied before the group's own rules, which keep the last word
-function buildGroupConfig(group: ProjectGroup, { axes, hasLayout, sources }: ResolvedGroup, targets: ProjectTargets): FixedLinterConfig {
+function buildGroupConfig(group: ProjectGroup, { axes, hasLayout }: ResolvedGroup, { sources, targets }: ProjectReading): FixedLinterConfig {
   const axesConfig = mergeConfigs(...selectConfigs(axes, hasLayout))
 
   return mergeConfigs(applyProjectTargets(applyProjectSources(axesConfig, sources), targets), buildOwnConfig(group))
@@ -113,7 +111,7 @@ function isSameAxes(left: Axes, right: Axes) {
 }
 
 function isSameGroup(left: ResolvedGroup, right: ResolvedGroup) {
-  return left.hasLayout === right.hasLayout && isSameAxes(left.axes, right.axes) && isSameSources(left.sources, right.sources)
+  return left.hasLayout === right.hasLayout && isSameAxes(left.axes, right.axes)
 }
 
 function isSameValues<Value>(left: Value[], right: Value[]) {
@@ -134,4 +132,4 @@ function resolveAxes(inherited: Axes, group: ProjectGroup): Axes {
   }
 }
 
-export type { ProjectDeclaration, ProjectGroup, ProjectOverride, ProjectSettings }
+export type { ProjectDeclaration, ProjectGroup, ProjectSettings }

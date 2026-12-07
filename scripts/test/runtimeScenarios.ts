@@ -143,6 +143,7 @@ const PACKAGE_JSON = `{
 }
 `
 
+// A package of the monorepo is read only through its own TypeScript configuration
 const TSCONFIG = JSON.stringify({
   compilerOptions: {
     allowJs: true,
@@ -151,6 +152,7 @@ const TSCONFIG = JSON.stringify({
     strict: true,
     target: 'ESNext',
   },
+  exclude: ['monorepo/packages'],
 })
 
 // The compiler fails on unreachable code with this, so `defineProject` turns `no-unreachable` off
@@ -232,14 +234,21 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
       'monorepo/packages/app/src/example.ts': TYPESCRIPT,
       'monorepo/src/example.ts': TYPESCRIPT,
     },
+    // Each package declares its own project, as its own configuration file would
     getConfig: (pluginExports) => {
-      return pluginExports.defineProject({
-        environment: ['node'],
-        files: ['monorepo/**/*.ts'],
-        overrides: [{ files: ['monorepo/packages/app/**/*.ts'], project: { root: 'monorepo/packages/app' } }],
-        project: { targets: { browsers: 'defaults', node: '22' } },
-        syntax: ['typescript'],
-      })
+      return [
+        ...pluginExports.defineProject({
+          environment: ['node'],
+          files: ['monorepo/src/**/*.ts'],
+          syntax: ['typescript'],
+        }),
+        ...pluginExports.defineProject({
+          environment: ['node'],
+          files: ['monorepo/packages/app/**/*.ts'],
+          project: { root: 'monorepo/packages/app', targets: { browsers: 'defaults', node: '22' } },
+          syntax: ['typescript'],
+        }),
+      ]
     },
   },
   'project-eslint-plugin': {
