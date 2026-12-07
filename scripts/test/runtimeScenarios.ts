@@ -1,6 +1,24 @@
 import type { configs } from '../../src/configs.ts'
 import type { defineProject } from '../../src/defineProject.ts'
 
+import {
+  COMMONJS,
+  JAVASCRIPT,
+  JEST,
+  JSON5,
+  JSON_DOCUMENT,
+  JSONC,
+  JSX,
+  MARKDOWN,
+  PACKAGE_JSON,
+  STRICT_TSCONFIG,
+  STYLESHEET,
+  TSCONFIG,
+  TSX,
+  TYPESCRIPT,
+  VITEST,
+} from './runtimeFixtures.ts'
+
 import type { Linter } from 'eslint'
 import type { Except } from 'type-fest'
 
@@ -22,167 +40,6 @@ type RuntimeScenario = {
 
 // Exported configurations write rule entries as plain arrays
 type ScenarioConfig = Except<Linter.Config, 'rules'> & { rules?: { [ruleId: string]: unknown; }; }
-
-const JAVASCRIPT = `import { readFile } from 'node:fs/promises'
-
-export async function readJson(filePath) {
-  const content = await readFile(filePath, 'utf8')
-
-  return JSON.parse(content)
-}
-`
-
-const COMMONJS = `const { readFile } = require('node:fs/promises')
-
-async function readJson(filePath) {
-  const content = await readFile(filePath, 'utf8')
-
-  return JSON.parse(content)
-}
-
-module.exports = { readJson }
-`
-
-const TYPESCRIPT = `type User = {
-  id: number;
-  name: string;
-}
-
-export function getUserName(user: User): string {
-  return user.name
-}
-`
-
-/* eslint-disable unicorn/no-incorrect-template-string-interpolation -- JSX expressions, not interpolations */
-const JSX = `import { useState } from 'react'
-
-export function Counter() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <button type="button" onClick={() => { setCount(count + 1) }}>
-      {count}
-    </button>
-  )
-}
-`
-
-const TSX = `import { useState } from 'react'
-
-type CounterProps = {
-  initialCount: number;
-}
-
-export function Counter({ initialCount }: CounterProps) {
-  const [count, setCount] = useState(initialCount)
-
-  return (
-    <button type="button" onClick={() => { setCount(count + 1) }}>
-      {count}
-    </button>
-  )
-}
-`
-
-/* eslint-enable unicorn/no-incorrect-template-string-interpolation */
-
-const JEST = `import { getUserName } from './example'
-
-describe('getUserName', () => {
-  let user
-
-  beforeEach(() => {
-    user = { id: 1, name: 'Ada' }
-  })
-
-  afterEach(() => {
-    user = undefined
-  })
-
-  it('returns the name', () => {
-    expect(getUserName(user)).toBe('Ada')
-  })
-})
-`
-
-const VITEST = `import { describe, expect, it, vi } from 'vitest'
-
-import { getUserName } from './example'
-
-describe(getUserName, () => {
-  it('should return the name', () => {
-    const log = vi.fn<(message: string) => void>()
-
-    log(getUserName({ id: 1, name: 'Ada' }))
-
-    expect(log).toHaveBeenCalledExactlyOnceWith('Ada')
-  })
-})
-`
-
-const STYLESHEET = `.button {
-  color: red;
-  padding: 1rem;
-}
-`
-
-const JSON_DOCUMENT = `{
-  "name": "example",
-  "version": "1.0.0"
-}
-`
-
-const JSONC = `{
-  // A comment
-  "name": "example"
-}
-`
-
-const JSON5 = `{
-  // A comment
-  name: 'example',
-}
-`
-
-const MARKDOWN = `# Example
-
-Some text.
-
-\`\`\`ts
-const answer = 42
-\`\`\`
-`
-
-// `eslint-plugin/require-meta-docs-url` reads `repository` when the configuration is loaded
-const PACKAGE_JSON = `{
-  "name": "example",
-  "version": "1.0.0",
-  "repository": "github:example/example",
-  "type": "module"
-}
-`
-
-// A package of the monorepo is read only through its own TypeScript configuration
-const TSCONFIG = JSON.stringify({
-  compilerOptions: {
-    allowJs: true,
-    jsx: 'preserve',
-    module: 'Preserve',
-    strict: true,
-    target: 'ESNext',
-  },
-  exclude: ['monorepo/packages'],
-})
-
-// The compiler fails on unreachable code with this, so `defineProject` turns `no-unreachable` off
-const STRICT_TSCONFIG = JSON.stringify({
-  compilerOptions: {
-    allowUnreachableCode: false,
-    module: 'Preserve',
-    strict: true,
-    target: 'ESNext',
-  },
-})
 
 const TEST_FILES = '**/*.test.ts'
 
@@ -276,6 +133,20 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
           syntax: ['typescript'],
         }),
       ]
+    },
+  },
+  // ESLint rejects the options a project setting writes when they don't match the rule's schema
+  'package-json': {
+    expectedRules: { 'package-json/package.json': { 'package-json/no-nonportable-scripts': 'on' } },
+    files: { 'package-json/package.json': PACKAGE_JSON },
+    getConfig: (pluginExports) => {
+      return pluginExports.defineProject({
+        files: ['**/package.json'],
+        fileType: 'package-json',
+        language: 'json',
+        layout: true,
+        project: { targets: { platforms: ['darwin', 'linux'] } },
+      })
     },
   },
   'project-eslint-plugin': {

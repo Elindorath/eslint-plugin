@@ -38,8 +38,8 @@ export const packageJsonConfig: FixedLinterConfig = {
     }],
 
     /*
-     * `platforms` and `runner` are left out: the rule reads them from the `os` and `packageManager`
-     * fields, which any value would replace
+     * `platforms` comes from `project.targets.platforms`. `runner` is left out: the rule reads it from
+     * the `packageManager` field, which any value would replace
      */
     'package-json/no-nonportable-scripts': [ERROR, {
       ignoreCommands: [],
