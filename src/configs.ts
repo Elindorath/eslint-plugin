@@ -31,6 +31,7 @@ import { libraryTanstackQuerySyntaxTypescriptConfig } from './configs/library-ta
 import { libraryVitestConfig } from './configs/library-vitest.ts'
 import { libraryVitestSyntaxTypescriptConfig } from './configs/library-vitest&syntax-typescript.ts'
 import { libraryVitestLayoutConfig } from './configs/library-vitest-layout.ts'
+import { libraryZodConfig } from './configs/library-zod.ts'
 import { projectEslintPluginConfig } from './configs/projects/eslint-plugin.ts'
 import { projectReactConfig } from './configs/projects/react.ts'
 import { projectReactNativeConfig } from './configs/projects/react-native.ts'
@@ -78,6 +79,7 @@ export const configs = {
   'library-vitest': libraryVitestConfig,
   'library-vitest&syntax-typescript': libraryVitestSyntaxTypescriptConfig,
   'library-vitest-layout': libraryVitestLayoutConfig,
+  'library-zod': libraryZodConfig,
   'project-eslint-plugin': projectEslintPluginConfig,
   'project-react': projectReactConfig,
   'project-react-native': projectReactNativeConfig,

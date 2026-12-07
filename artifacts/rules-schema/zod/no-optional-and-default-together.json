@@ -1,0 +1,17 @@
+[
+  {
+    "type": "object",
+    "properties": {
+      "preferredMethod": {
+        "description": "Determines which method to keep when both are present",
+        "type": "string",
+        "enum": [
+          "none",
+          "default",
+          "optional"
+        ]
+      }
+    },
+    "additionalProperties": false
+  }
+]

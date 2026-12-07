@@ -1,0 +1,16 @@
+[
+  {
+    "type": "object",
+    "properties": {
+      "style": {
+        "description": "Decides which style to use for schema type inference",
+        "type": "string",
+        "enum": [
+          "infer",
+          "output"
+        ]
+      }
+    },
+    "additionalProperties": false
+  }
+]

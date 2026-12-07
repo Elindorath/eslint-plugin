@@ -1,0 +1,20 @@
+[
+  {
+    "type": "object",
+    "properties": {
+      "checkImpossibleCases": {
+        "description": "Report provably unsatisfiable combinations — the checks can never all pass",
+        "type": "boolean"
+      },
+      "checkConfusingCases": {
+        "description": "Report technically valid but almost certainly mistaken combinations",
+        "type": "boolean"
+      },
+      "checkInapplicableChecks": {
+        "description": "Report checks that don't apply to the schema's base type",
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "type": "object",
+    "properties": {
+      "ignore": {
+        "type": "array",
+        "description": "Top-level string format methods to ignore for this rule.",
+        "items": {
+          "type": "string",
+          "enum": [
+            "base64",
+            "base64url",
+            "cidrv4",
+            "cidrv6",
+            "cuid",
+            "cuid2",
+            "date",
+            "datetime",
+            "duration",
+            "e164",
+            "email",
+            "emoji",
+            "guid",
+            "ipv4",
+            "ipv6",
+            "jwt",
+            "ksuid",
+            "nanoid",
+            "time",
+            "ulid",
+            "url",
+            "uuid",
+            "uuidv4",
+            "uuidv6",
+            "uuidv7",
+            "xid"
+          ]
+        },
+        "uniqueItems": true
+      }
+    },
+    "additionalProperties": false
+  }
+]

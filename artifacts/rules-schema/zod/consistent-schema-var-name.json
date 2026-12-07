@@ -1,0 +1,16 @@
+[
+  {
+    "type": "object",
+    "properties": {
+      "before": {
+        "type": "string",
+        "description": "The required prefix for Zod schema variables"
+      },
+      "after": {
+        "type": "string",
+        "description": "The required suffix for Zod schema variables"
+      }
+    },
+    "additionalProperties": false
+  }
+]

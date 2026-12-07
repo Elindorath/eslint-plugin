@@ -42,6 +42,7 @@
 | [eslint-plugin-security][security]                                 |
 | [eslint-plugin-sonarjs][sonarjs]                                   |
 | [eslint-plugin-unicorn][unicorn]                                   |
+| [eslint-plugin-zod][zod]                                           |
 | [typescript-eslint][typescript-eslint]                             |
 
 ## Considering
@@ -79,7 +80,6 @@
 | [eslint-plugin-yml][yml]                                     |                                                    |
 | [eslint-plugin-toml][toml]                                   |                                                    |
 | [@html-eslint/eslint-plugin][@html-eslint]                   |                                                    |
-| [eslint-plugin-zod][zod]                                     |                                                    |
 | [eslint-plugin-jsx-a11y-x][jsx-a11y-x]                       | As a replacement of eslint-plugin-jsx-a11y         |
 | [@next/eslint-plugin-next][@next/next]                       |                                                    |
 | [eslint-plugin-expo][expo]                                   |                                                    |
@@ -157,6 +157,7 @@
 [security]: https://github.com/eslint-community/eslint-plugin-security
 [sonarjs]: https://github.com/SonarSource/SonarJS/tree/master/packages/jsts/src/rules
 [unicorn]: https://github.com/sindresorhus/eslint-plugin-unicorn
+[zod]: https://github.com/marcalexiei/eslint-zod/tree/main/plugins/eslint-plugin-zod
 [typescript-eslint]: https://github.com/typescript-eslint/typescript-eslint
 
 <!-- Considering -->
@@ -191,7 +192,6 @@
 [yml]: https://github.com/ota-meshi/eslint-plugin-yml
 [toml]: https://github.com/ota-meshi/eslint-plugin-toml
 [@html-eslint]: https://github.com/yeonjuan/html-eslint
-[zod]: https://github.com/gajus/eslint-plugin-zod
 [jsx-a11y-x]: https://github.com/es-tooling/eslint-plugin-jsx-a11y-x
 [@next/next]: https://nextjs.org/docs/pages/building-your-application/configuring/eslint#eslint-plugin
 [expo]: https://github.com/expo/expo/tree/main/packages/eslint-plugin-expo

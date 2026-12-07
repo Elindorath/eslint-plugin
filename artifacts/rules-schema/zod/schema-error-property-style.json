@@ -1,0 +1,16 @@
+[
+  {
+    "type": "object",
+    "properties": {
+      "selector": {
+        "description": "An ESQuery string to match the required pattern",
+        "type": "string"
+      },
+      "example": {
+        "description": "Example code to help the user understand the required pattern",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false
+  }
+]
