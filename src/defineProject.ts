@@ -79,7 +79,7 @@ export function defineProject(declaration: ProjectDeclaration): FixedLinterConfi
       // A group that moves no axis is already covered by the declaration, so it carries what it adds and nothing else
       return isSameGroup(root, resolved)
         ? buildOwnConfig(override)
-        : buildGroupConfig(override, resolved, reading)
+        : buildGroupConfig(withDeclarationRules(override, rootGroup), resolved, reading)
     }),
   ].map((config) => {
     return applyProjectNames(config, names)
@@ -130,6 +130,11 @@ function resolveAxes(inherited: Axes, group: ProjectGroup): Axes {
     sourceType: group.sourceType ?? inherited.sourceType,
     syntax: group.syntax ?? inherited.syntax,
   }
+}
+
+// A full configuration sets every rule again after the declaration, so it carries the declaration's rules under its own
+function withDeclarationRules(group: ProjectGroup, declaration: ProjectGroup): ProjectGroup {
+  return (declaration.rules === undefined) ? group : { ...group, rules: { ...declaration.rules, ...group.rules } }
 }
 
 export type { ProjectDeclaration, ProjectGroup, ProjectSettings }

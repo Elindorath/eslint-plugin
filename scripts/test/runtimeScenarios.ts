@@ -5,6 +5,9 @@ import type { Linter } from 'eslint'
 import type { Except } from 'type-fest'
 
 
+// Whether each listed rule is enabled for the file
+type ExpectedRules = { [filePath: string]: { [ruleId: string]: 'off' | 'on'; }; }
+
 type PluginExports = {
   configs: typeof configs;
   defineProject: typeof defineProject;
@@ -14,6 +17,7 @@ type RuntimeScenario = {
   // Paths are relative to the fixture directory
   files: { [filePath: string]: string; };
   getConfig: (pluginExports: PluginExports) => ScenarioConfig[];
+  expectedRules?: ExpectedRules;
 }
 
 // Exported configurations write rule entries as plain arrays
@@ -207,6 +211,11 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
     },
   },
   'libraries': {
+    // The test override gets a full configuration, which keeps the declaration's rules
+    expectedRules: {
+      'libraries/example.test.ts': { '@typescript-eslint/no-magic-numbers': 'off', 'sonarjs/assertions-in-tests': 'on' },
+      'libraries/example.ts': { '@typescript-eslint/no-magic-numbers': 'off' },
+    },
     files: {
       'libraries/Counter.tsx': TSX,
       'libraries/example.test.ts': JEST,
@@ -219,6 +228,7 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
         layout: true,
         library: ['aws', 'eslint-plugin', 'i18next', 'jest', 'react', 'tanstack-query'],
         overrides: [{ files: ['**/*.test.ts'], fileType: 'test' }],
+        rules: { '@typescript-eslint/no-magic-numbers': ['off'] },
         syntax: ['typescript', 'jsx'],
       })
     },
@@ -304,4 +314,4 @@ const projectFiles = {
 
 export { projectFiles, runtimeScenarios }
 
-export type { PluginExports, RuntimeScenario }
+export type { ExpectedRules, PluginExports, RuntimeScenario }
