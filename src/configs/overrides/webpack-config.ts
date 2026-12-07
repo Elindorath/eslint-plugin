@@ -25,6 +25,7 @@ const webpackRules = {
     optionalDependencies: false,
     packageDir: process.cwd(),
     peerDependencies: false,
+    transitiveDependencies: {},
     whitelist: [],
   }],
   // OFF as it is allowed to import Node.js modules

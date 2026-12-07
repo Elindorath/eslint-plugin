@@ -46,6 +46,15 @@
         "type": [
           "array"
         ]
+      },
+      "transitiveDependencies": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
     "additionalProperties": false

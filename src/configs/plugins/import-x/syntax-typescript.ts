@@ -32,7 +32,7 @@ const importTypescriptConfig: FixedLinterConfig = {
   /* ----- Rules ----- */
   rules: {
     /* ----- Helpful warnings ----- */
-    // OFF as the plugin doesn't support CommonJS export
+    // OFF as it reports the exports of entry points and configuration files, which only the project knows
     'import-x/no-unused-modules': [OFF, {
       ignoreExports: [],
       // Configured value
@@ -40,6 +40,7 @@ const importTypescriptConfig: FixedLinterConfig = {
       // Configured value
       missingExports: true,
       src: [process.cwd()],
+      // Deprecated
       suppressMissingFileEnumeratorAPIWarning: false,
       // Configured value
       unusedExports: true,

@@ -21,6 +21,13 @@
           ]
         },
         "uniqueItems": true
+      },
+      "maxLevels": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "ignorePrivateImports": {
+        "type": "boolean"
       }
     },
     "additionalProperties": false

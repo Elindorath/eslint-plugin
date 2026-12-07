@@ -28,6 +28,9 @@
       },
       "caseSensitiveStrict": {
         "type": "boolean"
+      },
+      "includeTypes": {
+        "type": "boolean"
       }
     },
     "additionalProperties": false

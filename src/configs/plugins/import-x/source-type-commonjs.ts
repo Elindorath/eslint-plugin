@@ -21,6 +21,7 @@ export const importCommonJsConfig: FixedLinterConfig = {
       // Configured value
       missingExports: true,
       src: [process.cwd()],
+      // Deprecated
       suppressMissingFileEnumeratorAPIWarning: false,
       // Configured value
       unusedExports: true,
