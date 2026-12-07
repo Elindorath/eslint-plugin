@@ -1,6 +1,7 @@
 import { environmentBrowserConfig } from './configs/environment-browser.ts'
 import { environmentNodeConfig } from './configs/environment-node.ts'
 import { environmentNodeSourceTypeCommonJsConfig } from './configs/environment-node-source-type-commonjs.ts'
+import { fileTypePackageJsonLanguageJsonConfig } from './configs/file-type-package-json&language-json.ts'
 import { fileTypeTestConfig } from './configs/file-type-test.ts'
 import { languageCssConfig } from './configs/language-css.ts'
 import { languageCssLayoutConfig } from './configs/language-css-layout.ts'
@@ -54,8 +55,8 @@ type Axes = {
 
 type Environment = 'browser' | 'native' | 'node'
 
-// Mirrors the main and test code SonarJS tells apart
-type FileType = 'source' | 'test'
+// Source and test mirror the main and test code SonarJS tells apart
+type FileType = 'package-json' | 'source' | 'test'
 
 type Language = 'css' | 'javascript' | 'json5' | 'json' | 'jsonc' | 'markdown'
 
@@ -141,6 +142,11 @@ const REGISTRY: RegistryEntry[] = [
     config: syntaxTypescriptFileTypeTestConfig,
     layout: false,
     terms: { fileType: ['test'], syntax: ['typescript'] },
+  },
+  {
+    config: fileTypePackageJsonLanguageJsonConfig,
+    layout: false,
+    terms: { fileType: ['package-json'], language: ['json'] },
   },
   {
     config: libraryEslintPluginSyntaxTypescriptConfig,

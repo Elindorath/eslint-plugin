@@ -4,7 +4,6 @@ import { getRuleConfig, getRuleConfigOverride } from '../../utilities.ts'
 
 import { overrideEslintConfig } from '../overrides/eslint-config.ts'
 import { overrideMarkdownCodeBlockConfig, overrideMarkdownConfig } from '../overrides/markdown.ts'
-import { overridePackageJsonConfig } from '../overrides/package-json.ts'
 import { overrideScriptsConfig, overrideScriptsTypescriptConfig } from '../overrides/scripts.ts'
 import { stylisticJavascriptLayoutConfig } from '../plugins/stylistic/language-javascript-layout.ts'
 import { syntaxTypescriptConfig } from '../syntax-typescript.ts'
@@ -89,7 +88,7 @@ export const projectEslintPluginConfig = [
     syntax: ['typescript'],
   }),
   overrideEslintConfig,
-  overridePackageJsonConfig,
+  ...defineProject({ files: ['**/package.json'], fileType: 'package-json', language: 'json', layout: true }),
   overrideScriptsConfig,
   overrideScriptsTypescriptConfig,
   overrideMarkdownConfig,

@@ -1,6 +1,7 @@
 import { environmentBrowserConfig } from './configs/environment-browser.ts'
 import { environmentNodeConfig } from './configs/environment-node.ts'
 import { environmentNodeSourceTypeCommonJsConfig } from './configs/environment-node-source-type-commonjs.ts'
+import { fileTypePackageJsonLanguageJsonConfig } from './configs/file-type-package-json&language-json.ts'
 import { fileTypeTestConfig } from './configs/file-type-test.ts'
 import { languageCssConfig } from './configs/language-css.ts'
 import { languageCssLayoutConfig } from './configs/language-css-layout.ts'
@@ -47,6 +48,7 @@ export const configs = {
   'environment-browser': environmentBrowserConfig,
   'environment-node': environmentNodeConfig,
   'environment-node-source-type-commonjs': environmentNodeSourceTypeCommonJsConfig,
+  'file-type-package-json&language-json': fileTypePackageJsonLanguageJsonConfig,
   'file-type-test': fileTypeTestConfig,
   'language-css': languageCssConfig,
   'language-css-layout': languageCssLayoutConfig,
