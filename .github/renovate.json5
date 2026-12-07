@@ -44,7 +44,7 @@
     },
     // Disable
     {
-      matchPackageNames: ['ajv', '@sidvind/better-ajv-errors'],
+      matchPackageNames: ['ajv'],
       enabled: false,
     },
     // Group

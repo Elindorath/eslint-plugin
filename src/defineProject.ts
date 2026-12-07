@@ -137,4 +137,4 @@ function withDeclarationRules(group: ProjectGroup, declaration: ProjectGroup): P
   return (declaration.rules === undefined) ? group : { ...group, rules: { ...declaration.rules, ...group.rules } }
 }
 
-export type { ProjectDeclaration, ProjectGroup, ProjectSettings }
+export type { ProjectDeclaration }

@@ -844,7 +844,6 @@ __metadata:
     "@eslint/css": "npm:2.0.1"
     "@eslint/json": "npm:2.1.1"
     "@eslint/markdown": "npm:9.0.0"
-    "@sidvind/better-ajv-errors": "npm:3.0.1"
     "@stylistic/eslint-plugin": "npm:6.0.1"
     "@tanstack/eslint-plugin-query": "npm:5.108.4"
     "@types/eslint-plugin-jsx-a11y": "npm:6.10.1"
@@ -1497,17 +1496,6 @@ __metadata:
   version: 0.3.6
   resolution: "@pkgr/core@npm:0.3.6"
   checksum: 10c0/153f0f4563f505faeba13c733efa0e05e467ce1c6b941055a5fd3b4560da60fbf1dff4b11da0075f034ddda11f2842b90395f60895dde5825875b616edccc11c
-  languageName: node
-  linkType: hard
-
-"@sidvind/better-ajv-errors@npm:3.0.1":
-  version: 3.0.1
-  resolution: "@sidvind/better-ajv-errors@npm:3.0.1"
-  dependencies:
-    kleur: "npm:^4.1.0"
-  peerDependencies:
-    ajv: ^6.12.3 || ^7.0.0 || ^8.0.0
-  checksum: 10c0/0d151b0a08bb178ea196025affd8a466621a265778e2214f1e4d2d329e6c1c694b2b61fbb68c3169708f37cb4d116d1c609140de16e23bf35669ce5a34cc488a
   languageName: node
   linkType: hard
 
@@ -5510,13 +5498,6 @@ __metadata:
   dependencies:
     "@keyv/serialize": "npm:^1.1.1"
   checksum: 10c0/c3ea795b6e03593ca57c8f70928a69bad14c13389a7fb75649a115ff55615244b04d8902798d841c17f0bb4a8a8866c97133b543b93f151b440170bba09176db
-  languageName: node
-  linkType: hard
-
-"kleur@npm:^4.1.0":
-  version: 4.1.5
-  resolution: "kleur@npm:4.1.5"
-  checksum: 10c0/e9de6cb49657b6fa70ba2d1448fd3d691a5c4370d8f7bbf1c2f64c24d461270f2117e1b0afe8cb3114f13bbd8e51de158c2a224953960331904e636a5e4c0f2a
   languageName: node
   linkType: hard
 
