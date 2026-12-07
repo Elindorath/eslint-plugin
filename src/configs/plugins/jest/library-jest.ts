@@ -1,5 +1,4 @@
 import jestPlugin from 'eslint-plugin-jest'
-import globals from 'globals'
 
 import { ERROR, OFF, WARN } from '../../../constants.ts'
 import type { FixedLinterConfig } from '../../../types.ts'
@@ -43,13 +42,10 @@ export const jestConfig: FixedLinterConfig = {
     jest: jestPlugin,
   },
 
-  /* ----- Language options ----- */
-  languageOptions: {
-    globals: {
-      ...globals.jest,
-    },
-  },
-
+  /*
+   * The Jest globals are left out: the 'jest/prefer-importing-jest-globals' rule has them imported,
+   * which `@typescript-eslint/no-shadow` reports when they are declared as globals
+   */
   rules: {
     'jest/consistent-test-it': [ERROR, {
       fn: 'test',
