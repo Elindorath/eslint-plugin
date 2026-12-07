@@ -36,6 +36,17 @@ export const packageJsonConfig: FixedLinterConfig = {
     'package-json/no-local-dependencies': [ERROR, {
       ignorePrivate: true,
     }],
+
+    /*
+     * `platforms` and `runner` are left out: the rule reads them from the `os` and `packageManager`
+     * fields, which any value would replace
+     */
+    'package-json/no-nonportable-scripts': [ERROR, {
+      ignoreCommands: [],
+      ignoreScriptPatterns: [],
+      ignoreScripts: [],
+      shellEmulator: false,
+    }],
     'package-json/no-redundant-files': [ERROR],
     'package-json/no-redundant-publishConfig': [ERROR],
     'package-json/order-properties': [ERROR, {
