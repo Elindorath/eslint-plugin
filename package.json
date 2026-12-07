@@ -36,6 +36,7 @@
   "scripts": {
     "build": "./scripts/generate-meta.ts && tsc --project tsconfig.build.json",
     "extract-meta": "node scripts/extract-meta.ts",
+    "knip": "knip",
     "lint": "NODE_OPTIONS='--experimental-require-module' eslint .",
     "lint:fix": "NODE_OPTIONS='--experimental-require-module' eslint --fix .",
     "prepack": "yarn run build",
@@ -112,6 +113,7 @@
     "fs-extra": "11.4.1",
     "jiti": "2.7.0",
     "json-diff-ts": "5.1.2",
+    "knip": "6.52.0",
     "package-directory": "8.2.0",
     "typescript": "6.0.3"
   },
