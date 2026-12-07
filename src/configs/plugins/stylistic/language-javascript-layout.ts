@@ -9,6 +9,8 @@ const CODE_MAX_LEN = 180
 const TAB_WIDTH = 2
 const INDENT_SPACE_COUNT = 2
 const ALWAYS_MULTILINE = 'always-multiline'
+const BLOCK_LIKE = 'block-like'
+const SINGLELINE_TYPE = 'singleline-type'
 
 export const stylisticJavascriptLayoutConfig: FixedLinterConfig = {
   plugins: {
@@ -407,14 +409,34 @@ export const stylisticJavascriptLayoutConfig: FixedLinterConfig = {
       allowSingleLineBlocks: false,
     }],
     '@stylistic/padding-line-between-statements': [ERROR,
-      // Configured value
-      { blankLine: 'always', next: 'return', prev: '*' },
-      // Configured value
+      // jump, except as the first statement of a block, which has nothing before it
+      { blankLine: 'always', next: ['break', 'continue', 'return', 'throw'], prev: '*' },
+      // import
+      { blankLine: 'always', next: '*', prev: ['import', 'require'] },
+      { blankLine: 'any', next: ['import', 'require'], prev: ['import', 'require'] },
+      // variable declaration
       { blankLine: 'always', next: '*', prev: ['const', 'let', 'var', 'using'] },
-      // Configured value
       { blankLine: 'always', next: ['const', 'let', 'var', 'using'], prev: ['*'] },
-      // Configured value
       { blankLine: 'any', next: ['const', 'let', 'var', 'using'], prev: ['const', 'let', 'var', 'using'] },
+      // directive
+      { blankLine: 'always', next: '*', prev: 'directive' },
+      { blankLine: 'any', next: 'directive', prev: 'directive' },
+      // type
+      { blankLine: 'always', next: ['enum', 'interface', 'type'], prev: '*' },
+      { blankLine: 'always', next: '*', prev: ['enum', 'interface', 'type'] },
+      { blankLine: 'any', next: SINGLELINE_TYPE, prev: SINGLELINE_TYPE },
+      // class, whose body isn't a block
+      { blankLine: 'always', next: 'class', prev: '*' },
+      { blankLine: 'always', next: '*', prev: 'class' },
+      // export
+      { blankLine: 'always', next: 'export', prev: '*' },
+      { blankLine: 'always', next: '*', prev: 'export' },
+      { blankLine: 'any', next: 'export', prev: 'export' },
+      // block-like, which includes every `if` as `curly` requires braces, and exported functions as it comes after export
+      { blankLine: 'always', next: BLOCK_LIKE, prev: '*' },
+      { blankLine: 'always', next: '*', prev: BLOCK_LIKE },
+      // switch case, whose block body is block-like
+      { blankLine: 'any', next: ['case', 'default'], prev: 'case' },
 
       /**
        * "block-like"
