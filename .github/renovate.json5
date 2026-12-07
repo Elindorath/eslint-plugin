@@ -42,12 +42,6 @@
       matchUpdateTypes: ['pin', 'digest'],
       addLabels: ['pin'],
     },
-    // Restrict
-    {
-      // `scripts/test/validateRuleOptions.ts` validates like ESLint, which stays on ajv 6
-      matchPackageNames: ['ajv'],
-      allowedVersions: '6.x',
-    },
     // Group
     {
       matchPackageNames: ['cspell', '@cspell/**'],

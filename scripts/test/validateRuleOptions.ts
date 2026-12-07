@@ -1,23 +1,37 @@
-// eslint-disable-next-line @typescript-eslint/naming-convention -- Constructor exported by `ajv`
-import Ajv from 'ajv'
-import draft04MetaSchema from 'ajv/lib/refs/json-schema-draft-04.json' with { type: 'json' }
+import { createRequire } from 'node:module'
+
 import { builtinRules } from 'eslint/use-at-your-own-risk'
 
-import type { ErrorObject } from 'ajv'
 import type { Linter, Rule } from 'eslint'
 import type { JSONSchema4 } from 'json-schema'
 
+
+/** `ajv` is loaded without its types, so its surface is narrowed to what this file uses */
+type AjvInstance = SchemaValidator & {
+  addMetaSchema: (schema: object) => void;
+}
 
 type RuleOptionsFailure = {
   message: string;
   ruleId: string;
 }
 
-/** `ajv` v6 resolves to `any` here, so its surface is narrowed to what this file uses */
 type SchemaValidator = {
-  errors: ErrorObject[];
+  errors: ValidationError[];
   validate: (schema: JSONSchema4, value: unknown) => boolean;
 }
+
+type ValidationError = {
+  dataPath: string;
+  message?: string;
+}
+
+// ESLint's own copy of `ajv`, so that rule options are validated by the version ESLint validates them with
+const requireFromEslint = createRequire(import.meta.resolve('eslint/package.json'))
+// eslint-disable-next-line @typescript-eslint/naming-convention, @typescript-eslint/no-unsafe-type-assertion -- Constructor exported by `ajv`, see `AjvInstance`
+const Ajv = requireFromEslint('ajv') as new (options: object) => AjvInstance
+// eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- A JSON schema, see `AjvInstance`
+const draft04MetaSchema = requireFromEslint('ajv/lib/refs/json-schema-draft-04.json') as object
 
 const NOT_FOUND_INDEX = -1
 const RULE_ID_SEPARATOR_LENGTH = 1
@@ -52,8 +66,7 @@ function createAjv(): SchemaValidator {
 
   instance.addMetaSchema(draft04MetaSchema)
 
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- See `SchemaValidator`
-  return instance as SchemaValidator
+  return instance
 }
 
 function getRule(ruleId: string, plugins: NonNullable<Linter.Config['plugins']>): Rule.RuleModule | undefined {
