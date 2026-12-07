@@ -67,7 +67,7 @@ export const importJavascriptConfig: FixedLinterConfig = {
     'import-x/no-mutable-exports': [ERROR],
     'import-x/no-named-as-default': [ERROR],
     'import-x/no-named-as-default-member': [ERROR],
-    // OFF as it reports the exports of entry points and configuration files, which only the project knows
+    // OFF as it reports the exports of entry points and configuration files, which only the project knows. `knip` finds unused exports project-wide
     'import-x/no-unused-modules': [OFF, {
       ignoreExports: [],
       // Configured value

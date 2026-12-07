@@ -42,10 +42,11 @@
       matchUpdateTypes: ['pin', 'digest'],
       addLabels: ['pin'],
     },
-    // Disable
+    // Restrict
     {
-      matchPackageNames: ['ajv', '@sidvind/better-ajv-errors'],
-      enabled: false,
+      // `scripts/test/validateRuleOptions.ts` validates like ESLint, which stays on ajv 6
+      matchPackageNames: ['ajv'],
+      allowedVersions: '6.x',
     },
     // Group
     {

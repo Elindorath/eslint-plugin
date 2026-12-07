@@ -147,10 +147,7 @@ export {
   NAME_KNOBS,
 }
 
-export type {
-  NameKnob,
-  ProjectNames,
-}
+export type { ProjectNames }
 
 /**
  * Writes the declared names into the rules and settings that read them. A knob replaces the value

@@ -24,6 +24,7 @@ const cspellConfig = defineConfig({
     'innerhtml',
     'invertable',
     'isnan',
+    'knip',
     'kramed',
     'ldquo',
     'libc',

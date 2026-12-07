@@ -231,4 +231,4 @@ function selectConfigs(axes: Axes, hasLayout: boolean): FixedLinterConfig[] {
     })
 }
 
-export type { Axes, Environment, FileType, Language, Library, SourceType, Syntax }
+export type { Axes }

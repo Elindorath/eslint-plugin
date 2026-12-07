@@ -76,6 +76,10 @@ For ease of use, this plugin also exposes special configurations that aggregate 
 - All files in the root `scripts` directory are treated as Node.js scripts that are used only in development environment.
 - All files with the suffix `.test.${extension}` are treated as jest test files.
 
+## Unused code
+
+`import-x/no-unused-modules` is off: it reports the exports of entry points and configuration files, which only the project knows. [knip](https://knip.dev) finds unused files, exports and dependencies across the whole project, reading its entry points from `package.json` and from the configuration of the tools it uses, ESLint included. This repository runs it with `yarn knip`.
+
 ## Past and future
 
 ESLint APIs are evolving quickly recently, thus sets a bit more constraints on plugins. This helps to clarify their contracts for the users but not all of them are (yet) following the new format. We maintain the `Plugin.md` file to keep track of what plugins are currently configured, what plugins are currently considered but not yet configured, and what plugins were considered but rejected, or once configured but removed.
