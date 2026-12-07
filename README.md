@@ -68,6 +68,8 @@ A rule that only reports on abstractions it has been told about checks nothing o
 
 `unicorn/no-unnecessary-polyfills` reads the environments the project supports from its Browserslist configuration or the `engines` of the closest `package.json`, and the `n` rules from `engines`. `targets` declares them instead: `browsers` takes Browserslist queries, `node` the oldest supported Node.js version.
 
+`package-json/no-nonportable-scripts` checks the scripts of a `package.json` on every operating system, and the install scripts and `prepare` of a published package on the ones its `os` field allows. `platforms` declares the operating systems the project supports, among `darwin`, `linux` and `win32`. Every script is then checked on those only, the install scripts and `prepare` included, whatever `os` allows.
+
 The rules a group declares itself keep the last word over what `project` writes. The `test-codebase` check fails if a project setting has nowhere left to go, or if a configuration marks an option as belonging to the project without exposing it.
 
 For ease of use, this plugin also exposes special configurations that aggregate multiple typed configurations tailored to commonly used file organizations in projects. Those configurations are array of typed configurations with a file constraint:

@@ -135,6 +135,20 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
       ]
     },
   },
+  // ESLint rejects the options a project setting writes when they don't match the rule's schema
+  'package-json': {
+    expectedRules: { 'package-json/package.json': { 'package-json/no-nonportable-scripts': 'on' } },
+    files: { 'package-json/package.json': PACKAGE_JSON },
+    getConfig: (pluginExports) => {
+      return pluginExports.defineProject({
+        files: ['**/package.json'],
+        fileType: 'package-json',
+        language: 'json',
+        layout: true,
+        project: { targets: { platforms: ['darwin', 'linux'] } },
+      })
+    },
+  },
   'project-eslint-plugin': {
     files: {
       'project-eslint-plugin/package.json': PACKAGE_JSON,
