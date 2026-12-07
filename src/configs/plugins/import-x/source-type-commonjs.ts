@@ -13,7 +13,7 @@ export const importCommonJsConfig: FixedLinterConfig = {
 
   rules: {
     /* ----- Helpful warnings ----- */
-    // OFF as the plugin doesn't support CommonJS export
+    // OFF as the plugin doesn't support CommonJS export. `knip` finds unused exports project-wide
     'import-x/no-unused-modules': [OFF, {
       ignoreExports: [],
       // Configured value
