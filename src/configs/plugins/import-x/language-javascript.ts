@@ -47,7 +47,6 @@ export const importJavascriptConfig: FixedLinterConfig = {
     'import-x/export': [ERROR],
     'import-x/no-deprecated': [ERROR],
     'import-x/no-empty-named-blocks': [ERROR],
-    // TODO: Needs to be modified for test, tools, ...
     'import-x/no-extraneous-dependencies': [ERROR, {
       // Configured value
       bundledDependencies: false,
