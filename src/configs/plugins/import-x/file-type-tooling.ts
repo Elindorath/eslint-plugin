@@ -2,6 +2,9 @@ import importPlugin from 'eslint-plugin-import-x'
 
 import { ERROR } from '../../../constants.ts'
 import type { FixedLinterConfig } from '../../../types.ts'
+import { getRuleConfigOverride } from '../../../utilities.ts'
+
+import { importJavascriptConfig } from './language-javascript.ts'
 
 
 export const importToolingConfig: FixedLinterConfig = {
@@ -23,5 +26,9 @@ export const importToolingConfig: FixedLinterConfig = {
       // Configured value, as a configuration is an object
       allowObject: true,
     }],
+    'import-x/no-extraneous-dependencies': getRuleConfigOverride('import-x/no-extraneous-dependencies', importJavascriptConfig, {
+      // Configured value, as a tool and its configuration helpers are devDependencies
+      devDependencies: true,
+    }),
   },
 }
