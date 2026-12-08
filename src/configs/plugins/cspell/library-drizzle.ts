@@ -18,8 +18,7 @@ export const cspellDrizzleConfig: FixedLinterConfig = {
         dictionaries: ['sql'],
         flagWords: [],
         ignoreWords: [],
-        // Configured value, with the PostgreSQL terms the SQL dictionary lacks
-        words: ['plpgsql', 'unaccent'],
+        words: [],
       },
     }),
   },
