@@ -326,7 +326,8 @@ export const typescriptConfig: FixedLinterConfig = {
     }],
     '@typescript-eslint/no-floating-promises': [ERROR, {
       ignoreIIFE: false,
-      ignoreVoid: true,
+      // Configured value, as `no-void` forbids the `void` operator
+      ignoreVoid: false,
     }],
     '@typescript-eslint/no-for-in-array': [ERROR],
     '@typescript-eslint/no-generated-empty-object-type': [ERROR],
