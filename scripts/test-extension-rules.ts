@@ -32,6 +32,7 @@ const LIBRARIES: AxisValueSet<Axes['library'][number]> = {
   'jest-extended': true,
   'nestjs': true,
   'nestjs-swagger': true,
+  'postgresql': true,
   'react': true,
   'react-native': true,
   'tanstack-query': true,

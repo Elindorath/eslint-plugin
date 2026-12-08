@@ -32,6 +32,7 @@ import { libraryNestjsConfig } from './configs/library-nestjs.ts'
 import { libraryNestjsSyntaxTypescriptConfig } from './configs/library-nestjs&syntax-typescript.ts'
 import { libraryNestjsSwaggerConfig } from './configs/library-nestjs-swagger.ts'
 import { libraryNestjsSwaggerSyntaxTypescriptConfig } from './configs/library-nestjs-swagger&syntax-typescript.ts'
+import { libraryPostgresqlConfig } from './configs/library-postgresql.ts'
 import { libraryReactConfig } from './configs/library-react.ts'
 import { libraryReactEnvironmentBrowserConfig } from './configs/library-react&environment-browser.ts'
 import { libraryReactLibraryTanstackQueryConfig } from './configs/library-react&library-tanstack-query.ts'
@@ -83,6 +84,7 @@ type Library =
   | 'jest-extended'
   | 'nestjs'
   | 'nestjs-swagger'
+  | 'postgresql'
   | 'react'
   | 'react-native'
   | 'tanstack-query'
@@ -155,6 +157,7 @@ const REGISTRY: RegistryEntry[] = [
   { config: libraryJestExtendedConfig, layout: false, terms: { library: [JEST_EXTENDED] } },
   { config: libraryNestjsConfig, layout: false, terms: { library: ['nestjs'] } },
   { config: libraryNestjsSwaggerConfig, layout: false, terms: { library: [NESTJS_SWAGGER] } },
+  { config: libraryPostgresqlConfig, layout: false, terms: { library: ['postgresql'] } },
   { config: libraryReactConfig, layout: false, terms: { library: ['react'] } },
   { config: libraryTanstackQueryConfig, layout: false, terms: { library: [TANSTACK_QUERY] } },
   { config: libraryVitestConfig, layout: false, terms: { library: ['vitest'] } },

@@ -107,7 +107,7 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
         environment: ['browser', 'node'],
         files: ['**/*.ts', '**/*.tsx'],
         layout: true,
-        library: ['aws', 'drizzle', 'eslint-plugin', 'i18next', 'jest', 'jest-dom', JEST_EXTENDED, 'nestjs', 'nestjs-swagger', 'react', 'tanstack-query', 'zod'],
+        library: ['aws', 'drizzle', 'eslint-plugin', 'i18next', 'jest', 'jest-dom', JEST_EXTENDED, 'nestjs', 'nestjs-swagger', 'postgresql', 'react', 'tanstack-query', 'zod'],
         overrides: [{ files: [TEST_FILES], fileType: 'test' }],
         rules: { '@typescript-eslint/no-magic-numbers': ['off'] },
         syntax: ['typescript', 'jsx'],

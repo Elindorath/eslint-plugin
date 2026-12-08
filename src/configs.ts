@@ -32,6 +32,7 @@ import { libraryNestjsConfig } from './configs/library-nestjs.ts'
 import { libraryNestjsSyntaxTypescriptConfig } from './configs/library-nestjs&syntax-typescript.ts'
 import { libraryNestjsSwaggerConfig } from './configs/library-nestjs-swagger.ts'
 import { libraryNestjsSwaggerSyntaxTypescriptConfig } from './configs/library-nestjs-swagger&syntax-typescript.ts'
+import { libraryPostgresqlConfig } from './configs/library-postgresql.ts'
 import { libraryReactConfig } from './configs/library-react.ts'
 import { libraryReactEnvironmentBrowserConfig } from './configs/library-react&environment-browser.ts'
 import { libraryReactLibraryTanstackQueryConfig } from './configs/library-react&library-tanstack-query.ts'
@@ -91,6 +92,7 @@ export const configs = {
   'library-nestjs&syntax-typescript': libraryNestjsSyntaxTypescriptConfig,
   'library-nestjs-swagger': libraryNestjsSwaggerConfig,
   'library-nestjs-swagger&syntax-typescript': libraryNestjsSwaggerSyntaxTypescriptConfig,
+  'library-postgresql': libraryPostgresqlConfig,
   'library-react': libraryReactConfig,
   'library-react&environment-browser': libraryReactEnvironmentBrowserConfig,
   'library-react&library-tanstack-query': libraryReactLibraryTanstackQueryConfig,
