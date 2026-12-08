@@ -2,6 +2,9 @@ import typescriptEslint from 'typescript-eslint'
 
 import { ERROR } from '../../../constants.ts'
 import type { FixedLinterConfig } from '../../../types.ts'
+import { getRuleConfigOverride } from '../../../utilities.ts'
+
+import { typescriptConfig } from './syntax-typescript.ts'
 
 
 export const typescriptNestjsConfig: FixedLinterConfig = {
@@ -17,30 +20,15 @@ export const typescriptNestjsConfig: FixedLinterConfig = {
       // Configured value, as a NestJS module is an empty class carrying `@Module`
       allowWithDecorator: true,
     }],
-    '@typescript-eslint/no-shadow': [ERROR, {
+    '@typescript-eslint/no-shadow': getRuleConfigOverride('@typescript-eslint/no-shadow', typescriptConfig, {
       // Configured value, with the NestJS decorators and Express types that share a global's name
       allow: [
         'Body',
-        'Buffer',
         'Headers',
-        'process',
         'Request',
         'Response',
-        'TextDecoder',
-        'TextEncoder',
-        'URL',
-        'URLSearchParams',
       ],
-      // Configured value
-      builtinGlobals: true,
-      // Configured value
-      hoist: 'all',
-      // Configured value
-      ignoreFunctionTypeParameterNameValueShadow: false,
-      ignoreOnInitialization: false,
-      // Configured value
-      ignoreTypeValueShadow: false,
-    }],
+    }),
     '@typescript-eslint/parameter-properties': [ERROR, {
       allow: [],
       // Configured value, as NestJS injects dependencies through constructor parameters
