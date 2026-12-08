@@ -30,7 +30,6 @@ import { libraryNestjsSwaggerSyntaxTypescriptConfig } from './configs/library-ne
 import { libraryReactConfig } from './configs/library-react.ts'
 import { libraryReactEnvironmentBrowserConfig } from './configs/library-react&environment-browser.ts'
 import { libraryReactLibraryTanstackQueryConfig } from './configs/library-react&library-tanstack-query.ts'
-import { libraryReactSyntaxJsxConfig } from './configs/library-react&syntax-jsx.ts'
 import { libraryReactNativeSyntaxJsxConfig } from './configs/library-react-native&syntax-jsx.ts'
 import { libraryTanstackQueryConfig } from './configs/library-tanstack-query.ts'
 import { libraryTanstackQuerySyntaxTypescriptConfig } from './configs/library-tanstack-query&syntax-typescript.ts'
@@ -85,7 +84,6 @@ export const configs = {
   'library-react': libraryReactConfig,
   'library-react&environment-browser': libraryReactEnvironmentBrowserConfig,
   'library-react&library-tanstack-query': libraryReactLibraryTanstackQueryConfig,
-  'library-react&syntax-jsx': libraryReactSyntaxJsxConfig,
   'library-react-native&syntax-jsx': libraryReactNativeSyntaxJsxConfig,
   'library-tanstack-query': libraryTanstackQueryConfig,
   'library-tanstack-query&syntax-typescript': libraryTanstackQuerySyntaxTypescriptConfig,

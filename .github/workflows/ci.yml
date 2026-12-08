@@ -13,6 +13,7 @@ jobs:
           - type-check
           - test-build
           - test-codebase
+          - test-combinations
           - test-update
           - test-processors
           - test-reachability
