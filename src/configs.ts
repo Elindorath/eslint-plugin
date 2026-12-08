@@ -22,6 +22,9 @@ import { libraryEslintPluginSyntaxTypescriptConfig } from './configs/library-esl
 import { libraryI18nextConfig } from './configs/library-i18next.ts'
 import { libraryJestConfig } from './configs/library-jest.ts'
 import { libraryJestSyntaxTypescriptConfig } from './configs/library-jest&syntax-typescript.ts'
+import { libraryJestDomConfig } from './configs/library-jest-dom.ts'
+import { libraryJestExtendedConfig } from './configs/library-jest-extended.ts'
+import { libraryJestExtendedLibraryVitestConfig } from './configs/library-jest-extended&library-vitest.ts'
 import { libraryJestLayoutConfig } from './configs/library-jest-layout.ts'
 import { libraryNestjsConfig } from './configs/library-nestjs.ts'
 import { libraryNestjsSyntaxTypescriptConfig } from './configs/library-nestjs&syntax-typescript.ts'
@@ -76,6 +79,9 @@ export const configs = {
   'library-i18next': libraryI18nextConfig,
   'library-jest': libraryJestConfig,
   'library-jest&syntax-typescript': libraryJestSyntaxTypescriptConfig,
+  'library-jest-dom': libraryJestDomConfig,
+  'library-jest-extended': libraryJestExtendedConfig,
+  'library-jest-extended&library-vitest': libraryJestExtendedLibraryVitestConfig,
   'library-jest-layout': libraryJestLayoutConfig,
   'library-nestjs': libraryNestjsConfig,
   'library-nestjs&syntax-typescript': libraryNestjsSyntaxTypescriptConfig,

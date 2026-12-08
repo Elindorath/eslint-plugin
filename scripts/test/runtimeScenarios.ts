@@ -41,6 +41,7 @@ type RuntimeScenario = {
 // Exported configurations write rule entries as plain arrays
 type ScenarioConfig = Except<Linter.Config, 'rules'> & { rules?: { [ruleId: string]: unknown; }; }
 
+const JEST_EXTENDED = 'jest-extended'
 const TEST_FILES = '**/*.test.ts'
 
 /**
@@ -104,7 +105,7 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
         environment: ['browser', 'node'],
         files: ['**/*.ts', '**/*.tsx'],
         layout: true,
-        library: ['aws', 'drizzle', 'eslint-plugin', 'i18next', 'jest', 'nestjs', 'nestjs-swagger', 'react', 'tanstack-query', 'zod'],
+        library: ['aws', 'drizzle', 'eslint-plugin', 'i18next', 'jest', 'jest-dom', JEST_EXTENDED, 'nestjs', 'nestjs-swagger', 'react', 'tanstack-query', 'zod'],
         overrides: [{ files: [TEST_FILES], fileType: 'test' }],
         rules: { '@typescript-eslint/no-magic-numbers': ['off'] },
         syntax: ['typescript', 'jsx'],
@@ -195,7 +196,7 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
     },
   },
   'vitest': {
-    // jest-dom and jest-extended come along, with the rule Vitest supersedes turned off
+    // jest-extended loses the rule Vitest supersedes
     expectedRules: {
       'vitest/example.test.ts': {
         '@typescript-eslint/unbound-method': 'off',
@@ -215,7 +216,7 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
         environment: ['node'],
         files: ['**/*.ts'],
         layout: true,
-        library: ['vitest'],
+        library: ['jest-dom', JEST_EXTENDED, 'vitest'],
         overrides: [{ files: [TEST_FILES], fileType: 'test' }],
         syntax: ['typescript'],
       })

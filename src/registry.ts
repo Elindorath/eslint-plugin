@@ -22,6 +22,9 @@ import { libraryEslintPluginSyntaxTypescriptConfig } from './configs/library-esl
 import { libraryI18nextConfig } from './configs/library-i18next.ts'
 import { libraryJestConfig } from './configs/library-jest.ts'
 import { libraryJestSyntaxTypescriptConfig } from './configs/library-jest&syntax-typescript.ts'
+import { libraryJestDomConfig } from './configs/library-jest-dom.ts'
+import { libraryJestExtendedConfig } from './configs/library-jest-extended.ts'
+import { libraryJestExtendedLibraryVitestConfig } from './configs/library-jest-extended&library-vitest.ts'
 import { libraryJestLayoutConfig } from './configs/library-jest-layout.ts'
 import { libraryNestjsConfig } from './configs/library-nestjs.ts'
 import { libraryNestjsSyntaxTypescriptConfig } from './configs/library-nestjs&syntax-typescript.ts'
@@ -68,7 +71,21 @@ type FileType = 'package-json' | 'source' | 'test'
 
 type Language = 'css' | 'javascript' | 'json5' | 'json' | 'jsonc' | 'markdown'
 
-type Library = 'aws' | 'drizzle' | 'eslint-plugin' | 'i18next' | 'jest' | 'nestjs' | 'nestjs-swagger' | 'react' | 'react-native' | 'tanstack-query' | 'vitest' | 'zod'
+type Library =
+  | 'aws'
+  | 'drizzle'
+  | 'eslint-plugin'
+  | 'i18next'
+  | 'jest'
+  | 'jest-dom'
+  | 'jest-extended'
+  | 'nestjs'
+  | 'nestjs-swagger'
+  | 'react'
+  | 'react-native'
+  | 'tanstack-query'
+  | 'vitest'
+  | 'zod'
 
 /**
  * An entry applies when every value it names is active. `terms` holds the axis values a
@@ -95,6 +112,7 @@ type SourceType = 'commonjs' | 'module'
 type Syntax = 'jsx' | 'typescript'
 
 const ESLINT_PLUGIN = 'eslint-plugin'
+const JEST_EXTENDED = 'jest-extended'
 const NESTJS_SWAGGER = 'nestjs-swagger'
 const REACT_NATIVE = 'react-native'
 const TANSTACK_QUERY = 'tanstack-query'
@@ -129,6 +147,8 @@ const REGISTRY: RegistryEntry[] = [
   { config: libraryI18nextConfig, layout: false, terms: { library: ['i18next'] } },
   { config: libraryJestConfig, layout: false, terms: { library: ['jest'] } },
   { config: libraryJestLayoutConfig, layout: true, terms: { library: ['jest'] } },
+  { config: libraryJestDomConfig, layout: false, terms: { library: ['jest-dom'] } },
+  { config: libraryJestExtendedConfig, layout: false, terms: { library: [JEST_EXTENDED] } },
   { config: libraryNestjsConfig, layout: false, terms: { library: ['nestjs'] } },
   { config: libraryNestjsSwaggerConfig, layout: false, terms: { library: [NESTJS_SWAGGER] } },
   { config: libraryReactConfig, layout: false, terms: { library: ['react'] } },
@@ -205,6 +225,11 @@ const REGISTRY: RegistryEntry[] = [
     config: libraryReactNativeEnvironmentNativeConfig,
     layout: false,
     terms: { environment: ['native'], library: [REACT_NATIVE] },
+  },
+  {
+    config: libraryJestExtendedLibraryVitestConfig,
+    layout: false,
+    terms: { library: [JEST_EXTENDED, 'vitest'] },
   },
   {
     config: libraryReactLibraryTanstackQueryConfig,
