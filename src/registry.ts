@@ -2,8 +2,10 @@ import { environmentBrowserConfig } from './configs/environment-browser.ts'
 import { environmentNodeConfig } from './configs/environment-node.ts'
 import { environmentNodeFileTypeTestConfig } from './configs/environment-node&file-type-test.ts'
 import { environmentNodeSourceTypeCommonJsConfig } from './configs/environment-node-source-type-commonjs.ts'
+import { fileTypeDeclarationConfig } from './configs/file-type-declaration.ts'
 import { fileTypePackageJsonLanguageJsonConfig } from './configs/file-type-package-json&language-json.ts'
 import { fileTypeTestConfig } from './configs/file-type-test.ts'
+import { fileTypeToolingConfig } from './configs/file-type-tooling.ts'
 import { languageCssConfig } from './configs/language-css.ts'
 import { languageCssLayoutConfig } from './configs/language-css-layout.ts'
 import { languageJavascriptConfig } from './configs/language-javascript.ts'
@@ -67,7 +69,7 @@ type Axes = {
 type Environment = 'browser' | 'native' | 'node'
 
 // Source and test mirror the main and test code SonarJS tells apart
-type FileType = 'package-json' | 'source' | 'test'
+type FileType = 'declaration' | 'package-json' | 'source' | 'test' | 'tooling'
 
 type Language = 'css' | 'javascript' | 'json5' | 'json' | 'jsonc' | 'markdown'
 
@@ -134,6 +136,8 @@ const REGISTRY: RegistryEntry[] = [
   { config: languageJson5LayoutConfig, layout: true, terms: { language: ['json5'] } },
   { config: languageMarkdownConfig, layout: false, terms: { language: ['markdown'] } },
   { config: sourceTypeCommonJsConfig, layout: false, terms: { sourceType: ['commonjs'] } },
+  { config: fileTypeToolingConfig, layout: false, terms: { fileType: ['tooling'] } },
+  { config: fileTypeDeclarationConfig, layout: false, terms: { fileType: ['declaration'] } },
   { config: fileTypeTestConfig, layout: false, terms: { fileType: ['test'] } },
   { config: syntaxTypescriptConfig, layout: false, terms: { syntax: ['typescript'] } },
   { config: syntaxTypescriptLayoutConfig, layout: true, terms: { syntax: ['typescript'] } },

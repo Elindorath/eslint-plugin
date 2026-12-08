@@ -2,8 +2,10 @@ import { environmentBrowserConfig } from './configs/environment-browser.ts'
 import { environmentNodeConfig } from './configs/environment-node.ts'
 import { environmentNodeFileTypeTestConfig } from './configs/environment-node&file-type-test.ts'
 import { environmentNodeSourceTypeCommonJsConfig } from './configs/environment-node-source-type-commonjs.ts'
+import { fileTypeDeclarationConfig } from './configs/file-type-declaration.ts'
 import { fileTypePackageJsonLanguageJsonConfig } from './configs/file-type-package-json&language-json.ts'
 import { fileTypeTestConfig } from './configs/file-type-test.ts'
+import { fileTypeToolingConfig } from './configs/file-type-tooling.ts'
 import { languageCssConfig } from './configs/language-css.ts'
 import { languageCssLayoutConfig } from './configs/language-css-layout.ts'
 import { languageJavascriptConfig } from './configs/language-javascript.ts'
@@ -59,8 +61,10 @@ export const configs = {
   'environment-node': environmentNodeConfig,
   'environment-node&file-type-test': environmentNodeFileTypeTestConfig,
   'environment-node-source-type-commonjs': environmentNodeSourceTypeCommonJsConfig,
+  'file-type-declaration': fileTypeDeclarationConfig,
   'file-type-package-json&language-json': fileTypePackageJsonLanguageJsonConfig,
   'file-type-test': fileTypeTestConfig,
+  'file-type-tooling': fileTypeToolingConfig,
   'language-css': languageCssConfig,
   'language-css-layout': languageCssLayoutConfig,
   'language-javascript': languageJavascriptConfig,

@@ -3,6 +3,7 @@ import type { defineProject } from '../../src/defineProject.ts'
 
 import {
   COMMONJS,
+  DECLARATION,
   JAVASCRIPT,
   JEST,
   JSON5,
@@ -13,6 +14,7 @@ import {
   PACKAGE_JSON,
   STRICT_TSCONFIG,
   STYLESHEET,
+  TOOL_CONFIGURATION,
   TSCONFIG,
   TSX,
   TYPESCRIPT,
@@ -192,6 +194,31 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
         files: ['**/*.jsx'],
         library: ['react'],
         syntax: ['jsx'],
+      })
+    },
+  },
+  'tool-files': {
+    expectedRules: {
+      'tool-files/globals.d.ts': {
+        'import-x/unambiguous': 'off',
+        'no-restricted-exports': 'off',
+        'sonarjs/file-name-differ-from-class': 'off',
+      },
+      'tool-files/vitest.config.ts': { 'import-x/no-anonymous-default-export': 'on', 'no-restricted-exports': 'on' },
+    },
+    files: {
+      'tool-files/globals.d.ts': DECLARATION,
+      'tool-files/vitest.config.ts': TOOL_CONFIGURATION,
+    },
+    getConfig: (pluginExports) => {
+      return pluginExports.defineProject({
+        environment: ['node'],
+        files: ['**/*.ts'],
+        overrides: [
+          { files: ['**/*.config.ts'], fileType: 'tooling' },
+          { files: ['**/*.d.ts'], fileType: 'declaration' },
+        ],
+        syntax: ['typescript'],
       })
     },
   },
