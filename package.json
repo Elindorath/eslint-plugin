@@ -43,6 +43,7 @@
     "spellcheck": "cspell lint --no-progress \"**\"",
     "test-build": "yarn run build && git diff --exit-code src/meta.ts",
     "test-codebase": "./scripts/test-codebase.ts",
+    "test-combinations": "./scripts/test-combinations.ts",
     "test-processors": "./scripts/test-processors.ts",
     "test-reachability": "./scripts/test-reachability.ts",
     "test-runtime": "./scripts/test-runtime.ts",

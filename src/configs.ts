@@ -2,8 +2,10 @@ import { environmentBrowserConfig } from './configs/environment-browser.ts'
 import { environmentNodeConfig } from './configs/environment-node.ts'
 import { environmentNodeFileTypeTestConfig } from './configs/environment-node&file-type-test.ts'
 import { environmentNodeSourceTypeCommonJsConfig } from './configs/environment-node-source-type-commonjs.ts'
+import { fileTypeDeclarationConfig } from './configs/file-type-declaration.ts'
 import { fileTypePackageJsonLanguageJsonConfig } from './configs/file-type-package-json&language-json.ts'
 import { fileTypeTestConfig } from './configs/file-type-test.ts'
+import { fileTypeToolingConfig } from './configs/file-type-tooling.ts'
 import { languageCssConfig } from './configs/language-css.ts'
 import { languageCssLayoutConfig } from './configs/language-css-layout.ts'
 import { languageJavascriptConfig } from './configs/language-javascript.ts'
@@ -22,6 +24,9 @@ import { libraryEslintPluginSyntaxTypescriptConfig } from './configs/library-esl
 import { libraryI18nextConfig } from './configs/library-i18next.ts'
 import { libraryJestConfig } from './configs/library-jest.ts'
 import { libraryJestSyntaxTypescriptConfig } from './configs/library-jest&syntax-typescript.ts'
+import { libraryJestDomConfig } from './configs/library-jest-dom.ts'
+import { libraryJestExtendedConfig } from './configs/library-jest-extended.ts'
+import { libraryJestExtendedLibraryVitestConfig } from './configs/library-jest-extended&library-vitest.ts'
 import { libraryJestLayoutConfig } from './configs/library-jest-layout.ts'
 import { libraryNestjsConfig } from './configs/library-nestjs.ts'
 import { libraryNestjsSyntaxTypescriptConfig } from './configs/library-nestjs&syntax-typescript.ts'
@@ -30,7 +35,6 @@ import { libraryNestjsSwaggerSyntaxTypescriptConfig } from './configs/library-ne
 import { libraryReactConfig } from './configs/library-react.ts'
 import { libraryReactEnvironmentBrowserConfig } from './configs/library-react&environment-browser.ts'
 import { libraryReactLibraryTanstackQueryConfig } from './configs/library-react&library-tanstack-query.ts'
-import { libraryReactSyntaxJsxConfig } from './configs/library-react&syntax-jsx.ts'
 import { libraryReactNativeSyntaxJsxConfig } from './configs/library-react-native&syntax-jsx.ts'
 import { libraryTanstackQueryConfig } from './configs/library-tanstack-query.ts'
 import { libraryTanstackQuerySyntaxTypescriptConfig } from './configs/library-tanstack-query&syntax-typescript.ts'
@@ -57,8 +61,10 @@ export const configs = {
   'environment-node': environmentNodeConfig,
   'environment-node&file-type-test': environmentNodeFileTypeTestConfig,
   'environment-node-source-type-commonjs': environmentNodeSourceTypeCommonJsConfig,
+  'file-type-declaration': fileTypeDeclarationConfig,
   'file-type-package-json&language-json': fileTypePackageJsonLanguageJsonConfig,
   'file-type-test': fileTypeTestConfig,
+  'file-type-tooling': fileTypeToolingConfig,
   'language-css': languageCssConfig,
   'language-css-layout': languageCssLayoutConfig,
   'language-javascript': languageJavascriptConfig,
@@ -77,6 +83,9 @@ export const configs = {
   'library-i18next': libraryI18nextConfig,
   'library-jest': libraryJestConfig,
   'library-jest&syntax-typescript': libraryJestSyntaxTypescriptConfig,
+  'library-jest-dom': libraryJestDomConfig,
+  'library-jest-extended': libraryJestExtendedConfig,
+  'library-jest-extended&library-vitest': libraryJestExtendedLibraryVitestConfig,
   'library-jest-layout': libraryJestLayoutConfig,
   'library-nestjs': libraryNestjsConfig,
   'library-nestjs&syntax-typescript': libraryNestjsSyntaxTypescriptConfig,
@@ -85,7 +94,6 @@ export const configs = {
   'library-react': libraryReactConfig,
   'library-react&environment-browser': libraryReactEnvironmentBrowserConfig,
   'library-react&library-tanstack-query': libraryReactLibraryTanstackQueryConfig,
-  'library-react&syntax-jsx': libraryReactSyntaxJsxConfig,
   'library-react-native&syntax-jsx': libraryReactNativeSyntaxJsxConfig,
   'library-tanstack-query': libraryTanstackQueryConfig,
   'library-tanstack-query&syntax-typescript': libraryTanstackQuerySyntaxTypescriptConfig,

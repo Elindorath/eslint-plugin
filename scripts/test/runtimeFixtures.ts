@@ -97,6 +97,14 @@ describe(getUserName, () => {
 })
 `
 
+const DECLARATION = `declare const BUILD_VERSION: string
+`
+
+const TOOL_CONFIGURATION = `import { defineConfig } from 'vitest/config'
+
+export default defineConfig({ test: { globals: false } })
+`
+
 const STYLESHEET = `.button {
   color: red;
   padding: 1rem;
@@ -163,6 +171,7 @@ const STRICT_TSCONFIG = JSON.stringify({
 
 export {
   COMMONJS,
+  DECLARATION,
   JAVASCRIPT,
   JEST,
   JSON5,
@@ -173,6 +182,7 @@ export {
   PACKAGE_JSON,
   STRICT_TSCONFIG,
   STYLESHEET,
+  TOOL_CONFIGURATION,
   TSCONFIG,
   TSX,
   TYPESCRIPT,
