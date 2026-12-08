@@ -287,6 +287,12 @@ export const typescriptConfig: FixedLinterConfig = {
         selector: 'typeLike',
         format: ['PascalCase'],
       },
+
+      {
+        // Default and namespace imports take the casing of what they import, such as a class
+        selector: 'import',
+        format: ['camelCase', 'PascalCase'],
+      },
     ],
     '@typescript-eslint/no-base-to-string': [ERROR, {
       // Configured value
@@ -326,7 +332,8 @@ export const typescriptConfig: FixedLinterConfig = {
     }],
     '@typescript-eslint/no-floating-promises': [ERROR, {
       ignoreIIFE: false,
-      ignoreVoid: true,
+      // Configured value, as `no-void` forbids the `void` operator
+      ignoreVoid: false,
     }],
     '@typescript-eslint/no-for-in-array': [ERROR],
     '@typescript-eslint/no-generated-empty-object-type': [ERROR],

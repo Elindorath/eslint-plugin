@@ -1,5 +1,6 @@
 import { environmentBrowserConfig } from './configs/environment-browser.ts'
 import { environmentNodeConfig } from './configs/environment-node.ts'
+import { environmentNodeFileTypeTestConfig } from './configs/environment-node&file-type-test.ts'
 import { environmentNodeSourceTypeCommonJsConfig } from './configs/environment-node-source-type-commonjs.ts'
 import { fileTypePackageJsonLanguageJsonConfig } from './configs/file-type-package-json&language-json.ts'
 import { fileTypeTestConfig } from './configs/file-type-test.ts'
@@ -15,6 +16,7 @@ import { languageJsoncLayoutConfig } from './configs/language-jsonc-layout.ts'
 import { languageJsonLayoutConfig } from './configs/language-json-layout.ts'
 import { languageMarkdownConfig } from './configs/language-markdown.ts'
 import { libraryAwsConfig } from './configs/library-aws.ts'
+import { libraryDrizzleConfig } from './configs/library-drizzle.ts'
 import { libraryEslintPluginConfig } from './configs/library-eslint-plugin.ts'
 import { libraryEslintPluginSyntaxTypescriptConfig } from './configs/library-eslint-plugin&syntax-typescript.ts'
 import { libraryI18nextConfig } from './configs/library-i18next.ts'
@@ -22,7 +24,6 @@ import { libraryJestConfig } from './configs/library-jest.ts'
 import { libraryJestSyntaxTypescriptConfig } from './configs/library-jest&syntax-typescript.ts'
 import { libraryJestLayoutConfig } from './configs/library-jest-layout.ts'
 import { libraryNestjsConfig } from './configs/library-nestjs.ts'
-import { libraryNestjsLibraryZodSyntaxTypescriptConfig } from './configs/library-nestjs&library-zod&syntax-typescript.ts'
 import { libraryNestjsSyntaxTypescriptConfig } from './configs/library-nestjs&syntax-typescript.ts'
 import { libraryNestjsSwaggerConfig } from './configs/library-nestjs-swagger.ts'
 import { libraryNestjsSwaggerSyntaxTypescriptConfig } from './configs/library-nestjs-swagger&syntax-typescript.ts'
@@ -67,7 +68,7 @@ type FileType = 'package-json' | 'source' | 'test'
 
 type Language = 'css' | 'javascript' | 'json5' | 'json' | 'jsonc' | 'markdown'
 
-type Library = 'aws' | 'eslint-plugin' | 'i18next' | 'jest' | 'nestjs' | 'nestjs-swagger' | 'react' | 'react-native' | 'tanstack-query' | 'vitest' | 'zod'
+type Library = 'aws' | 'drizzle' | 'eslint-plugin' | 'i18next' | 'jest' | 'nestjs' | 'nestjs-swagger' | 'react' | 'react-native' | 'tanstack-query' | 'vitest' | 'zod'
 
 /**
  * An entry applies when every value it names is active. `terms` holds the axis values a
@@ -123,6 +124,7 @@ const REGISTRY: RegistryEntry[] = [
   { config: environmentBrowserConfig, layout: false, terms: { environment: ['browser'] } },
   { config: environmentNodeConfig, layout: false, terms: { environment: ['node'] } },
   { config: libraryAwsConfig, layout: false, terms: { library: ['aws'] } },
+  { config: libraryDrizzleConfig, layout: false, terms: { library: ['drizzle'] } },
   { config: libraryEslintPluginConfig, layout: false, terms: { library: [ESLINT_PLUGIN] } },
   { config: libraryI18nextConfig, layout: false, terms: { library: ['i18next'] } },
   { config: libraryJestConfig, layout: false, terms: { library: ['jest'] } },
@@ -153,6 +155,11 @@ const REGISTRY: RegistryEntry[] = [
     config: syntaxTypescriptFileTypeTestConfig,
     layout: false,
     terms: { fileType: ['test'], syntax: ['typescript'] },
+  },
+  {
+    config: environmentNodeFileTypeTestConfig,
+    layout: false,
+    terms: { environment: ['node'], fileType: ['test'] },
   },
   {
     config: fileTypePackageJsonLanguageJsonConfig,
@@ -218,11 +225,6 @@ const REGISTRY: RegistryEntry[] = [
     config: libraryZodSyntaxTypescriptConfig,
     layout: false,
     terms: { library: ['zod'], syntax: ['typescript'] },
-  },
-  {
-    config: libraryNestjsLibraryZodSyntaxTypescriptConfig,
-    layout: false,
-    terms: { library: ['nestjs', 'zod'], syntax: ['typescript'] },
   },
 ]
 

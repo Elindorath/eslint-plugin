@@ -29,7 +29,6 @@ const DIRECTIVE_PATTERN = /^(?:eslint\b|global\s)/u
  * next to the fenced code blocks extracted by `@eslint/markdown`.
  */
 export const markdownProcessor: Linter.Processor = {
-  // eslint-disable-next-line canonical/no-reassign-imports -- The processor `meta` ESLint reads, not the imported one
   meta: {
     name: `${pluginMeta.name}/markdown`,
     version: pluginMeta.version,

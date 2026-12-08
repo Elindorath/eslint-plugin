@@ -1,6 +1,6 @@
 import sonarJsPlugin from 'eslint-plugin-sonarjs'
 
-import { ERROR } from '../../../constants.ts'
+import { ERROR, OFF } from '../../../constants.ts'
 import type { FixedLinterConfig } from '../../../types.ts'
 
 
@@ -21,11 +21,15 @@ export const sonarJsTestConfig: FixedLinterConfig = {
     'sonarjs/explicit-test-skip': [ERROR],
     'sonarjs/hooks-before-test-cases': [ERROR],
     'sonarjs/inverted-assertion-arguments': [ERROR],
+    // OFF as a `describe` callback holds a whole test suite
+    'sonarjs/max-lines-per-function': [OFF],
     // TODO: Should be put in a library chai/mocha specific configuration file
     'sonarjs/no-code-after-done': [ERROR],
     // TODO: Should be put in a library Playwright/Cypress specific configuration file
     'sonarjs/no-debug-commands-in-ui-tests': [ERROR],
     'sonarjs/no-duplicate-parameterized-test-case': [ERROR],
+    // OFF as test cases repeat their titles, inputs and expectations
+    'sonarjs/no-duplicate-string': [OFF],
     'sonarjs/no-duplicate-test-title': [ERROR],
     'sonarjs/no-empty-parameterized-test-dataset': [ERROR],
     'sonarjs/no-empty-test-file': [ERROR],

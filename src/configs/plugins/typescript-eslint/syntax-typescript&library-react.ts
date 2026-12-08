@@ -34,6 +34,12 @@ export const typescriptReactConfig: FixedLinterConfig = {
       },
 
       {
+        // Default and namespace imports take the casing of what they import, such as a class
+        selector: 'import',
+        format: ['camelCase', 'PascalCase'],
+      },
+
+      {
         selector: 'function',
         format: ['camelCase', 'PascalCase'],
         leadingUnderscore: 'allow',
