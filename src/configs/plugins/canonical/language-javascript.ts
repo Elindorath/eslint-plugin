@@ -44,7 +44,8 @@ export const canonicalJavascriptConfig: FixedLinterConfig = {
     'canonical/no-export-all': [ERROR],
     'canonical/no-import-namespace-destructure': [ERROR],
     'canonical/no-re-export': [ERROR],
-    'canonical/no-reassign-imports': [ERROR],
+    // OFF as it reports any key named like an import, while `canonical/no-re-export` and `no-restricted-exports` report exporting an import through an object
+    'canonical/no-reassign-imports': [OFF],
 
     /**
      * OFF as it is a degraded version of the 'no-restricted-imports' core rule (it doesn't support 'patterns').
