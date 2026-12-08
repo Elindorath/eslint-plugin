@@ -24,7 +24,6 @@ import { libraryJestConfig } from './configs/library-jest.ts'
 import { libraryJestSyntaxTypescriptConfig } from './configs/library-jest&syntax-typescript.ts'
 import { libraryJestLayoutConfig } from './configs/library-jest-layout.ts'
 import { libraryNestjsConfig } from './configs/library-nestjs.ts'
-import { libraryNestjsLibraryZodSyntaxTypescriptConfig } from './configs/library-nestjs&library-zod&syntax-typescript.ts'
 import { libraryNestjsSyntaxTypescriptConfig } from './configs/library-nestjs&syntax-typescript.ts'
 import { libraryNestjsSwaggerConfig } from './configs/library-nestjs-swagger.ts'
 import { libraryNestjsSwaggerSyntaxTypescriptConfig } from './configs/library-nestjs-swagger&syntax-typescript.ts'
@@ -80,7 +79,6 @@ export const configs = {
   'library-jest&syntax-typescript': libraryJestSyntaxTypescriptConfig,
   'library-jest-layout': libraryJestLayoutConfig,
   'library-nestjs': libraryNestjsConfig,
-  'library-nestjs&library-zod&syntax-typescript': libraryNestjsLibraryZodSyntaxTypescriptConfig,
   'library-nestjs&syntax-typescript': libraryNestjsSyntaxTypescriptConfig,
   'library-nestjs-swagger': libraryNestjsSwaggerConfig,
   'library-nestjs-swagger&syntax-typescript': libraryNestjsSwaggerSyntaxTypescriptConfig,

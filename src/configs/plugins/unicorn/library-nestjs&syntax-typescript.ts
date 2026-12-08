@@ -1,7 +1,9 @@
 import unicornPlugin from 'eslint-plugin-unicorn'
 
-import { ERROR } from '../../../constants.ts'
 import type { FixedLinterConfig } from '../../../types.ts'
+import { getRuleConfigOverride } from '../../../utilities.ts'
+
+import { unicornTypescriptConfig } from './syntax-typescript.ts'
 
 
 export const unicornNestjsTypescriptConfig: FixedLinterConfig = {
@@ -10,19 +12,9 @@ export const unicornNestjsTypescriptConfig: FixedLinterConfig = {
   },
 
   rules: {
-    'unicorn/no-non-function-verb-prefix': [ERROR, {
+    'unicorn/no-non-function-verb-prefix': getRuleConfigOverride('unicorn/no-non-function-verb-prefix', unicornTypescriptConfig, {
       // Configured value, as NestJS names a DTO parameter after its class, such as `createUserDto`
       ignore: ['Dto$'],
-      verbs: [
-        'get',
-        'set',
-        'unset',
-        'delete',
-        'add',
-        'remove',
-        'destroy',
-        'create',
-      ],
-    }],
+    }),
   },
 }

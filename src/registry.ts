@@ -24,7 +24,6 @@ import { libraryJestConfig } from './configs/library-jest.ts'
 import { libraryJestSyntaxTypescriptConfig } from './configs/library-jest&syntax-typescript.ts'
 import { libraryJestLayoutConfig } from './configs/library-jest-layout.ts'
 import { libraryNestjsConfig } from './configs/library-nestjs.ts'
-import { libraryNestjsLibraryZodSyntaxTypescriptConfig } from './configs/library-nestjs&library-zod&syntax-typescript.ts'
 import { libraryNestjsSyntaxTypescriptConfig } from './configs/library-nestjs&syntax-typescript.ts'
 import { libraryNestjsSwaggerConfig } from './configs/library-nestjs-swagger.ts'
 import { libraryNestjsSwaggerSyntaxTypescriptConfig } from './configs/library-nestjs-swagger&syntax-typescript.ts'
@@ -226,11 +225,6 @@ const REGISTRY: RegistryEntry[] = [
     config: libraryZodSyntaxTypescriptConfig,
     layout: false,
     terms: { library: ['zod'], syntax: ['typescript'] },
-  },
-  {
-    config: libraryNestjsLibraryZodSyntaxTypescriptConfig,
-    layout: false,
-    terms: { library: ['nestjs', 'zod'], syntax: ['typescript'] },
   },
 ]
 

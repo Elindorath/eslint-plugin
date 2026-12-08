@@ -305,7 +305,7 @@ function mergePlugins(plugins1: Plugins, plugins2: Plugins) {
 }
 
 // Rules whose options are combined rather than replaced, so that each library config can add its own entries
-const RULES_WITH_MERGED_OPTIONS = ['unicorn/name-replacements']
+const RULES_WITH_MERGED_OPTIONS = ['unicorn/name-replacements', 'unicorn/no-non-function-verb-prefix']
 
 function mergeRules(rules1: Rules, rules2: Rules) {
   const mergedRules = {
