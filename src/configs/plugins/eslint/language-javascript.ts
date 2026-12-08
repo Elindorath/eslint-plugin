@@ -392,8 +392,8 @@ export const eslintJavascriptConfig: FixedLinterConfig = {
       detectObjects: false,
       // Configured value
       enforceConst: true,
-      // Configured value
-      ignore: [0],
+      // Configured value, as a unit step, offset or bound, and the "not found" index
+      ignore: [-1, 0, 1],
       ignoreArrayIndexes: false,
       ignoreClassFieldInitialValues: false,
       ignoreDefaultValues: false,

@@ -773,6 +773,7 @@ export const typescriptConfig: FixedLinterConfig = {
     // Disabled as TypeScript compiler already checks this
     'no-unsafe-negation': [OFF],
     'no-unused-expressions': [OFF],
+    'no-unused-vars': [OFF],
     'no-use-before-define': [OFF],
     'no-useless-constructor': [OFF],
     'require-await': [OFF],

@@ -20,12 +20,12 @@ Each plugin used is configured in its own directory under `configs/plugins/${plu
 To remain modular and adaptable to any project, none of the typed configuration exposed by this plugin constrains the linted files. It is the responsibility of the developer who consumed the configurations to do so. Since eslint configuration are just simple object, it is fairly easy to do it like this:
 
 ```javascript title="eslint.config.js"
-const elindorath = require('@elindorath/eslint-plugin');
+const elindorathPlugin = require('@elindorath/eslint-plugin');
 
 module.exports = [
   {
     files: ['**/*.ts'],
-    ...elindorath.configs['syntax-typescript'],
+    ...elindorathPlugin.configs['syntax-typescript'],
   },
 ];
 ```
@@ -35,7 +35,7 @@ module.exports = [
 Some rules depend on the project they lint: where its `package.json` and TypeScript configuration live, what it calls its own components, which environments it supports. `defineProject` reads what it can from the project, and takes the rest under `project`:
 
 ```javascript title="eslint.config.js"
-elindorath.defineProject({
+elindorathPlugin.defineProject({
   files: ['**/*.ts', '**/*.tsx'],
   library: ['react'],
   syntax: ['jsx', 'typescript'],

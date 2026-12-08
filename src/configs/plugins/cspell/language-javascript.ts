@@ -28,7 +28,8 @@ export const cspellJavascriptConfig: FixedLinterConfig = {
       cspell: {
         flagWords: [],
         ignoreWords: [],
-        words: [],
+        // Configured value, as every project using this plugin names it in its configuration
+        words: ['elindorath'],
       },
       cspellOptionsRoot: '',
       customWordListFile: '',

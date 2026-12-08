@@ -306,6 +306,7 @@ function mergePlugins(plugins1: Plugins, plugins2: Plugins) {
 
 // Rules whose options are combined rather than replaced, so that each library config can add its own entries
 const RULES_WITH_MERGED_OPTIONS = [
+  '@cspell/spellchecker',
   '@typescript-eslint/no-shadow',
   'import-x/no-namespace',
   'import-x/no-unassigned-import',
