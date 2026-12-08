@@ -1,5 +1,6 @@
 import { environmentBrowserConfig } from './configs/environment-browser.ts'
 import { environmentNodeConfig } from './configs/environment-node.ts'
+import { environmentNodeFileTypeTestConfig } from './configs/environment-node&file-type-test.ts'
 import { environmentNodeSourceTypeCommonJsConfig } from './configs/environment-node-source-type-commonjs.ts'
 import { fileTypePackageJsonLanguageJsonConfig } from './configs/file-type-package-json&language-json.ts'
 import { fileTypeTestConfig } from './configs/file-type-test.ts'
@@ -153,6 +154,11 @@ const REGISTRY: RegistryEntry[] = [
     config: syntaxTypescriptFileTypeTestConfig,
     layout: false,
     terms: { fileType: ['test'], syntax: ['typescript'] },
+  },
+  {
+    config: environmentNodeFileTypeTestConfig,
+    layout: false,
+    terms: { environment: ['node'], fileType: ['test'] },
   },
   {
     config: fileTypePackageJsonLanguageJsonConfig,

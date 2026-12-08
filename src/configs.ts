@@ -1,5 +1,6 @@
 import { environmentBrowserConfig } from './configs/environment-browser.ts'
 import { environmentNodeConfig } from './configs/environment-node.ts'
+import { environmentNodeFileTypeTestConfig } from './configs/environment-node&file-type-test.ts'
 import { environmentNodeSourceTypeCommonJsConfig } from './configs/environment-node-source-type-commonjs.ts'
 import { fileTypePackageJsonLanguageJsonConfig } from './configs/file-type-package-json&language-json.ts'
 import { fileTypeTestConfig } from './configs/file-type-test.ts'
@@ -54,6 +55,7 @@ import { syntaxTypescriptLayoutConfig } from './configs/syntax-typescript-layout
 export const configs = {
   'environment-browser': environmentBrowserConfig,
   'environment-node': environmentNodeConfig,
+  'environment-node&file-type-test': environmentNodeFileTypeTestConfig,
   'environment-node-source-type-commonjs': environmentNodeSourceTypeCommonJsConfig,
   'file-type-package-json&language-json': fileTypePackageJsonLanguageJsonConfig,
   'file-type-test': fileTypeTestConfig,
