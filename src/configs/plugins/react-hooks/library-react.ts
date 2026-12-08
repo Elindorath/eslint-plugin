@@ -8,7 +8,7 @@ import type { FixedLinterConfig } from '../../../types.ts'
  * `configs.flat` nests a second level of configurations under a plugin's `configs`, which the shape
  * ESLint declares for a plugin doesn't allow
  */
-// eslint-disable-next-line no-unused-vars, @typescript-eslint/no-unused-vars -- Dropping the key is the point
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- Dropping the key is the point
 const { flat, ...reactHooksConfigs } = reactHooksPlugin.configs
 
 export const reactHooksConfig: FixedLinterConfig = {
