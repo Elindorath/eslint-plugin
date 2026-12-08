@@ -287,6 +287,12 @@ export const typescriptConfig: FixedLinterConfig = {
         selector: 'typeLike',
         format: ['PascalCase'],
       },
+
+      {
+        // Default and namespace imports take the casing of what they import, such as a class
+        selector: 'import',
+        format: ['camelCase', 'PascalCase'],
+      },
     ],
     '@typescript-eslint/no-base-to-string': [ERROR, {
       // Configured value
