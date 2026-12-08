@@ -16,6 +16,7 @@ import { languageJsoncLayoutConfig } from './configs/language-jsonc-layout.ts'
 import { languageJsonLayoutConfig } from './configs/language-json-layout.ts'
 import { languageMarkdownConfig } from './configs/language-markdown.ts'
 import { libraryAwsConfig } from './configs/library-aws.ts'
+import { libraryDrizzleConfig } from './configs/library-drizzle.ts'
 import { libraryEslintPluginConfig } from './configs/library-eslint-plugin.ts'
 import { libraryEslintPluginSyntaxTypescriptConfig } from './configs/library-eslint-plugin&syntax-typescript.ts'
 import { libraryI18nextConfig } from './configs/library-i18next.ts'
@@ -71,6 +72,7 @@ export const configs = {
   'language-jsonc-layout': languageJsoncLayoutConfig,
   'language-markdown': languageMarkdownConfig,
   'library-aws': libraryAwsConfig,
+  'library-drizzle': libraryDrizzleConfig,
   'library-eslint-plugin': libraryEslintPluginConfig,
   'library-eslint-plugin&syntax-typescript': libraryEslintPluginSyntaxTypescriptConfig,
   'library-i18next': libraryI18nextConfig,

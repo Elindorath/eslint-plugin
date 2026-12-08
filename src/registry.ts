@@ -16,6 +16,7 @@ import { languageJsoncLayoutConfig } from './configs/language-jsonc-layout.ts'
 import { languageJsonLayoutConfig } from './configs/language-json-layout.ts'
 import { languageMarkdownConfig } from './configs/language-markdown.ts'
 import { libraryAwsConfig } from './configs/library-aws.ts'
+import { libraryDrizzleConfig } from './configs/library-drizzle.ts'
 import { libraryEslintPluginConfig } from './configs/library-eslint-plugin.ts'
 import { libraryEslintPluginSyntaxTypescriptConfig } from './configs/library-eslint-plugin&syntax-typescript.ts'
 import { libraryI18nextConfig } from './configs/library-i18next.ts'
@@ -68,7 +69,7 @@ type FileType = 'package-json' | 'source' | 'test'
 
 type Language = 'css' | 'javascript' | 'json5' | 'json' | 'jsonc' | 'markdown'
 
-type Library = 'aws' | 'eslint-plugin' | 'i18next' | 'jest' | 'nestjs' | 'nestjs-swagger' | 'react' | 'react-native' | 'tanstack-query' | 'vitest' | 'zod'
+type Library = 'aws' | 'drizzle' | 'eslint-plugin' | 'i18next' | 'jest' | 'nestjs' | 'nestjs-swagger' | 'react' | 'react-native' | 'tanstack-query' | 'vitest' | 'zod'
 
 /**
  * An entry applies when every value it names is active. `terms` holds the axis values a
@@ -124,6 +125,7 @@ const REGISTRY: RegistryEntry[] = [
   { config: environmentBrowserConfig, layout: false, terms: { environment: ['browser'] } },
   { config: environmentNodeConfig, layout: false, terms: { environment: ['node'] } },
   { config: libraryAwsConfig, layout: false, terms: { library: ['aws'] } },
+  { config: libraryDrizzleConfig, layout: false, terms: { library: ['drizzle'] } },
   { config: libraryEslintPluginConfig, layout: false, terms: { library: [ESLINT_PLUGIN] } },
   { config: libraryI18nextConfig, layout: false, terms: { library: ['i18next'] } },
   { config: libraryJestConfig, layout: false, terms: { library: ['jest'] } },

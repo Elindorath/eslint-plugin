@@ -1,11 +1,13 @@
 /* eslint-disable perfectionist/sort-modules -- Temporary disabled waiting for decision to keep it or not */
 
+import { isPlainObject } from 'is-what'
+
 import { ERROR } from './constants.ts'
 
 import type { Linter } from 'eslint'
 import type { WritableDeep } from 'type-fest'
 
-import type { FixedLinterConfig } from './types.ts'
+import type { FixedLinterConfig, RuleOption, RuleSeverityAndOptions } from './types.ts'
 
 
 type LanguageOptions = Linter.LanguageOptions | undefined
@@ -302,11 +304,60 @@ function mergePlugins(plugins1: Plugins, plugins2: Plugins) {
   }
 }
 
+// Rules whose options are combined rather than replaced, so that each library config can add its own entries
+const RULES_WITH_MERGED_OPTIONS = ['unicorn/name-replacements']
+
 function mergeRules(rules1: Rules, rules2: Rules) {
-  return {
+  const mergedRules = {
     ...rules1,
     ...rules2,
   }
+
+  for (const rule of RULES_WITH_MERGED_OPTIONS) {
+    const ruleConfig1 = rules1?.[rule]
+    const ruleConfig2 = rules2?.[rule]
+
+    if (ruleConfig1 && ruleConfig2) {
+      mergedRules[rule] = mergeRuleConfigs(ruleConfig1, ruleConfig2)
+    }
+  }
+
+  return mergedRules
+}
+
+// The later severity wins, options are merged position by position
+function mergeRuleConfigs([, ...options1]: RuleSeverityAndOptions, [severity, ...options2]: RuleSeverityAndOptions): RuleSeverityAndOptions {
+  const length = Math.max(options1.length, options2.length)
+  const options = Array.from({ length }, (_, index) => {
+    return mergeRuleOption(options1[index], options2[index])
+  })
+
+  return [severity, ...options.filter((option) => {
+    return option !== undefined
+  })]
+}
+
+// Records are merged key by key, arrays are concatenated without duplicates, any other value is replaced
+function mergeRuleOption(option1: RuleOption | undefined, option2: RuleOption | undefined): RuleOption | undefined
+function mergeRuleOption(option1: unknown, option2: unknown): unknown
+
+function mergeRuleOption(option1: unknown, option2: unknown): unknown {
+  if (isPlainObject(option1) && isPlainObject(option2)) {
+    return Object.fromEntries(Object.keys({ ...option1, ...option2 }).map((key) => {
+      return [key, mergeRuleOption(option1[key], option2[key])]
+    }))
+  }
+
+  if (Array.isArray(option1) && Array.isArray(option2)) {
+    return [
+      ...option1,
+      ...option2.filter((item) => {
+        return !option1.includes(item)
+      }),
+    ]
+  }
+
+  return option2 ?? option1
 }
 
 function mergeSettings(settings1: Settings, settings2: Settings) {
