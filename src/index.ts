@@ -10,7 +10,7 @@ import { rules } from './rules.ts'
 import * as utilities from './utilities.ts'
 
 
-const plugin = {
+const elindorathPlugin = {
   meta,
 
   /* ----- Keeping meta on top ----- */
@@ -24,6 +24,6 @@ const plugin = {
 }
 
 // eslint-disable-next-line no-restricted-exports -- Required by the ESLint plugin convention
-export default plugin
+export default elindorathPlugin
 
 /* eslint-enable */
