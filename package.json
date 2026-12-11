@@ -65,7 +65,7 @@
     "@eslint/json": "2.1.2",
     "@eslint/markdown": "9.0.0",
     "@stylistic/eslint-plugin": "6.1.0",
-    "@tanstack/eslint-plugin-query": "5.108.6",
+    "@tanstack/eslint-plugin-query": "5.108.7",
     "@typescript-eslint/parser": "8.75.0",
     "@vitest/eslint-plugin": "1.6.28",
     "eslint-import-resolver-typescript": "4.4.6",
