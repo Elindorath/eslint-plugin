@@ -47,6 +47,11 @@
       matchPackageNames: ['cspell', '@cspell/**'],
       groupName: 'cspell',
     },
+    // Its packages only pass the tests at the same version
+    {
+      matchPackageNames: ['typescript-eslint', '@typescript-eslint/**'],
+      groupName: 'typescript-eslint',
+    },
     // Keep the latest major only, where the intermediate ones are never the target
     {
       matchPackageNames: ['@types/node', 'eslint-plugin-unicorn'],
