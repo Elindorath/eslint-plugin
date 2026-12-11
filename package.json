@@ -53,7 +53,7 @@
     "type-check": "tsc"
   },
   "resolutions": {
-    "@typescript-eslint/utils": "8.74.0"
+    "@typescript-eslint/utils": "8.75.0"
   },
   "dependencies": {
     "@cspell/eslint-plugin": "10.7.0",
