@@ -914,7 +914,7 @@ __metadata:
     is-what: "npm:5.5.7"
     jiti: "npm:2.7.0"
     json-diff-ts: "npm:5.1.2"
-    knip: "npm:6.53.0"
+    knip: "npm:6.54.0"
     package-directory: "npm:8.2.0"
     read-package-up: "npm:12.0.0"
     type-fest: "npm:6.0.3"
@@ -5193,12 +5193,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"get-tsconfig@npm:4.14.3":
-  version: 4.14.3
-  resolution: "get-tsconfig@npm:4.14.3"
+"get-tsconfig@npm:4.14.6, get-tsconfig@npm:^4.14.3":
+  version: 4.14.6
+  resolution: "get-tsconfig@npm:4.14.6"
   dependencies:
     resolve-pkg-maps: "npm:^1.0.0"
-  checksum: 10c0/22119bb5b7e37b922a973bfb50deac89ca845cef50a24cd27b6c628f314e91a2bccceb186e0b5183e231ad6480d7173738912975332caf60678af39b7236eeac
+  checksum: 10c0/c30bc12725942d0de55c06f5f73560fb66d8abcf6fc1ff47a16e1e4e0fee1cb77b1b1c761e5a89cff68361f77cead0647d552cdd91250c5be5c49569909e3941
   languageName: node
   linkType: hard
 
@@ -5208,15 +5208,6 @@ __metadata:
   dependencies:
     resolve-pkg-maps: "npm:^1.0.0"
   checksum: 10c0/7f8e3dabc6a49b747920a800fb88e1952fef871cdf51b79e98db48275a5de6cdaf499c55ee67df5fa6fe7ce65f0063e26de0f2e53049b408c585aa74d39ffa21
-  languageName: node
-  linkType: hard
-
-"get-tsconfig@npm:^4.14.3":
-  version: 4.14.6
-  resolution: "get-tsconfig@npm:4.14.6"
-  dependencies:
-    resolve-pkg-maps: "npm:^1.0.0"
-  checksum: 10c0/c30bc12725942d0de55c06f5f73560fb66d8abcf6fc1ff47a16e1e4e0fee1cb77b1b1c761e5a89cff68361f77cead0647d552cdd91250c5be5c49569909e3941
   languageName: node
   linkType: hard
 
@@ -6055,12 +6046,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"knip@npm:6.53.0":
-  version: 6.53.0
-  resolution: "knip@npm:6.53.0"
+"knip@npm:6.54.0":
+  version: 6.54.0
+  resolution: "knip@npm:6.54.0"
   dependencies:
     formatly: "npm:^0.12.3"
-    get-tsconfig: "npm:4.14.3"
+    get-tsconfig: "npm:4.14.6"
     globster: "npm:^1.0.1"
     jiti: "npm:^2.7.0"
     oxc-parser: "npm:^0.161.0"
@@ -6073,7 +6064,7 @@ __metadata:
   bin:
     knip: bin/knip.js
     knip-bun: bin/knip-bun.js
-  checksum: 10c0/6f728da49f4c815dbc3a2f4140f0a5c47abbdab0d173eba9fa1991e82eaab904e21ac4af6ccd0ba7e67ccb032e90e602a56dea772fe9ed7808c8a03cdca0bafc
+  checksum: 10c0/b76960650eec1d18d431c6e91b5fe5b16dcf03cabd4b45659d61233d53a17057d8f4a8e9d5101a5be89f065c008ec460b7b07ff8af69f2657b4e59a8ad5b524c
   languageName: node
   linkType: hard
 

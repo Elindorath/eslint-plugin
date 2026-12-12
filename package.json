@@ -118,7 +118,7 @@
     "fs-extra": "11.4.1",
     "jiti": "2.7.0",
     "json-diff-ts": "5.1.2",
-    "knip": "6.53.0",
+    "knip": "6.54.0",
     "package-directory": "8.2.0",
     "typescript": "6.0.3"
   },
