@@ -914,7 +914,7 @@ __metadata:
     is-what: "npm:5.5.7"
     jiti: "npm:2.7.0"
     json-diff-ts: "npm:5.1.2"
-    knip: "npm:6.54.0"
+    knip: "npm:6.55.0"
     package-directory: "npm:8.2.0"
     read-package-up: "npm:12.0.0"
     type-fest: "npm:6.0.3"
@@ -6046,9 +6046,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"knip@npm:6.54.0":
-  version: 6.54.0
-  resolution: "knip@npm:6.54.0"
+"knip@npm:6.55.0":
+  version: 6.55.0
+  resolution: "knip@npm:6.55.0"
   dependencies:
     formatly: "npm:^0.12.3"
     get-tsconfig: "npm:4.14.6"
@@ -6064,7 +6064,7 @@ __metadata:
   bin:
     knip: bin/knip.js
     knip-bun: bin/knip-bun.js
-  checksum: 10c0/b76960650eec1d18d431c6e91b5fe5b16dcf03cabd4b45659d61233d53a17057d8f4a8e9d5101a5be89f065c008ec460b7b07ff8af69f2657b4e59a8ad5b524c
+  checksum: 10c0/b428e508023c5700c681cc9b3ac6f41c648e3793735bebe58a5a19b5dd8fdb9407bec8cede0805fa969ec3d9425ef03799c81ad3db56f769f479f9cb4321ef42
   languageName: node
   linkType: hard
 
