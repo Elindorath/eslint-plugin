@@ -172,9 +172,9 @@ const JAVASCRIPT_LANGUAGE_OPTIONS = new Set<string>(Object.keys(LANGUAGE_OPTIONS
  * `languageOptions` is language-agnostic: every key outside the JavaScript ones belongs to whichever
  * language the configuration declares, and is carried over with the later configuration winning
  */
-function pickLanguageSpecificOptions(languageOptions: LanguageOptions) {
+function pickLanguageSpecificOptions(languageOptions: LanguageOptions = {}) {
   return Object.fromEntries(
-    Object.entries(languageOptions ?? {}).filter(([property]) => {
+    Object.entries(languageOptions).filter(([property]) => {
       return !JAVASCRIPT_LANGUAGE_OPTIONS.has(property)
     })
   )

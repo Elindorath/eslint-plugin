@@ -12,6 +12,9 @@ export const unicornMarkdownConfig: FixedLinterConfig = {
   rules: {
     'unicorn/no-empty-link-text': [ERROR],
     'unicorn/no-javascript-url': [ERROR],
+    'unicorn/prefer-named-character-references': [ERROR, {
+      checkStrings: false,
+    }],
     'unicorn/require-frontmatter-fields': [ERROR, {
       fields: [],
     }],

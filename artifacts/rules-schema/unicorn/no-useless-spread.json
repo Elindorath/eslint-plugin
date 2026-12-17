@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "checkConditionalPushSpreads": {
+        "type": "boolean",
+        "description": "Whether to check conditional spreads of array literals in standalone `push` and `unshift` calls."
+      }
+    }
+  }
+]

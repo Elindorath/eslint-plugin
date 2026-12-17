@@ -7,8 +7,11 @@
         "oneOf": [
           {
             "type": "string",
-            "pattern": "^\\s+$",
-            "description": "Whitespace string to use as indentation."
+            "minLength": 1,
+            "not": {
+              "pattern": "[^\\t ]"
+            },
+            "description": "Nonempty string of spaces or tabs to use as indentation."
           },
           {
             "type": "integer",

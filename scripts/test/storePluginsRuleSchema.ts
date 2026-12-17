@@ -10,10 +10,10 @@ export async function storePluginsRuleSchema(pluginRuleSchemaDescriptors: Plugin
   const promises = []
 
   for (const pluginRuleSchemaDescriptor of pluginRuleSchemaDescriptors) {
-    for (const [ruleName, ruleSchema] of pluginRuleSchemaDescriptor.ruleSchemaEntries) {
+    for (const [ruleName, ruleSchema = {}] of pluginRuleSchemaDescriptor.ruleSchemaEntries) {
       const ruleSchemaUrl = new URL(`${pluginRuleSchemaDescriptor.pluginName}/${escapeRuleName(ruleName)}.json`, config.pluginRulesSchemaDirectoryUrl)
 
-      promises.push(fs.outputJson(ruleSchemaUrl.pathname, ruleSchema ?? {}, {
+      promises.push(fs.outputJson(ruleSchemaUrl.pathname, ruleSchema, {
         spaces: 2,
       }))
     }

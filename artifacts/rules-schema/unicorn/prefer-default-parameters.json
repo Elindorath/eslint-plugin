@@ -4,7 +4,7 @@
     "properties": {
       "checkFallbackExpressions": {
         "type": "boolean",
-        "description": "Check fallback reads in parameters and destructured variables."
+        "description": "Whether to check fallback reads of parameters and destructured variables."
       }
     },
     "additionalProperties": false

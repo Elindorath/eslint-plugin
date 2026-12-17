@@ -1,0 +1,12 @@
+[
+  {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "checkStrings": {
+        "type": "boolean",
+        "description": "Whether to check references in ordinary strings."
+      }
+    }
+  }
+]
