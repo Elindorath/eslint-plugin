@@ -8,6 +8,7 @@ import type { Linter } from 'eslint'
 type MarkdownNode = {
   type: string;
   children?: MarkdownNode[] | undefined;
+  // eslint-disable-next-line unicorn/no-null -- mdast sets `lang` to `null` on a code block without a language
   lang?: string | null | undefined;
   position?: MarkdownPosition | undefined;
   value?: string | undefined;

@@ -71,7 +71,10 @@ export const unicornJavascriptConfig: FixedLinterConfig = {
     'unicorn/consistent-json-file-read': [ERROR, 'buffer'],
     'unicorn/consistent-optional-chaining': [ERROR],
     'unicorn/consistent-template-literal-escape': [ERROR],
-    'unicorn/custom-error-definition': [ERROR],
+    'unicorn/custom-error-definition': [ERROR, {
+      // Configured value
+      checkNamePlacement: true,
+    }],
     'unicorn/default-export-style': [ERROR, {
       classes: 'inline',
       functions: 'inline',
@@ -160,6 +163,9 @@ export const unicornJavascriptConfig: FixedLinterConfig = {
     'unicorn/no-abusive-eslint-disable': [ERROR],
     'unicorn/no-accessor-recursion': [ERROR],
     'unicorn/no-accidental-bitwise-operator': [ERROR],
+    'unicorn/no-adjacent-block-comments': [ERROR, {
+      ignore: [],
+    }],
     'unicorn/no-anonymous-default-export': [ERROR],
     // Debatable, the usage might prevail
     'unicorn/no-array-callback-reference': [ERROR],
@@ -194,6 +200,7 @@ export const unicornJavascriptConfig: FixedLinterConfig = {
     'unicorn/no-break-in-nested-loop': [ERROR, {
       checkContinue: false,
     }],
+    'unicorn/no-caught-error-message-rewrite': [ERROR],
     'unicorn/no-chained-comparison': [ERROR],
     'unicorn/no-collection-bracket-access': [ERROR],
     'unicorn/no-computed-property-existence-check': [ERROR],
@@ -247,11 +254,14 @@ export const unicornJavascriptConfig: FixedLinterConfig = {
     'unicorn/no-lonely-if': [ERROR],
     'unicorn/no-loop-iterable-mutation': [ERROR],
     'unicorn/no-magic-array-flat-depth': [ERROR],
+    'unicorn/no-magic-escape-sequences': [ERROR],
     // OFF as it would force really long comments hard to read
     'unicorn/no-manually-wrapped-comments': [OFF],
     'unicorn/no-mismatched-map-key': [ERROR],
     'unicorn/no-misrefactored-assignment': [ERROR],
-    'unicorn/no-missing-local-resource': [ERROR],
+    'unicorn/no-missing-local-resource': [ERROR, {
+      ignore: [],
+    }],
     'unicorn/no-multiple-promise-resolver-calls': [ERROR],
     // TODO: Conflicts with the `import-x/no-named-default` rule, but might report more cases
     'unicorn/no-named-default': [ERROR],
@@ -293,6 +303,7 @@ export const unicornJavascriptConfig: FixedLinterConfig = {
       checkUnknownCalls: false,
     }],
     'unicorn/no-transition-all': [ERROR],
+    'unicorn/no-two-element-array-literal-loop': [ERROR],
     'unicorn/no-typeof-undefined': [ERROR, {
       // Configured value
       checkGlobalVariables: true,
@@ -350,7 +361,10 @@ export const unicornJavascriptConfig: FixedLinterConfig = {
     'unicorn/no-useless-re-export': [ERROR],
     'unicorn/no-useless-recursion': [ERROR],
     'unicorn/no-useless-set-construction': [ERROR],
-    'unicorn/no-useless-spread': [ERROR],
+    'unicorn/no-useless-spread': [ERROR, {
+      // Configured value
+      checkConditionalPushSpreads: true,
+    }],
     'unicorn/no-useless-switch-case': [ERROR],
     'unicorn/no-useless-template-literals': [ERROR],
     'unicorn/no-useless-undefined': [ERROR, {
@@ -476,6 +490,7 @@ export const unicornJavascriptConfig: FixedLinterConfig = {
     'unicorn/prefer-literal-ascii': [ERROR],
     'unicorn/prefer-logical-operator-over-ternary': [ERROR],
     'unicorn/prefer-map-from-entries': [ERROR],
+    'unicorn/prefer-map-get': [ERROR],
     'unicorn/prefer-math-abs': [ERROR],
     'unicorn/prefer-math-constants': [ERROR],
     'unicorn/prefer-math-min-max': [ERROR],
@@ -487,6 +502,9 @@ export const unicornJavascriptConfig: FixedLinterConfig = {
     'unicorn/prefer-modern-math-apis': [ERROR],
     // Debatable, the usage might prevail
     'unicorn/prefer-module': [ERROR],
+    'unicorn/prefer-named-character-references': [ERROR, {
+      checkStrings: false,
+    }],
     'unicorn/prefer-native-coercion-functions': [ERROR],
     'unicorn/prefer-negative-index': [ERROR],
     'unicorn/prefer-number-coercion': [ERROR],
@@ -541,6 +559,7 @@ export const unicornJavascriptConfig: FixedLinterConfig = {
     'unicorn/prefer-split-limit': [ERROR],
     // Related to the core rule prefer-spread
     'unicorn/prefer-spread': [ERROR],
+    'unicorn/prefer-string-coercion': [ERROR],
     'unicorn/prefer-string-match-all': [ERROR],
     'unicorn/prefer-string-pad-start-end': [ERROR],
     'unicorn/prefer-string-raw': [ERROR],

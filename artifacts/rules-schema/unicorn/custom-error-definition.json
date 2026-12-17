@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "checkNamePlacement": {
+        "type": "boolean",
+        "description": "Whether to prefer a non-enumerable prototype name for direct subclasses of built-in errors."
+      }
+    }
+  }
+]
