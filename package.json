@@ -96,7 +96,7 @@
     "eslint-plugin-react-perf": "3.4.0",
     "eslint-plugin-security": "4.2.1",
     "eslint-plugin-sonarjs": "4.2.3",
-    "eslint-plugin-unicorn": "80.0.0",
+    "eslint-plugin-unicorn": "81.0.2",
     "eslint-plugin-zod": "5.5.0",
     "globals": "17.15.0",
     "is-what": "5.5.7",
