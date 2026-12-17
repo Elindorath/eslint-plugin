@@ -90,5 +90,8 @@ export const zodConfig: FixedLinterConfig = {
       selector: 'Literal,TemplateLiteral',
       example: "'error message'",
     }],
+    'zod/union-intersection-style': [ERROR, {
+      style: 'function',
+    }],
   },
 }
