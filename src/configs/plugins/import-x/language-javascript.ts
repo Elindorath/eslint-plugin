@@ -299,6 +299,7 @@ export const importJavascriptConfig: FixedLinterConfig = {
       },
       // Configured value
       'distinctGroup': false,
+      'forceFix': false,
       // Configured value
       'groups': [
         'builtin',

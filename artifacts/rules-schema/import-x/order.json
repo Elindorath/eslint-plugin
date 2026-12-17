@@ -81,6 +81,10 @@
         "type": "boolean",
         "default": false
       },
+      "forceFix": {
+        "type": "boolean",
+        "default": false
+      },
       "named": {
         "default": false,
         "oneOf": [
