@@ -896,7 +896,7 @@ __metadata:
     eslint-plugin-no-secrets: "npm:2.3.3"
     eslint-plugin-no-unsanitized: "npm:4.1.5"
     eslint-plugin-no-use-extend-native: "npm:0.7.3"
-    eslint-plugin-package-json: "npm:1.15.0"
+    eslint-plugin-package-json: "npm:1.15.1"
     eslint-plugin-perfectionist: "npm:5.14.0"
     eslint-plugin-promise: "npm:7.3.0"
     eslint-plugin-react: "npm:7.37.5"
@@ -3910,16 +3910,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-fix-utils@npm:~0.4.3":
-  version: 0.4.3
-  resolution: "eslint-fix-utils@npm:0.4.3"
+"eslint-fix-utils@npm:~0.5.0":
+  version: 0.5.0
+  resolution: "eslint-fix-utils@npm:0.5.0"
   peerDependencies:
     "@types/estree": ">=1"
     eslint: ">=8"
-  peerDependenciesMeta:
-    "@types/estree":
-      optional: true
-  checksum: 10c0/13233c990a21510a2a5b9ef085d8ce849a7101e647a252159fce5ade145f485ea1a1e1e00d8abf65f31b0e9608713da268e07aa3f637283ced8a0bc0da3e2091
+  checksum: 10c0/f2cbe5a8a452f386fc52eddd52584be76618ecb5947d10fed7dce31cda0961a899d817dc4f0c25c1a4b6e1a8c56ed6be906e5ede135f464a27e20c52395c4a86
   languageName: node
   linkType: hard
 
@@ -4293,16 +4290,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-package-json@npm:1.15.0":
-  version: 1.15.0
-  resolution: "eslint-plugin-package-json@npm:1.15.0"
+"eslint-plugin-package-json@npm:1.15.1":
+  version: 1.15.1
+  resolution: "eslint-plugin-package-json@npm:1.15.1"
   dependencies:
     "@altano/repository-tools": "npm:^2.0.1"
     "@types/estree": "npm:^1.0.0"
     change-case: "npm:^5.4.4"
     detect-indent: "npm:^7.0.2"
     detect-newline: "npm:^4.0.1"
-    eslint-fix-utils: "npm:~0.4.3"
+    eslint-fix-utils: "npm:~0.5.0"
     eslint-json-compat-utils: "npm:^0.2.3"
     jsonc-eslint-parser: "npm:^3.1.0"
     package-json-scripts-portability: "npm:^0.0.4"
@@ -4316,7 +4313,7 @@ __metadata:
   peerDependenciesMeta:
     "@eslint/json":
       optional: true
-  checksum: 10c0/17314a0ac8447a6da8725d489f254ba3a3ad3ffce368c70d1fae5ef58cceb5bb16a9eb339561953aabea1b0c6f8c2e6ec6c48f9282dcc62633ddb619fb88832d
+  checksum: 10c0/eddc834200cd182175b1d4570b641d5ccf34696ea85096f6f1075e7726647e16d552156a7363a4b8d5ac206767580ca84dcf700cb679c25610ff0d684e7be551
   languageName: node
   linkType: hard
 
