@@ -23,16 +23,13 @@ export const storybookStoryConfig: FixedLinterConfig = {
     'storybook/csf-component': [ERROR],
     'storybook/default-exports': [ERROR],
     'storybook/hierarchy-separator': [ERROR],
-    'storybook/meta-inline-properties': [ERROR, {
-      // Default value
-      csfVersion: 3,
-    }],
     'storybook/no-redundant-story-name': [ERROR],
     'storybook/no-renderer-packages': [ERROR],
     'storybook/no-stories-of': [ERROR],
     // OFF as a title in the meta keeps the sidebar and the story ids independent of the file paths
     'storybook/no-title-property-in-meta': [OFF],
     'storybook/prefer-pascal-case': [ERROR],
+    'storybook/static-csf-properties': [ERROR],
     'storybook/story-exports': [ERROR],
     'storybook/use-storybook-expect': [ERROR],
     'storybook/use-storybook-testing-library': [ERROR],
