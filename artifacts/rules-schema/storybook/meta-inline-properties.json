@@ -1,0 +1,11 @@
+[
+  {
+    "type": "object",
+    "properties": {
+      "csfVersion": {
+        "type": "number"
+      }
+    },
+    "additionalProperties": false
+  }
+]

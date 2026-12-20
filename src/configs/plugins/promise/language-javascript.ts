@@ -19,7 +19,8 @@ export const promiseJavascriptConfig: FixedLinterConfig = {
     'promise/always-return': [ERROR, {
       // Configured value, default is ['globalThis']
       ignoreAssignmentVariable: [],
-      ignoreLastCallback: false,
+      // Configured value, as nothing reads what the last callback of a chain returns
+      ignoreLastCallback: true,
     }],
     // Might be turned OFF
     'promise/avoid-new': [ERROR],
@@ -52,7 +53,8 @@ export const promiseJavascriptConfig: FixedLinterConfig = {
       resolvePattern: '^_?resolve$',
     }],
     'promise/prefer-await-to-callbacks': [ERROR],
-    'promise/prefer-await-to-then': [ERROR, {
+    // OFF as the 'unicorn/prefer-await' rule checks the same calls, and uses types to skip the methods of non-promises such as zod's `catch`
+    'promise/prefer-await-to-then': [OFF, {
       // Configured value
       strict: true,
     }],

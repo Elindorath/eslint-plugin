@@ -1,6 +1,6 @@
 import unicornPlugin from 'eslint-plugin-unicorn'
 
-import { ERROR } from '../../../constants.ts'
+import { ERROR, OFF } from '../../../constants.ts'
 import type { FixedLinterConfig } from '../../../types.ts'
 
 
@@ -11,7 +11,8 @@ export const unicornJavascriptLayoutConfig: FixedLinterConfig = {
 
   rules: {
     'unicorn/empty-brace-spaces': [ERROR],
-    'unicorn/no-leading-empty-lines': [ERROR],
+    // OFF as the `maxBOF` option of the '@stylistic/no-multiple-empty-lines' rule checks the same lines
+    'unicorn/no-leading-empty-lines': [OFF],
     'unicorn/require-spread-parentheses': [ERROR],
     'unicorn/switch-case-braces': [ERROR, 'always'],
     'unicorn/switch-case-break-position': [ERROR],

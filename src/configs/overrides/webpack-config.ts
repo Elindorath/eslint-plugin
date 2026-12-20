@@ -24,16 +24,16 @@ const webpackRules = {
     // Configured value
     optionalDependencies: false,
     packageDir: process.cwd(),
-    peerDependencies: false,
+    peerDependencies: true,
     transitiveDependencies: {},
     whitelist: [],
   }],
   // OFF as it is allowed to import Node.js modules
   'import-x/no-nodejs-modules': [OFF],
-  // OFF as webpack config can be very extensive
-  'max-lines-per-function': [OFF],
   // OFF as webpack require a default export
   'no-restricted-exports': [OFF],
+  // OFF as webpack config can be very extensive
+  'sonarjs/max-lines-per-function': [OFF],
   'unicorn/name-replacements': [ERROR, {
     // Configured value
     allowList: {

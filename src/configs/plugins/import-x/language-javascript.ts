@@ -59,7 +59,7 @@ export const importJavascriptConfig: FixedLinterConfig = {
       // Configured value
       optionalDependencies: false,
       packageDir: process.cwd(),
-      peerDependencies: false,
+      peerDependencies: true,
       transitiveDependencies: {},
       whitelist: [],
     }],
@@ -97,7 +97,8 @@ export const importJavascriptConfig: FixedLinterConfig = {
     'import-x/unambiguous': [ERROR],
 
     /* ----- Performance ----- */
-    'import-x/avoid-barrel-files': [ERROR, {
+    // OFF in favor of the 'unicorn/no-barrel-files' rule, which tells a barrel file by its content rather than by an export count
+    'import-x/avoid-barrel-files': [OFF, {
       amountOfExportsToConsiderModuleAsBarrel: 3,
     }],
     'import-x/avoid-importing-barrel-files': [ERROR, {

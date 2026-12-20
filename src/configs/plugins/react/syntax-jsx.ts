@@ -9,7 +9,19 @@ const INDENT_SPACE_COUNT = 2
 const PARENS_NEW_LINE = 'parens-new-line'
 const LINE_ALIGNED = 'line-aligned'
 
-export const reactConfig: FixedLinterConfig = {
+/* Default props with extended messages */
+const FORBIDDEN_COMPONENT_PROPS = [
+  {
+    propName: 'className',
+    message: `Avoid using 'className' as it add a lots of complexity. See: https://medium.com/@JanPaul123/don-t-pass-css-classes-between-components-e9f7ab192785`,
+  },
+  {
+    propName: 'style',
+    message: `Avoid using 'style' as it add a lots of complexity. See: https://medium.com/@JanPaul123/don-t-pass-css-classes-between-components-e9f7ab192785`,
+  },
+]
+
+const reactConfig: FixedLinterConfig = {
   // files: ['*.jsx', '*.tsx'],
 
   plugins: {
@@ -50,18 +62,8 @@ export const reactConfig: FixedLinterConfig = {
   /* ----- Rules ----- */
   rules: {
     'react/forbid-component-props': [ERROR, {
-      /* Default props with extended messages */
       // Configured value
-      forbid: [
-        {
-          propName: 'className',
-          message: `Avoid using 'className' as it add a lots of complexity. See: https://medium.com/@JanPaul123/don-t-pass-css-classes-between-components-e9f7ab192785`,
-        },
-        {
-          propName: 'style',
-          message: `Avoid using 'style' as it add a lots of complexity. See: https://medium.com/@JanPaul123/don-t-pass-css-classes-between-components-e9f7ab192785`,
-        },
-      ],
+      forbid: FORBIDDEN_COMPONENT_PROPS,
     }],
     'react/forbid-dom-props': [ERROR, {
       // Configured value
@@ -149,8 +151,8 @@ export const reactConfig: FixedLinterConfig = {
       allowMultilines: false,
       prevent: false,
     }],
-    // TODO: Tweak this to avoid over optimizations
-    'react/jsx-no-bind': [ERROR, {
+    // OFF as we prefer the 'react-perf/jsx-no-new-function-as-prop' rule, which also reports a function behind `&&` or a ternary
+    'react/jsx-no-bind': [OFF, {
       allowArrowFunctions: false,
       allowBind: false,
       allowFunctions: false,
@@ -248,4 +250,9 @@ export const reactConfig: FixedLinterConfig = {
       html: true,
     }],
   },
+}
+
+export {
+  FORBIDDEN_COMPONENT_PROPS,
+  reactConfig,
 }

@@ -25,7 +25,8 @@ export const vitestConfig: FixedLinterConfig = {
       pattern: String.raw`.*\.test\.[tj]sx?$`,
     }],
     'vitest/consistent-test-it': [ERROR, {
-      fn: 'test',
+      // Configured value, as `require-top-level-describe` leaves only `it.extend()` at the top level
+      fn: 'it',
       withinDescribe: 'it',
     }],
     'vitest/consistent-vitest-vi': [ERROR, {
@@ -110,7 +111,8 @@ export const vitestConfig: FixedLinterConfig = {
     'vitest/prefer-lowercase-title': [ERROR, {
       allowedPrefixes: [],
       ignore: [],
-      ignoreTopLevelDescribe: false,
+      // Configured value
+      ignoreTopLevelDescribe: true,
       lowercaseFirstCharacterOnly: true,
     }],
     'vitest/prefer-mock-promise-shorthand': [ERROR],

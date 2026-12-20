@@ -10,8 +10,31 @@ const TYPE_CHECK_GROUP = 'type-check'
 
 const [, ...objectOptions] = getRuleConfig('perfectionist/sort-objects', perfectionistJavascriptConfig)
 
+const moduleMetadataOption = {
+  // Configured value
+  customGroups: [
+    { groupName: 'imports', elementNamePattern: '^imports$' },
+    { groupName: 'exports', elementNamePattern: '^exports$' },
+    { groupName: 'controllers', elementNamePattern: '^controllers$' },
+    { groupName: 'providers', elementNamePattern: '^providers$' },
+  ],
+  // Configured value
+  groups: ['imports', 'exports', 'controllers', 'providers'],
+  ignoreCallbackDependenciesPatterns: [],
+  newlinesBetween: 'ignore',
+  newlinesInside: 'newlinesBetween',
+  partitionByComputedKey: false,
+  sortBy: 'name',
+  styledComponents: true,
+  // Configured value, as the metadata of a NestJS module
+  useConfigurationIf: {
+    callingFunctionNamePattern: '^Module$',
+  },
+  useExperimentalDependencyDetection: true,
+}
 
-export const perfectionistNestjsConfig: FixedLinterConfig = {
+
+const perfectionistNestjsConfig: FixedLinterConfig = {
   plugins: {
     perfectionist: perfectionistPlugin,
   },
@@ -20,7 +43,7 @@ export const perfectionistNestjsConfig: FixedLinterConfig = {
     'perfectionist/sort-decorators': [ERROR, {
       // Configured value, in the order NestJS reads them: what it is, how it is reached, documented, then validated
       customGroups: [
-        { groupName: 'declaration', elementNamePattern: '^(All|Catch|Controller|Delete|Get|Head|Injectable|Module|Options|Patch|Post|Put|Search|Sse)$' },
+        { groupName: 'declaration', elementNamePattern: '^(All|Catch|Controller|Delete|Get|Global|Head|Injectable|Module|Options|Patch|Post|Put|Search|Sse)$' },
         { groupName: 'response', elementNamePattern: '^(Header|HttpCode|Redirect|Render|Version)$' },
         { groupName: 'metadata', elementNamePattern: '^SetMetadata$' },
         { groupName: 'guards', elementNamePattern: '^UseGuards$' },
@@ -56,30 +79,11 @@ export const perfectionistNestjsConfig: FixedLinterConfig = {
       sortOnProperties: true,
     }],
     // The first configuration matching an object applies
-    'perfectionist/sort-objects': [ERROR,
-      {
-        // Configured value
-        customGroups: [
-          { groupName: 'imports', elementNamePattern: '^imports$' },
-          { groupName: 'exports', elementNamePattern: '^exports$' },
-          { groupName: 'controllers', elementNamePattern: '^controllers$' },
-          { groupName: 'providers', elementNamePattern: '^providers$' },
-        ],
-        // Configured value
-        groups: ['imports', 'exports', 'controllers', 'providers'],
-        ignoreCallbackDependenciesPatterns: [],
-        newlinesBetween: 'ignore',
-        newlinesInside: 'newlinesBetween',
-        partitionByComputedKey: false,
-        sortBy: 'name',
-        styledComponents: true,
-        // Configured value, as the metadata of a NestJS module
-        useConfigurationIf: {
-          callingFunctionNamePattern: '^Module$',
-        },
-        useExperimentalDependencyDetection: true,
-      },
-      ...objectOptions,
-    ],
+    'perfectionist/sort-objects': [ERROR, moduleMetadataOption, ...objectOptions],
   },
+}
+
+export {
+  moduleMetadataOption,
+  perfectionistNestjsConfig,
 }

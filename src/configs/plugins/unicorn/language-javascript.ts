@@ -25,7 +25,7 @@ export const unicornJavascriptConfig: FixedLinterConfig = {
       ignore: [],
       replacements: {},
     }],
-    // OFF as it contradicts the `requireBodyBraces` option of the sonarjs/arrow-function-convention rule
+    // OFF as it contradicts the `always` option of the `arrow-body-style` rule
     'unicorn/consistent-arrow-return-style': [OFF],
     'unicorn/consistent-boolean-name': [ERROR, {
       checkArguments: 'always',
@@ -68,7 +68,7 @@ export const unicornJavascriptConfig: FixedLinterConfig = {
       reassignedVariables: 'ignore',
       typedVariables: 'ignore',
     }],
-    'unicorn/consistent-json-file-read': [ERROR, 'buffer'],
+    'unicorn/consistent-json-file-read': [ERROR, 'string'],
     'unicorn/consistent-optional-chaining': [ERROR],
     'unicorn/consistent-template-literal-escape': [ERROR],
     'unicorn/custom-error-definition': [ERROR, {
@@ -135,9 +135,8 @@ export const unicornJavascriptConfig: FixedLinterConfig = {
     }],
     'unicorn/iteration-fallback-style': [ERROR, 'guard'],
     'unicorn/logical-assignment-operators': [ERROR, 'always'],
-    'unicorn/max-nested-calls': [ERROR, {
-      max: 3,
-    }],
+    // OFF as nesting depth counts arguments regardless of layout, which doesn't measure readability
+    'unicorn/max-nested-calls': [OFF],
     'unicorn/name-replacements': [ERROR, {
       // Default here: https://github.com/sindresorhus/eslint-plugin-unicorn/blob/28e7498ad06679bb92343db53bb40a7b5ba2990a/rules/shared/abbreviations.js#L230
       allowList: {},
@@ -271,8 +270,8 @@ export const unicornJavascriptConfig: FixedLinterConfig = {
     }],
     'unicorn/no-negated-condition': [ERROR],
     'unicorn/no-negation-in-equality-check': [ERROR],
-    // Supersedes the core rule no-nested-ternary
-    'unicorn/no-nested-ternary': [ERROR],
+    // OFF as the rule 'sonarjs/no-nested-conditional' already check this, without allowing one parenthesized level
+    'unicorn/no-nested-ternary': [OFF],
     'unicorn/no-new-array': [ERROR],
     // TODO: Check if it's could be disabled as it might already be handle by the rule n/no-deprecated-api
     'unicorn/no-new-buffer': [ERROR],
@@ -367,7 +366,8 @@ export const unicornJavascriptConfig: FixedLinterConfig = {
     }],
     'unicorn/no-useless-switch-case': [ERROR],
     'unicorn/no-useless-template-literals': [ERROR],
-    'unicorn/no-useless-undefined': [ERROR, {
+    // OFF as it conflicts with the `sonarjs/no-inconsistent-returns` rule
+    'unicorn/no-useless-undefined': [OFF, {
       // Configured value
       checkArguments: false,
     }],
@@ -442,10 +442,8 @@ export const unicornJavascriptConfig: FixedLinterConfig = {
       checkCompoundConditions: true,
       checkMultiStatementBodies: false,
     }],
-    'unicorn/prefer-continue': [ERROR, {
-      checkShortBodies: false,
-      maximumStatements: 1,
-    }],
+    // OFF as it asks for the `continue` statements that the `no-continue` rule forbids
+    'unicorn/prefer-continue': [OFF],
     'unicorn/prefer-date-now': [ERROR],
     'unicorn/prefer-default-parameters': [ERROR, {
       checkFallbackExpressions: true,
@@ -554,7 +552,8 @@ export const unicornJavascriptConfig: FixedLinterConfig = {
     'unicorn/prefer-single-object-destructuring': [ERROR],
     'unicorn/prefer-single-replace': [ERROR],
     'unicorn/prefer-smaller-scope': [ERROR, {
-      checkTypeAliases: true,
+      // Disabled as a type has no lifetime to shorten: its place would only follow how many functions use it
+      checkTypeAliases: false,
     }],
     'unicorn/prefer-split-limit': [ERROR],
     // Related to the core rule prefer-spread
@@ -598,7 +597,8 @@ export const unicornJavascriptConfig: FixedLinterConfig = {
       checkVaryingBase: false,
     }],
     'unicorn/prefer-then-catch': [ERROR],
-    'unicorn/prefer-top-level-await': [ERROR],
+    // OFF as only an executable may use top-level await, see the 'file-type-executable' configuration
+    'unicorn/prefer-top-level-await': [OFF],
     'unicorn/prefer-type-error': [ERROR],
     'unicorn/prefer-uint8array-base64': [ERROR, {
       checkBufferDecoding: true,
@@ -623,7 +623,8 @@ export const unicornJavascriptConfig: FixedLinterConfig = {
     'unicorn/require-array-sort-compare': [ERROR],
     'unicorn/require-module-attributes': [ERROR],
     'unicorn/require-module-specifiers': [ERROR],
-    'unicorn/require-number-to-fixed-digits-argument': [ERROR],
+    // OFF as it can't tell `Number` from decimal libraries, whose `toFixed()` keeps every digit: its fix rounds them to integers
+    'unicorn/require-number-to-fixed-digits-argument': [OFF],
     'unicorn/require-proxy-trap-boolean-return': [ERROR],
     'unicorn/require-text-decoder-streaming': [ERROR],
     // OFF as it would reformat every documentation comment, to be revisited on its own

@@ -28,7 +28,7 @@ export const overrideEslintConfig = mergeConfigs(
         // Configured value
         optionalDependencies: false,
         packageDir: process.cwd(),
-        peerDependencies: false,
+        peerDependencies: true,
         transitiveDependencies: {},
         whitelist: [],
       }],

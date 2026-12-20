@@ -48,7 +48,7 @@
 - [ ] Fix the 'ternary/no-unreachable' rule to allow using the same condition in multiple non-nested ternaries
 - [ ] Fix the 'unicorn/prefer-object-from-entries' rule to allow destructuring object item
 - [ ] Fix the 'import/newline-after-import' rule to allow comments between imports (See: <https://github.com/import-js/eslint-plugin-import/issues/2673>)
-- [ ] To enhance readability, make both the 'max-lines-per-function' and 'max-statements' rules reports only one line instead of the whole function
+- [ ] To enhance readability, make the 'max-statements' rule reports only one line instead of the whole function
 - [ ] Enhance the 'react/jsx-no-literals' rule to allow string in non textual attributes (should warn on literal usage in 'alt', but not on 'type')
 - [ ] Enhance the 'react/jsx-no-leaked-render' rule to leverage types
 - [ ] Modernize eslint-plugin-no-use-extend-native

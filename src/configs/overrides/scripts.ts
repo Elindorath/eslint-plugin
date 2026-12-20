@@ -4,6 +4,7 @@ import { mergeConfigs } from '../../configMerger.ts'
 import { ERROR, OFF } from '../../constants.ts'
 
 import { environmentNodeConfig } from '../environment-node.ts'
+import { fileTypeExecutableConfig } from '../file-type-executable.ts'
 import { languageJavascriptConfig } from '../language-javascript.ts'
 import { languageJavascriptLayoutConfig } from '../language-javascript-layout.ts'
 import { syntaxTypescriptConfig } from '../syntax-typescript.ts'
@@ -17,6 +18,7 @@ const overrideScriptsConfig = mergeConfigs(
   },
   languageJavascriptConfig,
   environmentNodeConfig,
+  fileTypeExecutableConfig,
   {
     rules: {
       'import-x/no-extraneous-dependencies': [ERROR, {
@@ -31,7 +33,7 @@ const overrideScriptsConfig = mergeConfigs(
         // Configured value
         optionalDependencies: false,
         packageDir: process.cwd(),
-        peerDependencies: false,
+        peerDependencies: true,
         transitiveDependencies: {},
         whitelist: [],
       }],
@@ -62,6 +64,7 @@ const overrideScriptsTypescriptConfig = mergeConfigs(
   syntaxTypescriptLayoutConfig,
   environmentNodeConfig,
   syntaxTypescriptEnvironmentNodeConfig,
+  fileTypeExecutableConfig,
   {
     rules: {
       'import-x/no-extraneous-dependencies': [ERROR, {
@@ -76,7 +79,7 @@ const overrideScriptsTypescriptConfig = mergeConfigs(
         // Configured value
         optionalDependencies: false,
         packageDir: process.cwd(),
-        peerDependencies: false,
+        peerDependencies: true,
         transitiveDependencies: {},
         whitelist: [],
       }],

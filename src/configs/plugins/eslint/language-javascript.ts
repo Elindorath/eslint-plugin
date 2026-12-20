@@ -147,7 +147,8 @@ export const eslintJavascriptConfig: FixedLinterConfig = {
       classes: false,
       // Configured value
       functions: false,
-      variables: true,
+      // Configured value
+      variables: false,
     }],
     'no-useless-assignment': [ERROR],
     'no-useless-backreference': [ERROR],
@@ -172,10 +173,8 @@ export const eslintJavascriptConfig: FixedLinterConfig = {
       getWithoutSet: false,
       setWithoutGet: true,
     }],
-    // OFF as it decrease readability
-    'arrow-body-style': [OFF, 'as-needed', {
-      requireReturnForObjectLiteral: false,
-    }],
+    // Configured value
+    'arrow-body-style': [ERROR, 'always'],
     'block-scoped-var': [ERROR],
     'camelcase': [ERROR, {
       allow: [],
@@ -206,7 +205,8 @@ export const eslintJavascriptConfig: FixedLinterConfig = {
     'complexity': [ERROR, {
       max: 20,
     }],
-    'consistent-return': [ERROR, {
+    // OFF as the 'sonarjs/no-inconsistent-returns' rule checks the same returns, and uses types to know when the end of a function is unreachable
+    'consistent-return': [OFF, {
       treatUndefinedAsUnspecified: false,
     }],
     // Might be disabled as we don't use this aliasing anymore
@@ -252,7 +252,7 @@ export const eslintJavascriptConfig: FixedLinterConfig = {
       min: 2,
       properties: 'always',
     }],
-    // Disabled as the only naming convention enforced is covered by the `camelcase` rule
+    // Disabled as the only naming convention enforced is covered by the `camelcase` rule, or the `@typescript-eslint/naming-convention` rule in TypeScript
     'id-match': [OFF, '^.+$', {
       classFields: false,
       ignoreDestructuring: false,
@@ -285,7 +285,8 @@ export const eslintJavascriptConfig: FixedLinterConfig = {
       // Configured value
       skipComments: true,
     }],
-    'max-lines-per-function': [ERROR, {
+    // OFF as 'sonarjs/max-lines-per-function' counts the same lines, skips React function components, whose length is markup, and reports only the function's head
+    'max-lines-per-function': [OFF, {
       // Configured value
       // eslint-disable-next-line @typescript-eslint/naming-convention -- Defined by the rule
       IIFEs: true,
@@ -392,8 +393,8 @@ export const eslintJavascriptConfig: FixedLinterConfig = {
       detectObjects: false,
       // Configured value
       enforceConst: true,
-      // Configured value, as a unit step, offset or bound, and the "not found" index
-      ignore: [-1, 0, 1],
+      // Configured value, as a unit step, offset or bound, and the "not found" index, as numbers and bigints
+      ignore: [-1, 0, 1, '-1n', '0n', '1n'],
       ignoreArrayIndexes: false,
       ignoreClassFieldInitialValues: false,
       ignoreDefaultValues: false,
@@ -403,7 +404,8 @@ export const eslintJavascriptConfig: FixedLinterConfig = {
     }],
     'no-multi-str': [ERROR],
     'no-negated-condition': [ERROR],
-    'no-nested-ternary': [ERROR],
+    // OFF as the rule 'sonarjs/no-nested-conditional' already check this
+    'no-nested-ternary': [OFF],
     'no-new': [ERROR],
     'no-new-func': [ERROR],
     'no-new-wrappers': [ERROR],
@@ -518,7 +520,8 @@ export const eslintJavascriptConfig: FixedLinterConfig = {
     'no-ternary': [OFF],
     'no-throw-literal': [ERROR],
     'no-unassigned-vars': [ERROR],
-    'no-undef-init': [ERROR],
+    // OFF as 'init-declarations' requires every variable to be initialized, `undefined` included
+    'no-undef-init': [OFF],
     // OFF as we intend to stop using 'null'
     'no-undefined': [OFF],
     'no-underscore-dangle': [ERROR, {
@@ -626,8 +629,8 @@ export const eslintJavascriptConfig: FixedLinterConfig = {
         object: false,
       },
     }, {
-      // Configured value
-      enforceForRenamedProperties: true,
+      // Default value, as enabled it reports every assignment to a property, whose destructuring 'unicorn/no-unreadable-object-destructuring' forbids
+      enforceForRenamedProperties: false,
     }],
     'prefer-exponentiation-operator': [ERROR],
     'prefer-named-capture-group': [ERROR],

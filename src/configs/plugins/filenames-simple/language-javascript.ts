@@ -21,7 +21,8 @@ export const filenamesJavascriptConfig: FixedLinterConfig = {
 
   rules: {
     'filenames-simple/extension': [ERROR],
-    'filenames-simple/named-export': [ERROR, 'always'],
+    // OFF as it judges a filename by how many names the file exports, not by what the file is about
+    'filenames-simple/named-export': [OFF, 'always'],
     // OFF as it checks the same as the 'unicorn/filename-case' rule
     'filenames-simple/naming-convention': [OFF, {
       excepts: ['index'],
@@ -37,5 +38,12 @@ export const filenamesJavascriptConfig: FixedLinterConfig = {
       parentDir: 'plural',
     }],
     'filenames-simple/typescript-module-declaration': [ERROR],
+  },
+
+  settings: {
+    'filenames-simple': {
+      // Configured value, as TypeScript also compiles `.cts` and `.mts` files
+      allowedExtensions: ['.js', '.cjs', '.mjs', '.jsx', '.d.ts', '.ts', '.cts', '.mts', '.tsx', '.vue'],
+    },
   },
 }

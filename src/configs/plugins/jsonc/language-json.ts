@@ -16,7 +16,8 @@ export const jsonConfig: FixedLinterConfig = {
     // OFF as we don't treat the JSON files the same as the rest of the codebase
     'jsonc/auto': [OFF],
 
-    'jsonc/key-name-casing': [ERROR, {
+    // OFF as the keys of a JSON file are named by the tool that reads it
+    'jsonc/key-name-casing': [OFF, {
       // Configured value
       'camelCase': true,
       // Configured value

@@ -1,4 +1,5 @@
-import { writeRuleOption, writeSetting } from './configWriters.ts'
+import { buildTableColumnsSelector, TABLE_COLUMNS_SELECTOR } from './configs/plugins/perfectionist/library-drizzle.ts'
+import { writeRuleOption, writeRuleSelector, writeSetting } from './configWriters.ts'
 
 import type { Settings } from './configWriters.ts'
 import type { FixedLinterConfig, FixedRulesRecord } from './types.ts'
@@ -13,6 +14,8 @@ type NameKnob = {
   // A pattern is joined into a regular expression, a verbatim value is written as declared
   format: 'pattern' | 'verbatim';
   rules: Array<{ option: string; rule: string; }>;
+  // A selector option is rewritten from the pattern the declared names form
+  selectors: Array<{ build: (pattern: string) => string; rule: string; selector: string; }>;
   settings: Array<{ key: string; namespace?: string; }>;
 }
 
@@ -36,6 +39,7 @@ type ProjectNames = {
   labelComponents?: string[];
   polymorphicPropName?: string;
   styleSheetObjectNames?: string[];
+  tableFunctions?: string[];
   touchableComponents?: string[];
   translationFunctions?: string[];
 }
@@ -48,6 +52,7 @@ const NAME_KNOBS: { [key: string]: NameKnob; } = {
   polymorphicPropName: {
     format: 'verbatim',
     rules: [],
+    selectors: [],
     settings: [{ key: 'polymorphicPropName', namespace: 'jsx-a11y' }],
   },
   anchorComponents: {
@@ -56,11 +61,13 @@ const NAME_KNOBS: { [key: string]: NameKnob; } = {
       { option: COMPONENTS, rule: 'jsx-a11y/anchor-has-content' },
       { option: COMPONENTS, rule: 'jsx-a11y/anchor-is-valid' },
     ],
+    selectors: [],
     settings: [],
   },
   componentElements: {
     format: 'verbatim',
     rules: [],
+    selectors: [],
     settings: [{ key: COMPONENTS, namespace: 'jsx-a11y' }],
   },
   controlComponents: {
@@ -69,21 +76,25 @@ const NAME_KNOBS: { [key: string]: NameKnob; } = {
       { option: 'controlComponents', rule: CONTROL_HAS_ASSOCIATED_LABEL },
       { option: 'controlComponents', rule: LABEL_HAS_ASSOCIATED_CONTROL },
     ],
+    selectors: [],
     settings: [],
   },
   effectHooks: {
     format: 'pattern',
     rules: [{ option: 'additionalHooks', rule: '@eslint-react/exhaustive-deps' }],
+    selectors: [],
     settings: [{ key: 'additionalEffectHooks', namespace: 'react-hooks' }],
   },
   headingComponents: {
     format: 'verbatim',
     rules: [{ option: COMPONENTS, rule: 'jsx-a11y/heading-has-content' }],
+    selectors: [],
     settings: [],
   },
   hooks: {
     format: 'pattern',
     rules: [{ option: 'additionalHooks', rule: '@eslint-react/rules-of-hooks' }],
+    selectors: [],
     settings: [],
   },
   imageComponents: {
@@ -92,21 +103,25 @@ const NAME_KNOBS: { [key: string]: NameKnob; } = {
       { option: 'img', rule: 'jsx-a11y/alt-text' },
       { option: COMPONENTS, rule: 'jsx-a11y/img-redundant-alt' },
     ],
+    selectors: [],
     settings: [],
   },
   inputComponents: {
     format: 'verbatim',
     rules: [{ option: 'inputComponents', rule: 'jsx-a11y/autocomplete-valid' }],
+    selectors: [],
     settings: [],
   },
   internalImports: {
     format: 'pattern',
     rules: [],
+    selectors: [],
     settings: [{ key: 'import-x/internal-regex' }],
   },
   invertableComponents: {
     format: 'verbatim',
     rules: [{ option: 'invertableComponents', rule: 'react-native-a11y/has-valid-accessibility-ignores-invert-colors' }],
+    selectors: [],
     settings: [],
   },
   labelAttributes: {
@@ -115,21 +130,31 @@ const NAME_KNOBS: { [key: string]: NameKnob; } = {
       { option: 'labelAttributes', rule: CONTROL_HAS_ASSOCIATED_LABEL },
       { option: 'labelAttributes', rule: LABEL_HAS_ASSOCIATED_CONTROL },
     ],
+    selectors: [],
     settings: [],
   },
   labelComponents: {
     format: 'verbatim',
     rules: [{ option: 'labelComponents', rule: LABEL_HAS_ASSOCIATED_CONTROL }],
+    selectors: [],
     settings: [],
   },
   styleSheetObjectNames: {
     format: 'verbatim',
     rules: [],
+    selectors: [],
     settings: [{ key: 'react-native/style-sheet-object-names' }],
+  },
+  tableFunctions: {
+    format: 'pattern',
+    rules: [],
+    selectors: [{ selector: TABLE_COLUMNS_SELECTOR, build: buildTableColumnsSelector, rule: 'perfectionist/sort-objects' }],
+    settings: [],
   },
   touchableComponents: {
     format: 'verbatim',
     rules: [{ option: 'touchables', rule: 'react-native-a11y/has-accessibility-props' }],
+    selectors: [],
     settings: [],
   },
   translationFunctions: {
@@ -138,6 +163,7 @@ const NAME_KNOBS: { [key: string]: NameKnob; } = {
       { option: 'functionNames', rule: 'react-i18n/no-dynamic-translation-keys' },
       { option: 'functionNames', rule: 'react-i18n/no-missing-interpolation-keys' },
     ],
+    selectors: [],
     settings: [],
   },
 }
@@ -195,9 +221,18 @@ function toPattern(value: unknown): string {
 }
 
 function writeKnobRules(rules: FixedRulesRecord, { knob, value }: DeclaredKnob): FixedRulesRecord {
-  return knob.rules.reduce((written, { option, rule }) => {
+  const withOptions = knob.rules.reduce((written, { option, rule }) => {
     return writeRuleOption(written, rule, { option, value })
   }, rules)
+
+  // A selector is built from a pattern, which a declared list of names always gives
+  if (typeof value !== 'string') {
+    return withOptions
+  }
+
+  return knob.selectors.reduce((written, { selector, build, rule }) => {
+    return writeRuleSelector(written, rule, { selector, value: build(value) })
+  }, withOptions)
 }
 
 function writeKnobSettings(settings: Settings, { knob, value }: DeclaredKnob): Settings {

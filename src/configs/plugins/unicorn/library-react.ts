@@ -31,6 +31,10 @@ export const unicornReactConfig: FixedLinterConfig = {
         props: {
           properties: false,
         },
+        // The '@eslint-react/naming-convention-ref-name' rule requires the `Ref` suffix
+        ref: {
+          reference: false,
+        },
       },
     }],
   },

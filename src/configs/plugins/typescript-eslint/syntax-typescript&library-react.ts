@@ -1,8 +1,13 @@
+import { isPlainObject } from 'is-what'
 import typescriptEslint from 'typescript-eslint'
 
-import { ERROR } from '../../../constants.ts'
 import type { FixedLinterConfig } from '../../../types.ts'
+import { getRuleConfig } from '../../../utilities.ts'
 
+import { typescriptConfig } from './syntax-typescript.ts'
+
+
+const [namingConventionSeverity, ...namingConventionOptions] = getRuleConfig('@typescript-eslint/naming-convention', typescriptConfig)
 
 export const typescriptReactConfig: FixedLinterConfig = {
   // files: ['*.ts', '*.tsx', '*.mts', '*.cts'],
@@ -12,35 +17,23 @@ export const typescriptReactConfig: FixedLinterConfig = {
   },
 
   rules: {
-    // Should probably be tweaked in the future
-    '@typescript-eslint/naming-convention': [ERROR,
-      {
-        selector: 'default',
-        format: ['camelCase'],
-        leadingUnderscore: 'allow',
-        trailingUnderscore: 'allow',
-      },
-
-      {
-        selector: 'variable',
-        format: ['camelCase', 'PascalCase', 'UPPER_CASE'],
-        leadingUnderscore: 'allow',
-        trailingUnderscore: 'allow',
-      },
-
-      {
-        selector: 'typeLike',
-        format: ['PascalCase'],
-      },
-
-      {
-        // Default and namespace imports take the casing of what they import, such as a class
-        selector: 'import',
-        format: ['camelCase', 'PascalCase'],
-      },
+    // Components are named in PascalCase, whether held by a variable, a function or a parameter
+    '@typescript-eslint/naming-convention': [namingConventionSeverity,
+      ...namingConventionOptions.map((option) => {
+        return (isPlainObject(option) && option.selector === 'variable')
+          ? { ...option, format: ['camelCase', 'PascalCase', 'UPPER_CASE'] }
+          : option
+      }),
 
       {
         selector: 'function',
+        format: ['camelCase', 'PascalCase'],
+        leadingUnderscore: 'allow',
+        trailingUnderscore: 'allow',
+      },
+
+      {
+        selector: 'parameter',
         format: ['camelCase', 'PascalCase'],
         leadingUnderscore: 'allow',
         trailingUnderscore: 'allow',

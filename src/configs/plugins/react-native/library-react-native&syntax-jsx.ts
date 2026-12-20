@@ -2,7 +2,7 @@ import { fixupPluginRules } from '@eslint/compat'
 // @ts-expect-error: TS7016 because this plugin doesn't expose typings, TODO: remove when it does
 import reactNativePlugin from 'eslint-plugin-react-native'
 
-import { ERROR } from '../../../constants.ts'
+import { ERROR, OFF } from '../../../constants.ts'
 import type { FixedLinterConfig } from '../../../types.ts'
 
 
@@ -29,10 +29,8 @@ export const reactNativeConfig: FixedLinterConfig = {
     }],
     'react-native/no-single-element-style-arrays': [ERROR],
     'react-native/no-unused-styles': [ERROR],
-    'react-native/sort-styles': [ERROR, 'asc', {
-      ignoreClassNames: false,
-      ignoreStyleProperties: false,
-    }],
+    // OFF as it is superseded by the 'perfectionist/sort-objects' rule, which also sorts the style sheets that a function returns
+    'react-native/sort-styles': [OFF],
     'react-native/split-platform-components': [ERROR, {
       // Configured value
       androidPathRegex: String.raw`\.android.(js|jsx|ts|tsx)$`,

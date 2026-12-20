@@ -18,6 +18,7 @@ export const projectEslintPluginConfig = [
     files: ['**/*.ts'],
     layout: true,
     library: ['eslint-plugin'],
+    overrides: [{ files: ['src/index.ts'], fileType: 'entrypoint' }],
 
     rules: {
       // Arrays are not checked as it prevents us to respect the rule configuration format convention
@@ -43,8 +44,6 @@ export const projectEslintPluginConfig = [
       ],
       // OFF as this plugin exposes its configurations by gathering them in a single object
       'canonical/no-re-export': [OFF],
-      // OFF as we rely on filenames to organize configurations
-      'filenames-simple/named-export': [OFF],
       // OFF as we need to import all plugin configurations in final configuration files
       'import-x/max-dependencies': [OFF],
       // OFF as it is more convenient to centralize constants
@@ -98,8 +97,6 @@ export const projectEslintPluginConfig = [
     rules: {
       // OFF as ESLint mandates this filename
       'canonical/filename-match-exported': [OFF],
-      // OFF as ESLint mandates this filename
-      'sonarjs/file-name-differ-from-class': [OFF],
     },
   },
   {

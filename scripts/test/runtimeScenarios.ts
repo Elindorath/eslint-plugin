@@ -12,6 +12,8 @@ import {
   JSX,
   MARKDOWN,
   PACKAGE_JSON,
+  STORY,
+  STORYBOOK_CONFIGURATION,
   STRICT_TSCONFIG,
   STYLESHEET,
   TOOL_CONFIGURATION,
@@ -107,7 +109,7 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
         environment: ['browser', 'node'],
         files: ['**/*.ts', '**/*.tsx'],
         layout: true,
-        library: ['aws', 'drizzle', 'eslint-plugin', 'i18next', 'jest', 'jest-dom', JEST_EXTENDED, 'nestjs', 'nestjs-swagger', 'postgresql', 'react', 'tanstack-query', 'zod'],
+        library: ['aws', 'drizzle', 'eslint-plugin', 'i18next', 'jest', 'jest-dom', JEST_EXTENDED, 'nestjs', 'nestjs-swagger', 'postgresql', 'react', 'react-compiler', 'tanstack-query', 'zod'],
         overrides: [{ files: [TEST_FILES], fileType: 'test' }],
         rules: { '@typescript-eslint/no-magic-numbers': ['off'] },
         syntax: ['typescript', 'jsx'],
@@ -197,6 +199,30 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
       })
     },
   },
+  'storybook': {
+    expectedRules: {
+      'storybook/Counter.stories.tsx': { 'no-restricted-exports': 'on', 'storybook/meta-satisfies-type': 'on', 'storybook/story-exports': 'on' },
+      'storybook/main.ts': { 'storybook/no-uninstalled-addons': 'on', 'storybook/story-exports': 'off' },
+    },
+    files: {
+      'storybook/Counter.stories.tsx': STORY,
+      'storybook/Counter.tsx': TSX,
+      // Stands for `.storybook/main.ts`, which the default `include` of the TypeScript configuration leaves out
+      'storybook/main.ts': STORYBOOK_CONFIGURATION,
+    },
+    getConfig: (pluginExports) => {
+      return pluginExports.defineProject({
+        environment: ['browser'],
+        files: ['**/*.ts', '**/*.tsx'],
+        library: ['react', 'storybook'],
+        overrides: [
+          { files: ['**/*.stories.tsx'], fileType: 'story' },
+          { environment: ['node'], files: ['**/main.ts'], fileType: 'tooling' },
+        ],
+        syntax: ['typescript', 'jsx'],
+      })
+    },
+  },
   'tool-files': {
     expectedRules: {
       'tool-files/globals.d.ts': {
@@ -233,10 +259,17 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
         'vitest/padding-around-all': 'on',
         'vitest/unbound-method': 'on',
       },
+      'vitest/test-setup.ts': {
+        'no-unsanitized/method': 'off',
+        'sonarjs/no-empty-test-file': 'off',
+        'vitest/prefer-import-in-mock': 'on',
+        'vitest/require-hook': 'off',
+      },
     },
     files: {
       'vitest/example.test.ts': VITEST,
       'vitest/example.ts': TYPESCRIPT,
+      'vitest/test-setup.ts': TYPESCRIPT,
     },
     getConfig: (pluginExports) => {
       return pluginExports.defineProject({
@@ -244,7 +277,10 @@ const runtimeScenarios: { [scenarioName: string]: RuntimeScenario; } = {
         files: ['**/*.ts'],
         layout: true,
         library: ['jest-dom', JEST_EXTENDED, 'vitest'],
-        overrides: [{ files: [TEST_FILES], fileType: 'test' }],
+        overrides: [
+          { files: [TEST_FILES], fileType: 'test' },
+          { files: ['**/test-setup.ts'], fileType: 'test-support' },
+        ],
         syntax: ['typescript'],
       })
     },
