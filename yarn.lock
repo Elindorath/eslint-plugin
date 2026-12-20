@@ -886,7 +886,7 @@ __metadata:
     eslint-plugin-filenames-simple: "npm:0.9.0"
     eslint-plugin-import-x: "npm:4.20.3"
     eslint-plugin-jest: "npm:29.17.5"
-    eslint-plugin-jest-dom: "npm:5.12.1"
+    eslint-plugin-jest-dom: "npm:5.12.2"
     eslint-plugin-jest-extended: "npm:3.0.1"
     eslint-plugin-jsonc: "npm:3.4.2"
     eslint-plugin-jsx-a11y: "npm:6.10.2"
@@ -4123,9 +4123,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-jest-dom@npm:5.12.1":
-  version: 5.12.1
-  resolution: "eslint-plugin-jest-dom@npm:5.12.1"
+"eslint-plugin-jest-dom@npm:5.12.2":
+  version: 5.12.2
+  resolution: "eslint-plugin-jest-dom@npm:5.12.2"
   dependencies:
     requireindex: "npm:^1.2.0"
   peerDependencies:
@@ -4134,7 +4134,7 @@ __metadata:
   peerDependenciesMeta:
     "@testing-library/dom":
       optional: true
-  checksum: 10c0/94e5aba185cf6e70de30c56828feab2ad5fed9316b6f57e8d97881fb8748f409a39069f0cb2027e4b71f88aa3c6cbf14ec2325d44142c0874f684a25d596f047
+  checksum: 10c0/43917431e590840c0a9893da40e475bea5b29accdff64796056c9e5a86aaa0dfead4d789987310df5855436636724b0ce0d964e6d267ce672dc35c10ce6aedb1
   languageName: node
   linkType: hard
 
