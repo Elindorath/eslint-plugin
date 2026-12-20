@@ -37,7 +37,11 @@ const flatConfigs: InspectedConfig[] = listRegisteredConfigs()
 
 const projectWrites: Array<[string, WrittenTargets]> = [
   ...Object.entries(NAME_KNOBS).map(([knobName, knob]): [string, WrittenTargets] => {
-    return [`names.${knobName}`, { parserOptions: [], ruleOptions: knob.rules, rules: [], settings: knob.settings }]
+    const ruleSelectors = knob.selectors.map(({ selector, rule }) => {
+      return { selector, rule }
+    })
+
+    return [`names.${knobName}`, { parserOptions: [], ruleOptions: knob.rules, rules: [], ruleSelectors, settings: knob.settings }]
   }),
   ['root and tsconfig', SOURCE_WRITES],
   ['targets', TARGET_WRITES],
@@ -108,6 +112,14 @@ function findUnreachableTargets() {
         return `${settingName}: no configured '${rule}' carries the '${option}' option`
       })
 
+    const unreachableRuleSelectors = writes.ruleSelectors
+      .filter(({ selector, rule }) => {
+        return !isRuleSelectorConfigured(rule, selector)
+      })
+      .map(({ selector, rule }) => {
+        return `${settingName}: no configured '${rule}' carries an option applied to '${selector}'`
+      })
+
     const unreachableSettings = writes.settings
       .filter(({ key, namespace }) => {
         return !isSettingConfigured(namespace, key)
@@ -116,7 +128,7 @@ function findUnreachableTargets() {
         return `${settingName}: no configuration sets '${key}' under the '${namespace}' settings`
       })
 
-    return [...unreachableParserOptions, ...unreachableRules, ...unreachableRuleOptions, ...unreachableSettings]
+    return [...unreachableParserOptions, ...unreachableRules, ...unreachableRuleOptions, ...unreachableRuleSelectors, ...unreachableSettings]
   })
 }
 
@@ -147,6 +159,17 @@ function isRuleOptionConfigured(ruleId: string, option: string) {
      */
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- See comment above
     return isPlainObject(firstOption) && Object.hasOwn(firstOption, option)
+  })
+}
+
+function isRuleSelectorConfigured(ruleId: string, selector: string) {
+  return flatConfigs.some((config) => {
+    const entry = config.rules?.[ruleId]
+    const options: unknown[] = Array.isArray(entry) ? entry.slice(FIRST_OPTION_INDEX) : []
+
+    return options.some((option) => {
+      return isPlainObject(option) && isPlainObject(option.useConfigurationIf) && option.useConfigurationIf.matchesAstSelector === selector
+    })
   })
 }
 

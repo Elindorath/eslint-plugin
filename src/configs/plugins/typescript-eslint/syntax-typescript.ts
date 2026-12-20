@@ -277,7 +277,8 @@ export const typescriptConfig: FixedLinterConfig = {
       },
 
       {
-        selector: 'objectLiteralProperty',
+        // A name that needs quotes, such as an HTTP header, has no casing to follow
+        selector: ['objectLiteralMethod', 'objectLiteralProperty'],
         // eslint-disable-next-line unicorn/no-null -- Required by the rule schema
         format: null,
         modifiers: ['requiresQuotes'],
@@ -332,8 +333,7 @@ export const typescriptConfig: FixedLinterConfig = {
     }],
     '@typescript-eslint/no-floating-promises': [ERROR, {
       ignoreIIFE: false,
-      // Configured value, as `no-void` forbids the `void` operator
-      ignoreVoid: false,
+      ignoreVoid: true,
     }],
     '@typescript-eslint/no-for-in-array': [ERROR],
     '@typescript-eslint/no-generated-empty-object-type': [ERROR],
@@ -347,7 +347,8 @@ export const typescriptConfig: FixedLinterConfig = {
       // Configured value
       allowInGenericTypeArguments: false,
     }],
-    '@typescript-eslint/no-meaningless-void-operator': [ERROR, {
+    // OFF as the 'sonarjs/void-use' rule reports every `void` but those of promises, these included
+    '@typescript-eslint/no-meaningless-void-operator': [OFF, {
       // Configured value
       checkNever: true,
     }],
@@ -387,8 +388,7 @@ export const typescriptConfig: FixedLinterConfig = {
     }],
     '@typescript-eslint/no-unnecessary-boolean-literal-compare': [ERROR, {
       allowComparingNullableBooleansToFalse: true,
-      // Configured value
-      allowComparingNullableBooleansToTrue: false,
+      allowComparingNullableBooleansToTrue: true,
     }],
     '@typescript-eslint/no-unnecessary-condition': [ERROR, {
       allowConstantLoopConditions: 'never',
@@ -466,8 +466,8 @@ export const typescriptConfig: FixedLinterConfig = {
     }, {
       // Configured value
       enforceForDeclarationWithTypeAnnotation: true,
-      // Configured value
-      enforceForRenamedProperties: true,
+      // Default value, as enabled it reports every assignment to a property, whose destructuring 'unicorn/no-unreadable-object-destructuring' forbids
+      enforceForRenamedProperties: false,
     }],
 
     '@typescript-eslint/prefer-enum-initializers': [ERROR],
@@ -504,8 +504,11 @@ export const typescriptConfig: FixedLinterConfig = {
       checkUnknown: true,
       requireNullish: false,
     }],
-    // TODO: Should use tsconfig's noImplicitReturns instead of this rule as it has better coverage
+    // OFF as the '@typescript-eslint/naming-convention' rule checks the same names, and their form
+    'camelcase': [OFF],
     'consistent-return': [OFF],
+    // OFF as '@typescript-eslint/switch-exhaustiveness-check' requires every case of a union, and a default for other types
+    'default-case': [OFF],
     'no-throw-literal': [OFF],
     'no-unused-private-class-members': [OFF],
     'prefer-destructuring': [OFF],
@@ -518,7 +521,8 @@ export const typescriptConfig: FixedLinterConfig = {
     '@typescript-eslint/class-methods-use-this': [ERROR, {
       enforceForClassFields: true,
       exceptMethods: [],
-      ignoreClassesThatImplementAnInterface: false,
+      // An interface may require methods that don't need `this`
+      ignoreClassesThatImplementAnInterface: 'public-fields',
       ignoreOverrideMethods: false,
     }],
 
@@ -702,8 +706,7 @@ export const typescriptConfig: FixedLinterConfig = {
       // Configured value
       ignoreFunctionTypeParameterNameValueShadow: false,
       ignoreOnInitialization: false,
-      // Configured value
-      ignoreTypeValueShadow: false,
+      ignoreTypeValueShadow: true,
     }],
     '@typescript-eslint/no-unused-expressions': [ERROR, {
       allowShortCircuit: false,
@@ -743,7 +746,8 @@ export const typescriptConfig: FixedLinterConfig = {
       ignoreTypeReferences: true,
       // Configured value
       typedefs: true,
-      variables: true,
+      // Configured value
+      variables: false,
     }],
     '@typescript-eslint/no-useless-constructor': [ERROR],
     '@typescript-eslint/require-await': [ERROR],

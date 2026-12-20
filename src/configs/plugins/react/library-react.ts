@@ -44,7 +44,8 @@ export const reactConfig: FixedLinterConfig = {
 
   /* ----- Rules ----- */
   rules: {
-    'react/boolean-prop-naming': [ERROR, {
+    // OFF as it only sees the prop types declared in the component's file, and props take the platform's names (`disabled`, `visible`…)
+    'react/boolean-prop-naming': [OFF, {
       message: `Prop name ({{ propName }}) doesn't match the rule ({{ pattern }})`,
       propTypeNames: ['bool'],
       rule: '^(is|has)[A-Z]([A-Za-z0-9]?)+',
@@ -105,15 +106,8 @@ export const reactConfig: FixedLinterConfig = {
     'react/no-find-dom-node': [OFF],
     'react/no-invalid-html-attribute': [ERROR, ['rel']],
     'react/no-is-mounted': [ERROR],
-
-    /**
-     * TODO: Might be disabled to allow namespaced components.
-     * Or we just might want to keep them splitted and form the namespace in an index file.
-     * In this case, we would need a way to ensure we can't import a single component outside of its namespace.
-     */
-    'react/no-multi-comp': [ERROR, {
-      ignoreStateless: false,
-    }],
+    // OFF as it also counts private sub-components, which `sonarjs/max-lines-per-function` and `max-statements` lead to extract
+    'react/no-multi-comp': [OFF],
     // OFF as it is superseded by the '@eslint-react' equivalent
     'react/no-namespace': [OFF],
     // OFF as it is superseded by the '@eslint-react' equivalent
@@ -173,7 +167,8 @@ export const reactConfig: FixedLinterConfig = {
     }],
     // OFF as it is superseded by the '@eslint-react' equivalent
     'react/prop-types': [OFF],
-    'react/require-default-props': [ERROR, {
+    // OFF as React 19 ignores the `defaultProps` of function components, '@eslint-react/no-class-component' forbids class ones, and an optional prop can mean something when absent
+    'react/require-default-props': [OFF, {
       classes: 'defaultProps',
       // Configured value
       forbidDefaultForRequired: true,

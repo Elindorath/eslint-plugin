@@ -24,6 +24,8 @@ export const sonarjsTypescriptConfig: FixedLinterConfig = {
     'sonarjs/duplicates-in-character-class': [ERROR],
     'sonarjs/empty-string-repetition': [ERROR],
     'sonarjs/existing-groups': [ERROR],
+    // OFF as the rule '@typescript-eslint/naming-convention' already check this
+    'sonarjs/function-name': [OFF],
     // OFF as this is too much of a constraint
     'sonarjs/function-return-type': [OFF],
     'sonarjs/in-operator-type-error': [ERROR],

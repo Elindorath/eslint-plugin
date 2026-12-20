@@ -93,7 +93,6 @@ function createScenarioLinter(scenario: RuntimeScenario, pluginExports: PluginEx
 }
 
 function describeCrash(error: unknown, scenarioName: string): Crash {
-  // eslint-disable-next-line no-use-extend-native/no-use-extend-native -- `Error.isError` is ES2025, the rule's builtin list predates it
   if (!Error.isError(error)) {
     return { ruleId: undefined, scenarioName, message: 'non-error thrown' }
   }

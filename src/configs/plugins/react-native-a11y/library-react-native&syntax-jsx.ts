@@ -4,7 +4,7 @@
 // @ts-expect-error: TS7016 because this plugin doesn't expose typings
 import reactNativeA11yPlugin from 'eslint-plugin-react-native-a11y'
 
-import { ERROR } from '../../../constants.ts'
+import { ERROR, OFF } from '../../../constants.ts'
 import type { FixedLinterConfig } from '../../../types.ts'
 
 
@@ -16,7 +16,8 @@ export const reactNativeA11yConfig: FixedLinterConfig = {
 
   rules: {
     /* ----- Common ----- */
-    'react-native-a11y/has-accessibility-hint': [ERROR, {}],
+    // OFF as a hint is only needed when the label leaves the result of the action unclear, which a rule can't tell
+    'react-native-a11y/has-accessibility-hint': [OFF],
     // Should be filled with all custom touchable components on a per project basis
     'react-native-a11y/has-accessibility-props': [ERROR, {
       touchables: [],

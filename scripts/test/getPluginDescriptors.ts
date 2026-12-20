@@ -103,7 +103,6 @@ function getConsistentAcrossConfigurationsPluginEntry(pluginName: PluginName, pl
     try {
       assertExpectedPluginEntry(currentPluginEntry, previousPluginEntry)
     } catch (error) {
-      // eslint-disable-next-line no-use-extend-native/no-use-extend-native -- `Error.isError` is ES2025, the rule's builtin list predates it
       if (Error.isError(error)) {
         throw new InconsistentPluginEntryError(`inconsistent plugin entry for plugin ${pluginName} in ${pluginFilename}`, { cause: error })
       }
@@ -127,7 +126,6 @@ function getValidPluginEntry(pluginName: PluginName, [pluginFilename, pluginConf
     assertSinglePluginDefined(pluginEntries)
     assertIsPluginWithRules(pluginInstance)
   } catch (error) {
-    // eslint-disable-next-line no-use-extend-native/no-use-extend-native -- `Error.isError` is ES2025, the rule's builtin list predates it
     if (Error.isError(error)) {
       throw new InvalidPluginEntryError(`invalid plugin entry for plugin ${pluginName} in ${pluginFilename}`, { cause: error })
     }

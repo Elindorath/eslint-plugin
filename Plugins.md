@@ -42,6 +42,7 @@
 | [eslint-plugin-react-perf][react-perf]                             |
 | [eslint-plugin-security][security]                                 |
 | [eslint-plugin-sonarjs][sonarjs]                                   |
+| [eslint-plugin-storybook][storybook]                               |
 | [eslint-plugin-unicorn][unicorn]                                   |
 | [eslint-plugin-zod][zod]                                           |
 | [typescript-eslint][typescript-eslint]                             |
@@ -91,7 +92,6 @@
 | [eslint-plugin-cypress][cypress]                             |                                                    |
 | [eslint-plugin-playwright][playwright]                       |                                                    |
 | [eslint-plugin-testing-library][testing-library]             |                                                    |
-| [eslint-plugin-storybook][storybook]                         |                                                    |
 | [eslint-plugin-react-refresh][react-refresh]                 |                                                    |
 | [eslint-plugin-jsx-expressions][jsx-expressions]             |                                                    |
 | [eslint-plugin-tsdoc][tsdoc]                                 |                                                    |
@@ -159,6 +159,7 @@
 [react-perf]: https://github.com/cvazac/eslint-plugin-react-perf
 [security]: https://github.com/eslint-community/eslint-plugin-security
 [sonarjs]: https://github.com/SonarSource/SonarJS/tree/master/packages/jsts/src/rules
+[storybook]: https://github.com/storybookjs/storybook/tree/next/code/lib/eslint-plugin
 [unicorn]: https://github.com/sindresorhus/eslint-plugin-unicorn
 [zod]: https://github.com/marcalexiei/eslint-zod/tree/main/plugins/eslint-plugin-zod
 [typescript-eslint]: https://github.com/typescript-eslint/typescript-eslint
@@ -205,7 +206,6 @@
 [cypress]: https://github.com/cypress-io/eslint-plugin-cypress
 [playwright]: https://github.com/playwright-community/eslint-plugin-playwright
 [testing-library]: https://github.com/testing-library/eslint-plugin-testing-library
-[storybook]: https://github.com/storybookjs/eslint-plugin-storybook
 [react-refresh]: https://github.com/ArnaudBarre/eslint-plugin-react-refresh
 [jsx-expressions]: https://github.com/hluisson/eslint-plugin-jsx-expressions
 [tsdoc]: https://tsdoc.org/pages/packages/eslint-plugin-tsdoc

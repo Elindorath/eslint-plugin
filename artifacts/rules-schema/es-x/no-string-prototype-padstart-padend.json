@@ -1,0 +1,14 @@
+[
+  {
+    "type": "object",
+    "properties": {
+      "aggressive": {
+        "type": "boolean"
+      },
+      "allowTestedProperty": {
+        "type": "boolean"
+      }
+    },
+    "additionalProperties": false
+  }
+]

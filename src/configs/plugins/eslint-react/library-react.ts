@@ -16,7 +16,7 @@ export const eslintReactConfig: FixedLinterConfig = {
     '@eslint-react/exhaustive-deps': [ERROR, {
       additionalHooks: '',
       enableDangerousAutofixThisMayCauseInfiniteLoops: false,
-      // eslint-disable-next-line @typescript-eslint/naming-convention, camelcase -- Defined by the rule
+      // eslint-disable-next-line @typescript-eslint/naming-convention -- Defined by the rule
       experimental_autoDependenciesHooks: [],
       requireExplicitEffectDeps: false,
     }],
@@ -77,7 +77,7 @@ export const eslintReactConfig: FixedLinterConfig = {
     '@eslint-react/unstable-exhaustive-deps': [OFF, {
       additionalHooks: '',
       enableDangerousAutofixThisMayCauseInfiniteLoops: false,
-      // eslint-disable-next-line @typescript-eslint/naming-convention, camelcase -- Defined by the rule
+      // eslint-disable-next-line @typescript-eslint/naming-convention -- Defined by the rule
       experimental_autoDependenciesHooks: [],
       hooks: [],
       requireExplicitEffectDeps: false,

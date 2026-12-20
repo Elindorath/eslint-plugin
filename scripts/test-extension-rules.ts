@@ -21,7 +21,7 @@ type AxisValueSet<Value extends string> = { [Key in Value]: true }
 
 // Keyed by value, so that type checking fails when an axis gains a value missing here
 const ENVIRONMENTS: AxisValueSet<Axes['environment'][number]> = { browser: true, native: true, node: true }
-const FILE_TYPES: AxisValueSet<Axes['fileType']> = { 'declaration': true, 'package-json': true, 'source': true, 'test': true, 'tooling': true }
+const FILE_TYPES: AxisValueSet<Axes['fileType']> = { 'declaration': true, 'entrypoint': true, 'executable': true, 'package-json': true, 'source': true, 'story': true, 'test': true, 'test-support': true, 'tooling': true }
 const LIBRARIES: AxisValueSet<Axes['library'][number]> = {
   'aws': true,
   'drizzle': true,
@@ -34,7 +34,9 @@ const LIBRARIES: AxisValueSet<Axes['library'][number]> = {
   'nestjs-swagger': true,
   'postgresql': true,
   'react': true,
+  'react-compiler': true,
   'react-native': true,
+  'storybook': true,
   'tanstack-query': true,
   'vitest': true,
   'zod': true,

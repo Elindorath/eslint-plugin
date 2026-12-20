@@ -105,6 +105,33 @@ const TOOL_CONFIGURATION = `import { defineConfig } from 'vitest/config'
 export default defineConfig({ test: { globals: false } })
 `
 
+const STORY = `import type { Meta, StoryObj } from '@storybook/react-vite'
+
+import { Counter } from './Counter'
+
+const meta = {
+  component: Counter,
+  title: 'Counter',
+} satisfies Meta<typeof Counter>
+
+export default meta
+
+type Story = StoryObj<typeof Counter>
+
+export const Primary: Story = { args: { initialCount: 1 } }
+`
+
+const STORYBOOK_CONFIGURATION = `import type { StorybookConfig } from '@storybook/react-vite'
+
+const config: StorybookConfig = {
+  addons: [],
+  framework: '@storybook/react-vite',
+  stories: ['../**/*.stories.tsx'],
+}
+
+export default config
+`
+
 const STYLESHEET = `.button {
   color: red;
   padding: 1rem;
@@ -180,6 +207,8 @@ export {
   JSX,
   MARKDOWN,
   PACKAGE_JSON,
+  STORY,
+  STORYBOOK_CONFIGURATION,
   STRICT_TSCONFIG,
   STYLESHEET,
   TOOL_CONFIGURATION,

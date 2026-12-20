@@ -16,7 +16,8 @@ export const sonarJsJavascriptConfig: FixedLinterConfig = {
   rules: {
     'sonarjs/arguments-usage': [ERROR],
     'sonarjs/array-constructor': [ERROR],
-    'sonarjs/arrow-function-convention': [ERROR, {
+    // OFF as the 'arrow-body-style' and '@stylistic/arrow-parens' rules check the same, with an autofix
+    'sonarjs/arrow-function-convention': [OFF, {
       requireBodyBraces: true,
       requireParameterParentheses: true,
     }],
@@ -64,7 +65,8 @@ export const sonarJsJavascriptConfig: FixedLinterConfig = {
     }],
     // OFF as we are not currently using file header
     'sonarjs/file-header': [OFF],
-    'sonarjs/file-name-differ-from-class': [ERROR],
+    // OFF as the 'canonical/filename-match-exported' rule reports the same files, and also those with named exports
+    'sonarjs/file-name-differ-from-class': [OFF],
     // TODO: Should be put in a library formidable or multer specific configuration file
     'sonarjs/file-uploads': [ERROR],
     'sonarjs/fixme-tag': [ERROR],
@@ -88,7 +90,8 @@ export const sonarJsJavascriptConfig: FixedLinterConfig = {
       maximum: 1_000,
     }],
     'sonarjs/max-lines-per-function': [ERROR, {
-      maximum: 200,
+      // Configured value
+      maximum: 50,
     }],
     'sonarjs/max-switch-cases': [ERROR, MAX_SWITCH_CASES],
     // TODO: Should be put in a library lodash specific configuration file

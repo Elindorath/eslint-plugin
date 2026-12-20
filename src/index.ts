@@ -1,5 +1,3 @@
-/* eslint-disable filenames-simple/no-index, canonical/filename-match-exported -- This is the entrypoint */
-
 import { configs } from './configs.ts'
 import { defineProject } from './defineProject.ts'
 import { environments } from './environments.ts'
@@ -23,7 +21,4 @@ const elindorathPlugin = {
   utilities,
 }
 
-// eslint-disable-next-line no-restricted-exports -- Required by the ESLint plugin convention
 export default elindorathPlugin
-
-/* eslint-enable */

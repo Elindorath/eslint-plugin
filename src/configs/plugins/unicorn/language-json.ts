@@ -10,7 +10,7 @@ export const unicornJsonConfig: FixedLinterConfig = {
   },
 
   rules: {
-    // OFF as it is superseded by the `jsonc/key-name-casing` rule
+    // OFF as the keys of a JSON file are named by the tool that reads it
     'unicorn/key-name-casing': [OFF],
     'unicorn/no-loss-of-precision': [ERROR],
   },

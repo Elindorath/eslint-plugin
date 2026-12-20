@@ -12,6 +12,7 @@ type WrittenTargets = {
   parserOptions: string[];
   ruleOptions: Array<{ option: string; rule: string; }>;
   rules: string[];
+  ruleSelectors: Array<{ rule: string; selector: string; }>;
   settings: Array<{ key: string; namespace?: string; }>;
 }
 
@@ -21,6 +22,7 @@ export {
   rewriteRule,
   toRecord,
   writeRuleOption,
+  writeRuleSelector,
   writeSetting,
 }
 
@@ -51,6 +53,20 @@ function writeRuleOption(rules: FixedRulesRecord, ruleId: string, { option, valu
     const [severity, , ...restOptions] = entry
 
     return [severity, { ...firstOption, [option]: value }, ...restOptions]
+  })
+}
+
+// Rewrites the selector of the option perfectionist applies to the objects that selector matches
+function writeRuleSelector(rules: FixedRulesRecord, ruleId: string, { selector, value }: { selector: string; value: string; }): FixedRulesRecord {
+  return rewriteRule(rules, ruleId, ([severity, ...options]) => {
+    return [severity, ...options.map((option) => {
+      const record = toRecord(option)
+      const condition = toRecord(record?.useConfigurationIf)
+
+      return (condition?.matchesAstSelector === selector)
+        ? { ...record, useConfigurationIf: { ...condition, matchesAstSelector: value } }
+        : option
+    })]
   })
 }
 

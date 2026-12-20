@@ -23,7 +23,7 @@ export const canonicalJavascriptConfig: FixedLinterConfig = {
        * @see: https://github.com/gajus/eslint-plugin-canonical/blob/main/src/rules/filenameMatchExported.ts#L158
        */
       // Configured value
-      transforms: ['', 'pascal'],
+      transforms: ['', 'kebab'],
     }],
     // OFF as it checks the same as the 'unicorn/filename-case' rule, but this might be more versatile
     'canonical/filename-match-regex': [OFF, {
@@ -41,7 +41,8 @@ export const canonicalJavascriptConfig: FixedLinterConfig = {
      * so it only ever reports resolution failures
      */
     'canonical/no-barrel-import': [OFF],
-    'canonical/no-export-all': [ERROR],
+    // OFF as it resolves the re-exported module through a resolver this configuration doesn't declare, and the 'import-x/avoid-re-export-all' rule reports every `export *`
+    'canonical/no-export-all': [OFF],
     'canonical/no-import-namespace-destructure': [ERROR],
     'canonical/no-re-export': [ERROR],
     // OFF as it reports any key named like an import, while `canonical/no-re-export` and `no-restricted-exports` report exporting an import through an object

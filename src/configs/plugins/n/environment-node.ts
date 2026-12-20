@@ -1,6 +1,6 @@
 import nPlugin from 'eslint-plugin-n'
 
-import { ERROR } from '../../../constants.ts'
+import { ERROR, OFF } from '../../../constants.ts'
 import type { FixedLinterConfig } from '../../../types.ts'
 
 
@@ -108,7 +108,8 @@ const nNodeConfig: FixedLinterConfig = {
     'n/no-process-env': [ERROR, {
       allowedVariables: [],
     }],
-    'n/no-process-exit': [ERROR],
+    // OFF as it is replaced by the `unicorn/no-process-exit` rule
+    'n/no-process-exit': [OFF],
     // Might be overlapping with the 'no-restricted-imports' rule
     'n/no-restricted-import': [ERROR, []],
     // Might be overlapping with the 'no-restricted-imports' rule
@@ -117,7 +118,8 @@ const nNodeConfig: FixedLinterConfig = {
       allowAtRootLevel: false,
       ignores: [],
     }],
-    'n/no-top-level-await': [ERROR, {
+    // OFF as it only checks the published files: the 'es-x/no-top-level-await' rule checks every file
+    'n/no-top-level-await': [OFF, {
       ignoreBin: false,
     }],
     'n/no-unpublished-bin': [ERROR],

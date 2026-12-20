@@ -117,7 +117,7 @@ function buildDocumentationUrlPattern(root: string) {
     throw new Error('package.json not found')
   }
 
-  const { repository, version } = normalizedResult.packageJson
+  const { private: isPrivate, repository, version } = normalizedResult.packageJson
   const repositoryUrl = typeof repository === 'string' ? repository : repository?.url
 
   if (repositoryUrl === undefined || !repositoryUrl) {
@@ -126,8 +126,17 @@ function buildDocumentationUrlPattern(root: string) {
 
   // `repository.url` is stored in the canonical npm form, documentation urls need the plain repository URL
   const normalizedRepositoryUrl = repositoryUrl.replace(/^git\+/u, '').replace(/\.git$/u, '')
+  // A package of a monorepo keeps its documentation in its own directory
+  const directory = typeof repository === 'object' ? repository.directory : undefined
 
-  return `${normalizedRepositoryUrl}/blob/v${version}/docs/rules/{{name}}.md`
+  return [normalizedRepositoryUrl, 'blob', getDocumentationRevision(version, isPrivate), directory, 'docs/rules/{{name}}.md']
+    .filter(Boolean)
+    .join('/')
+}
+
+// A private package has no published version to pin its documentation to
+function getDocumentationRevision(version: string, isPrivate = false) {
+  return isPrivate ? 'HEAD' : `v${version}`
 }
 
 // The package is looked up from `root`, the working directory when none is given

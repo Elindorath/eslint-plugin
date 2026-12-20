@@ -36,7 +36,8 @@ export const markdownLanguageConfig: FixedLinterConfig = {
       checkFootnoteDefinitions: true,
     }],
     '@eslint/markdown/no-duplicate-headings': [ERROR, {
-      checkSiblingsOnly: false,
+      // Configured value, as a heading may repeat under different parents, such as the sections of each entry of a list
+      checkSiblingsOnly: true,
     }],
     '@eslint/markdown/no-empty-definitions': [ERROR, {
       allowDefinitions: ['//'],

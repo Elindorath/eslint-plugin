@@ -6,6 +6,7 @@ import { canonicalJavascriptConfig } from './plugins/canonical/language-javascri
 import { cspellJavascriptConfig } from './plugins/cspell/language-javascript.ts'
 import { eslintJavascriptConfig } from './plugins/eslint/language-javascript.ts'
 import { eslintCommentsJavascriptConfig } from './plugins/eslint-comments/language-javascript.ts'
+import { esXJavascriptConfig } from './plugins/es-x/language-javascript.ts'
 import { filenamesJavascriptConfig } from './plugins/filenames-simple/language-javascript.ts'
 import { importJavascriptConfig } from './plugins/import-x/language-javascript.ts'
 import { listenersJavascriptConfig } from './plugins/listeners/language-javascript.ts'
@@ -32,6 +33,7 @@ export const languageJavascriptConfig = mergeConfigs(
   canonicalJavascriptConfig,
   cspellJavascriptConfig,
   eslintCommentsJavascriptConfig,
+  esXJavascriptConfig,
   filenamesJavascriptConfig,
   importJavascriptConfig,
   listenersJavascriptConfig,

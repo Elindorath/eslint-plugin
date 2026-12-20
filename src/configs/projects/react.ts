@@ -40,8 +40,6 @@ export const projectReactConfig = [
       {
         files: [cssFilesGlob],
         rules: {
-          // OFF as we want to enforce exporting a unique 'styles' object
-          'filenames-simple/named-export': [OFF],
           // OFF as this rule would force us to capitalized the '.css' part
           'unicorn/filename-case': [OFF],
         },

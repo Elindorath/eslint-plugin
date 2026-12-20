@@ -94,7 +94,12 @@ export const stylisticJavascriptLayoutConfig: FixedLinterConfig = {
       enforceForClassMembers: true,
     }],
     // TODO: might be configured by kind of blocks, notably to handle declaring noop function
-    '@stylistic/curly-newline': [ERROR, 'always'],
+    '@stylistic/curly-newline': [ERROR, {
+      minElements: 0,
+      // Group overrides
+      // eslint-disable-next-line @typescript-eslint/naming-convention -- Required option format
+      ClassBody: { minElements: 1 },
+    }],
     '@stylistic/dot-location': [ERROR, 'property'],
     '@stylistic/eol-last': [ERROR, 'always'],
     // OFF as it is experimental and overlaps the JSX props rules already configured
@@ -267,10 +272,10 @@ export const stylisticJavascriptLayoutConfig: FixedLinterConfig = {
       ignorePattern: String.raw`^\s*it\(.+\{|Lorem ipsum.+;|mailto:.+;`,
       // Configured value
       ignoreRegExpLiterals: true,
-      // Configured value
-      ignoreStrings: false,
-      // Configured value
-      ignoreTemplateLiterals: false,
+      // Configured value, as cutting a string or a template literal hinders reading and searching it
+      ignoreStrings: true,
+      // Configured value, as cutting a string or a template literal hinders reading and searching it
+      ignoreTemplateLiterals: true,
       // Configured value
       ignoreTrailingComments: true,
       // Configured value
@@ -288,9 +293,8 @@ export const stylisticJavascriptLayoutConfig: FixedLinterConfig = {
       ignoreJSX: false,
     }],
     '@stylistic/new-parens': [ERROR, 'always'],
-    '@stylistic/newline-per-chained-call': [ERROR, {
-      ignoreChainWithDepth: 2,
-    }],
+    // OFF as breaking every chained call by depth alone hurts the readability of short chains
+    '@stylistic/newline-per-chained-call': [OFF],
     '@stylistic/no-confusing-arrow': [ERROR, {
       allowParens: true,
       onlyOneSimpleParam: false,
@@ -316,6 +320,7 @@ export const stylisticJavascriptLayoutConfig: FixedLinterConfig = {
         'SpreadElement:has(> ConditionalExpression)',
         'SpreadElement:has(> LogicalExpression)',
         'SpreadElement:has(> YieldExpression)',
+        'ArrowFunctionExpression[body.type="ConditionalExpression"]',
       ],
       // Configured value
       ignoreJSX: 'multi-line',
@@ -435,6 +440,8 @@ export const stylisticJavascriptLayoutConfig: FixedLinterConfig = {
       // block-like, which includes every `if` as `curly` requires braces, and exported functions as it comes after export
       { blankLine: 'always', next: BLOCK_LIKE, prev: '*' },
       { blankLine: 'always', next: '*', prev: BLOCK_LIKE },
+      // function overloads, which 'perfectionist/sort-modules' keeps next to their implementation
+      { blankLine: 'any', next: 'function', prev: 'function-overload' },
       // switch case, whose block body is block-like
       { blankLine: 'any', next: ['case', 'default'], prev: 'case' },
 

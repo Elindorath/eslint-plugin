@@ -1,7 +1,6 @@
 import path from 'node:path'
 import process from 'node:process'
 
-// eslint-disable-next-line import-x/no-extraneous-dependencies -- A peer dependency, already loaded by `typescript-eslint`
 import typescript from 'typescript'
 
 import { getDocumentationUrlRuleEntry } from './configs/plugins/eslint-plugin/library-eslint-plugin.ts'
@@ -37,13 +36,15 @@ const INJECTABLE_SOURCES = { option: 'src', rule: '@darraghor/nestjs-typed/injec
 const MODULE_SOURCES = { option: 'src', rule: 'import-x/no-unused-modules' }
 const PACKAGE_DIRECTORY = { option: 'packageDir', rule: 'import-x/no-extraneous-dependencies' }
 const PARSER_PROJECT_OPTION = 'project'
+const STORYBOOK_PACKAGE = { option: 'packageJsonLocation', rule: 'storybook/no-uninstalled-addons' }
 const RESOLVER_SETTING = 'import-x/resolver-next'
 const UNREACHABLE_RULE = 'no-unreachable'
 
 const SOURCE_WRITES: WrittenTargets = {
   parserOptions: [PARSER_PROJECT_OPTION],
-  ruleOptions: [INJECTABLE_SOURCES, MODULE_SOURCES, PACKAGE_DIRECTORY],
+  ruleOptions: [INJECTABLE_SOURCES, MODULE_SOURCES, PACKAGE_DIRECTORY, STORYBOOK_PACKAGE],
   rules: [DOCUMENTATION_URL_RULE, UNREACHABLE_RULE],
+  ruleSelectors: [],
   settings: [{ key: RESOLVER_SETTING }],
 }
 
@@ -110,9 +111,10 @@ function writeRootOptions(rules: FixedRulesRecord, root: string): FixedRulesReco
   const withPackageDirectory = writeRuleOption(rules, PACKAGE_DIRECTORY.rule, { option: PACKAGE_DIRECTORY.option, value: root })
   const withSources = writeRuleOption(withPackageDirectory, MODULE_SOURCES.rule, { option: MODULE_SOURCES.option, value: [root] })
   const withInjectableSources = writeRuleOption(withSources, INJECTABLE_SOURCES.rule, { option: INJECTABLE_SOURCES.option, value: [root] })
+  const withStorybookPackage = writeRuleOption(withInjectableSources, STORYBOOK_PACKAGE.rule, { option: STORYBOOK_PACKAGE.option, value: path.join(root, 'package.json') })
 
   // The entry is replaced rather than spread, as spreading its options would read the package before ESLint resolves them
-  return rewriteRule(withInjectableSources, DOCUMENTATION_URL_RULE, ([severity]) => {
+  return rewriteRule(withStorybookPackage, DOCUMENTATION_URL_RULE, ([severity]) => {
     return getDocumentationUrlRuleEntry(severity, root)
   })
 }

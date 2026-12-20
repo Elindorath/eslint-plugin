@@ -35,6 +35,7 @@ const TARGET_WRITES: WrittenTargets = {
   parserOptions: [],
   ruleOptions: [],
   rules: [POLYFILLS_RULE, PORTABLE_SCRIPTS_RULE],
+  ruleSelectors: [],
   settings: [{ key: NODE_SETTINGS }],
 }
 
