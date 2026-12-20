@@ -8,6 +8,25 @@
           "type": "string"
         },
         "additionalItems": false
+      },
+      "moduleNameMapper": {
+        "type": "object",
+        "additionalProperties": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        }
+      },
+      "rootDir": {
+        "type": "string"
       }
     },
     "additionalProperties": false

@@ -1,3 +1,5 @@
+import process from 'node:process'
+
 import jestPlugin from 'eslint-plugin-jest'
 
 import { ERROR, OFF, WARN } from '../../../constants.ts'
@@ -167,6 +169,8 @@ export const jestConfig: FixedLinterConfig = {
         '.tsx',
         '.json',
       ],
+      moduleNameMapper: {},
+      rootDir: process.cwd(),
     }],
     'jest/valid-title': [ERROR, {
       ignoreTypeOfDescribeName: false,
