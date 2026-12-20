@@ -593,6 +593,7 @@ export const typescriptConfig: FixedLinterConfig = {
     }],
     '@typescript-eslint/strict-boolean-expressions': [ERROR, {
       allowAny: false,
+      allowEnum: false,
       allowNullableBoolean: false,
       allowNullableEnum: false,
       allowNullableNumber: false,
