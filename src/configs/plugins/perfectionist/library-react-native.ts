@@ -20,7 +20,7 @@ const [, styleSheetOption] = getRuleConfigOverride(SORT_OBJECTS_RULE, perfection
   },
 })
 
-export const perfectionistReactNativeConfig: FixedLinterConfig = {
+const perfectionistReactNativeConfig: FixedLinterConfig = {
   plugins: {
     perfectionist: perfectionistPlugin,
   },
@@ -29,4 +29,9 @@ export const perfectionistReactNativeConfig: FixedLinterConfig = {
     // The first configuration matching an object applies
     [SORT_OBJECTS_RULE]: [ERROR, styleSheetOption, ...objectOptions],
   },
+}
+
+export {
+  perfectionistReactNativeConfig,
+  styleSheetOption,
 }

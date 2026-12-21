@@ -137,6 +137,7 @@ no-shadow
 
 no-unused-vars
 @typescript-eslint/no-unused-vars
+sonarjs/no-unused-vars
 
 no-return-await
 @typescript-eslint/no-return-await

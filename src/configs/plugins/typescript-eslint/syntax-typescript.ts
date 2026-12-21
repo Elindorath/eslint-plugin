@@ -435,7 +435,7 @@ export const typescriptConfig: FixedLinterConfig = {
     '@typescript-eslint/no-wrapper-object-types': [ERROR],
     '@typescript-eslint/non-nullable-type-assertion-style': [ERROR],
     '@typescript-eslint/only-throw-error': [ERROR, {
-      allowRethrowing: false,
+      allowRethrowing: true,
       allowThrowingAny: false,
       allowThrowingUnknown: false,
     }],
@@ -750,7 +750,8 @@ export const typescriptConfig: FixedLinterConfig = {
       variables: false,
     }],
     '@typescript-eslint/no-useless-constructor': [ERROR],
-    '@typescript-eslint/require-await': [ERROR],
+    // OFF as '@typescript-eslint/promise-function-async' requires `async` on a function returning a promise, even one with nothing to await
+    '@typescript-eslint/require-await': [OFF],
     '@typescript-eslint/return-await': [ERROR, 'in-try-catch'],
     '@typescript-eslint/use-unknown-in-catch-callback-variable': [ERROR],
     // Disabled as TypeScript compiler already checks this
