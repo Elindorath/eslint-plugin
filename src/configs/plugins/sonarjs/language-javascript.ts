@@ -188,7 +188,8 @@ export const sonarJsJavascriptConfig: FixedLinterConfig = {
     'sonarjs/no-unthrown-error': [ERROR],
     'sonarjs/no-unused-collection': [ERROR],
     'sonarjs/no-unused-function-argument': [ERROR],
-    'sonarjs/no-unused-vars': [ERROR],
+    // OFF as the 'no-unused-vars' and '@typescript-eslint/no-unused-vars' rules report the same variables, with options
+    'sonarjs/no-unused-vars': [OFF],
     'sonarjs/no-use-of-empty-return-value': [ERROR],
     'sonarjs/no-useless-catch': [ERROR],
     'sonarjs/no-useless-increment': [ERROR],

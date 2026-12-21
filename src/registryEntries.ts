@@ -51,6 +51,7 @@ import { libraryReactCompilerConfig } from './configs/library-react-compiler.ts'
 import { libraryReactCompilerSyntaxJsxConfig } from './configs/library-react-compiler&syntax-jsx.ts'
 import { libraryReactNativeConfig } from './configs/library-react-native.ts'
 import { libraryReactNativeEnvironmentNativeConfig } from './configs/library-react-native&environment-native.ts'
+import { libraryReactNativeLibraryTanstackQueryConfig } from './configs/library-react-native&library-tanstack-query.ts'
 import { libraryReactNativeSyntaxJsxConfig } from './configs/library-react-native&syntax-jsx.ts'
 import { libraryReactNativeSyntaxTypescriptConfig } from './configs/library-react-native&syntax-typescript.ts'
 import { libraryStorybookFileTypeStoryConfig } from './configs/library-storybook&file-type-story.ts'
@@ -228,6 +229,11 @@ const REGISTRY: RegistryEntry[] = [
     config: libraryReactLibraryTanstackQueryConfig,
     layout: false,
     terms: { library: ['react', TANSTACK_QUERY] },
+  },
+  {
+    config: libraryReactNativeLibraryTanstackQueryConfig,
+    layout: false,
+    terms: { library: [REACT_NATIVE, TANSTACK_QUERY] },
   },
   {
     config: libraryTanstackQuerySyntaxTypescriptConfig,
