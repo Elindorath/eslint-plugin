@@ -864,7 +864,7 @@ __metadata:
     "@eslint/json": "npm:2.1.2"
     "@eslint/markdown": "npm:9.0.0"
     "@stylistic/eslint-plugin": "npm:6.1.0"
-    "@tanstack/eslint-plugin-query": "npm:5.108.8"
+    "@tanstack/eslint-plugin-query": "npm:5.108.9"
     "@types/eslint-plugin-jsx-a11y": "npm:6.10.1"
     "@types/fs-extra": "npm:11.0.4"
     "@types/json-schema": "npm:7.0.15"
@@ -1910,9 +1910,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tanstack/eslint-plugin-query@npm:5.108.8":
-  version: 5.108.8
-  resolution: "@tanstack/eslint-plugin-query@npm:5.108.8"
+"@tanstack/eslint-plugin-query@npm:5.108.9":
+  version: 5.108.9
+  resolution: "@tanstack/eslint-plugin-query@npm:5.108.9"
   dependencies:
     "@typescript-eslint/utils": "npm:^8.71.0"
   peerDependencies:
@@ -1921,7 +1921,7 @@ __metadata:
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10c0/1db36f875fb9de900d1e76e3711db62fc19c616827da671d6d609b23ba21b24adc851278731f1559f9ff359e8eba9e33c2ba7271b08ca936dee644307e23a8ae
+  checksum: 10c0/31e4d4849c0d26e4a2d072063eddc6c3d2cf4164dee5b7f1a47626dda783a03c131614ffe1db8407d3809711a23d512ca2f1f470f599ecc5d68824d83dc631a3
   languageName: node
   linkType: hard
 
