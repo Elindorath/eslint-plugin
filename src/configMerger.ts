@@ -59,7 +59,6 @@ function objectFromDefinedEntries<T extends ReadonlyArray<readonly [string, unkn
   return Object.fromEntries(definedEntries) as FromDefinedEntries<WritableDeep<T>>
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion -- See comment above
 const objectEntries = Object.entries as <T extends object>(object: T) => Array<{
   [K in keyof T]: [K, T[K]];
 }[keyof T]>
