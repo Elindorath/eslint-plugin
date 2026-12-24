@@ -424,9 +424,11 @@ export const typescriptConfig: FixedLinterConfig = {
     '@typescript-eslint/no-unsafe-member-access': [ERROR, {
       allowOptionalChaining: false,
     }],
+    '@typescript-eslint/no-unsafe-operand': [ERROR],
     '@typescript-eslint/no-unsafe-return': [ERROR],
     '@typescript-eslint/no-unsafe-type-assertion': [ERROR],
     '@typescript-eslint/no-unsafe-unary-minus': [ERROR],
+    '@typescript-eslint/no-unused-destructure-type-properties': [ERROR],
     '@typescript-eslint/no-unused-private-class-members': [ERROR],
     '@typescript-eslint/no-useless-default-assignment': [ERROR, {
       allowRuleToRunWithoutStrictNullChecksIKnowWhatIAmDoing: false,

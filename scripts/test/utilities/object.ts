@@ -10,7 +10,6 @@ export {
  * also sees properties the type doesn't declare. The objects read here are built in this
  * repository, so their declared shape is exhaustive.
  */
-// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion -- See comment above
 const objectEntries = Object.entries as <Type extends object>(object: Type) => Array<{
   [Key in keyof Type]: [Key, Type[Key]];
 }[keyof Type]>
