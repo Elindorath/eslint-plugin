@@ -894,7 +894,7 @@ __metadata:
     eslint-plugin-no-secrets: "npm:2.3.3"
     eslint-plugin-no-unsanitized: "npm:4.1.5"
     eslint-plugin-no-use-extend-native: "npm:0.7.3"
-    eslint-plugin-package-json: "npm:1.15.1"
+    eslint-plugin-package-json: "npm:1.15.2"
     eslint-plugin-perfectionist: "npm:5.14.0"
     eslint-plugin-promise: "npm:7.3.0"
     eslint-plugin-react: "npm:7.37.5"
@@ -3655,6 +3655,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"detect-indent@npm:^8.0.0":
+  version: 8.0.0
+  resolution: "detect-indent@npm:8.0.0"
+  checksum: 10c0/da1f77cebc7de7ead6974fba7772dd449d12fa356e0d14dbbf7e3b6661cbd0f28a191bc105bcff3f4b3a3f4f99491bf0f33bf435f56b1909400be85a715564de
+  languageName: node
+  linkType: hard
+
 "detect-newline@npm:^4.0.1":
   version: 4.0.1
   resolution: "detect-newline@npm:4.0.1"
@@ -3935,16 +3942,6 @@ __metadata:
   peerDependencies:
     eslint: ">=6.0.0"
   checksum: 10c0/325e815205fab70ebcd379f6d4b5d44c7d791bb8dfe0c9888233f30ebabd9418422595b53a781b946c768d9244d858540e5e6129a6b3dd6d606f467d599edc6c
-  languageName: node
-  linkType: hard
-
-"eslint-fix-utils@npm:~0.5.0":
-  version: 0.5.0
-  resolution: "eslint-fix-utils@npm:0.5.0"
-  peerDependencies:
-    "@types/estree": ">=1"
-    eslint: ">=8"
-  checksum: 10c0/f2cbe5a8a452f386fc52eddd52584be76618ecb5947d10fed7dce31cda0961a899d817dc4f0c25c1a4b6e1a8c56ed6be906e5ede135f464a27e20c52395c4a86
   languageName: node
   linkType: hard
 
@@ -4319,16 +4316,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-package-json@npm:1.15.1":
-  version: 1.15.1
-  resolution: "eslint-plugin-package-json@npm:1.15.1"
+"eslint-plugin-package-json@npm:1.15.2":
+  version: 1.15.2
+  resolution: "eslint-plugin-package-json@npm:1.15.2"
   dependencies:
     "@altano/repository-tools": "npm:^2.0.1"
     "@types/estree": "npm:^1.0.0"
     change-case: "npm:^5.4.4"
-    detect-indent: "npm:^7.0.2"
+    detect-indent: "npm:^8.0.0"
     detect-newline: "npm:^4.0.1"
-    eslint-fix-utils: "npm:~0.5.0"
     eslint-json-compat-utils: "npm:^0.2.3"
     jsonc-eslint-parser: "npm:^3.1.0"
     package-json-scripts-portability: "npm:^0.0.4"
@@ -4342,7 +4338,7 @@ __metadata:
   peerDependenciesMeta:
     "@eslint/json":
       optional: true
-  checksum: 10c0/eddc834200cd182175b1d4570b641d5ccf34696ea85096f6f1075e7726647e16d552156a7363a4b8d5ac206767580ca84dcf700cb679c25610ff0d684e7be551
+  checksum: 10c0/9886d7bbb90a64ff0abe9c702313c15e112d8030a855863efb0cd1ffa103314e9e8a0a7f9b91c2f84de4de2aed29b5d72caa43c66e202eeaf6d03461010dbe9c
   languageName: node
   linkType: hard
 
