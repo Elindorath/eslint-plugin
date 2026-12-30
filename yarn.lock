@@ -5,13 +5,6 @@ __metadata:
   version: 10
   cacheKey: 10c0
 
-"@altano/repository-tools@npm:^2.0.1":
-  version: 2.1.1
-  resolution: "@altano/repository-tools@npm:2.1.1"
-  checksum: 10c0/e539761af38b4540553b7ea734e0a67a948cbb5f949602c37f220565096b1e80e9793c5118fdad85f48bfed1794dcc732a8b6990e33310690f46a6dc2cd31fb0
-  languageName: node
-  linkType: hard
-
 "@babel/code-frame@npm:^7.26.2":
   version: 7.27.1
   resolution: "@babel/code-frame@npm:7.27.1"
@@ -894,7 +887,7 @@ __metadata:
     eslint-plugin-no-secrets: "npm:2.3.3"
     eslint-plugin-no-unsanitized: "npm:4.1.5"
     eslint-plugin-no-use-extend-native: "npm:0.7.3"
-    eslint-plugin-package-json: "npm:1.15.2"
+    eslint-plugin-package-json: "npm:1.15.3"
     eslint-plugin-perfectionist: "npm:5.14.0"
     eslint-plugin-promise: "npm:7.3.0"
     eslint-plugin-react: "npm:7.37.5"
@@ -4316,11 +4309,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-package-json@npm:1.15.2":
-  version: 1.15.2
-  resolution: "eslint-plugin-package-json@npm:1.15.2"
+"eslint-plugin-package-json@npm:1.15.3":
+  version: 1.15.3
+  resolution: "eslint-plugin-package-json@npm:1.15.3"
   dependencies:
-    "@altano/repository-tools": "npm:^2.0.1"
     "@types/estree": "npm:^1.0.0"
     change-case: "npm:^5.4.4"
     detect-indent: "npm:^8.0.0"
@@ -4338,7 +4330,7 @@ __metadata:
   peerDependenciesMeta:
     "@eslint/json":
       optional: true
-  checksum: 10c0/9886d7bbb90a64ff0abe9c702313c15e112d8030a855863efb0cd1ffa103314e9e8a0a7f9b91c2f84de4de2aed29b5d72caa43c66e202eeaf6d03461010dbe9c
+  checksum: 10c0/ee723c8ced738b23d047866e9514f86fc4c63711a6e767135e8241d78324f0cafb1ef63ab6b7a71f14149308e57cce72d7638fa271ce5c270fe30e72bd7fca5b
   languageName: node
   linkType: hard
 
