@@ -905,7 +905,7 @@ __metadata:
     globals: "npm:17.15.1"
     is-what: "npm:5.5.7"
     jiti: "npm:2.7.0"
-    json-diff-ts: "npm:5.1.2"
+    json-diff-ts: "npm:5.2.0"
     knip: "npm:6.58.0"
     package-directory: "npm:8.2.0"
     read-package-up: "npm:12.0.0"
@@ -5988,10 +5988,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"json-diff-ts@npm:5.1.2":
-  version: 5.1.2
-  resolution: "json-diff-ts@npm:5.1.2"
-  checksum: 10c0/aa912eb649b6377709f6d27c7f29e2be8f21dd0bfb9cf460d3368684a232d0d86880efeec82a5fbe8e5bd023b2fcff06abf01c2c0bcb5826bc5afacb4a548487
+"json-diff-ts@npm:5.2.0":
+  version: 5.2.0
+  resolution: "json-diff-ts@npm:5.2.0"
+  checksum: 10c0/c714b0e693785dc94ba04c58cf88ed3ef0137a9b54af10167729a302551e18c7ad30e39d5fd99d4f6f42cc083d328cf233305c8172a02d470634093d551aeee8
   languageName: node
   linkType: hard
 
