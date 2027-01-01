@@ -898,7 +898,7 @@ __metadata:
     eslint-plugin-react-perf: "npm:3.4.0"
     eslint-plugin-security: "npm:4.2.1"
     eslint-plugin-sonarjs: "npm:4.2.3"
-    eslint-plugin-storybook: "npm:11.1.1"
+    eslint-plugin-storybook: "npm:11.1.2"
     eslint-plugin-unicorn: "npm:81.0.2"
     eslint-plugin-zod: "npm:5.6.2"
     fs-extra: "npm:11.4.1"
@@ -4623,15 +4623,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-storybook@npm:11.1.1":
-  version: 11.1.1
-  resolution: "eslint-plugin-storybook@npm:11.1.1"
+"eslint-plugin-storybook@npm:11.1.2":
+  version: 11.1.2
+  resolution: "eslint-plugin-storybook@npm:11.1.2"
   dependencies:
     "@typescript-eslint/types": "npm:^8.60.0"
     "@typescript-eslint/utils": "npm:^8.60.0"
   peerDependencies:
     eslint: ">=8"
-  checksum: 10c0/f6f4af1d6fb8e2a75bb46541834d628ed2aa865c14f9f50d3c9637ddce53d462e6240de1fbd4d54fdac1dedd11ef45757278c1004d28e1c115efc664e2a1d5d3
+  checksum: 10c0/96c28c9840fcb9c500bae1fdf83310a4e67ac0d1f948d1bd7ead137d1d8b401061702beeafc5b51bf380ed9c0dbbeb694bcf6a287ba445e334bd819f7296a647
   languageName: node
   linkType: hard
 
