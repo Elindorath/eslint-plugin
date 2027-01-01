@@ -900,7 +900,7 @@ __metadata:
     eslint-plugin-sonarjs: "npm:4.2.3"
     eslint-plugin-storybook: "npm:11.1.1"
     eslint-plugin-unicorn: "npm:81.0.2"
-    eslint-plugin-zod: "npm:5.6.2"
+    eslint-plugin-zod: "npm:5.6.4"
     fs-extra: "npm:11.4.1"
     globals: "npm:17.15.1"
     is-what: "npm:5.5.7"
@@ -1192,13 +1192,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eslint-zod/utils@npm:9.0.2":
-  version: 9.0.2
-  resolution: "@eslint-zod/utils@npm:9.0.2"
+"@eslint-zod/utils@npm:9.0.4":
+  version: 9.0.4
+  resolution: "@eslint-zod/utils@npm:9.0.4"
   dependencies:
     "@typescript-eslint/types": "npm:^8.70.0"
     esquery: "npm:^1.6.0"
-  checksum: 10c0/633cd5bd2e94e9359d4474cc623fc489dc7d509f2331ccce0bc0b728557f896e2691e7b71b2537e7234cbaef8545d26548c05f0cc0cf26863b9819fd175985d2
+  checksum: 10c0/23e12ab8bd40e330ce46991092414c831b80c2535bd1068ad2490371f9982847305f43ab1d96da9e8678661daddfc9c895e22564f3a30a7bf1364af099a5eb66
   languageName: node
   linkType: hard
 
@@ -4672,11 +4672,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-zod@npm:5.6.2":
-  version: 5.6.2
-  resolution: "eslint-plugin-zod@npm:5.6.2"
+"eslint-plugin-zod@npm:5.6.4":
+  version: 5.6.4
+  resolution: "eslint-plugin-zod@npm:5.6.4"
   dependencies:
-    "@eslint-zod/utils": "npm:9.0.2"
+    "@eslint-zod/utils": "npm:9.0.4"
     "@typescript-eslint/types": "npm:^8.70.0"
   peerDependencies:
     eslint: ^9 || ^10
@@ -4689,7 +4689,7 @@ __metadata:
       optional: true
     zod:
       optional: true
-  checksum: 10c0/5b4966dd45323990257cad4aa06b6d77f34d788a7a79cae88fb8f30c29956aa97896df0dc9b8e7954aa7d4b7cc9ecb22bae5e34bee8aa6ad9fc430ba11994c17
+  checksum: 10c0/02b3a9fd155bee8a5ecfed48f16e344efa54d4c48ed31319b6b99f622fbded0b750c2358d0b3f74b38023d257e650c572fe3ea61186a181f5098aab758a0ac07
   languageName: node
   linkType: hard
 
